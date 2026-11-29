@@ -18,9 +18,22 @@ not evidence of which build is loaded.
 
 The installed assembly's `GatherBuddy.Plugin.GatherBuddyIpc` was decompiled
 read-only and matched the six functions and two events documented in
-[control](control.md). No IPC mutation, plugin reload, gathering, fishing or
-leveling was performed to validate this skill. No plugin build was attempted.
-Other operational behavior was inspected in pinned source, not verified in game.
+[control](control.md). No plugin build was attempted.
+
+A separately authorized resource run on 2026-11-29 qualified one finite normal
+list across MIN and BTN. Four stock targets of 100/30/30/30 started from zero
+local inventory and yielded 108/31/40/32 in approximately ten minutes. Other
+lists, fallback, retainer counting, maps, reduction, extraction and automatic
+home return were disabled. The loaded list was checked after a backed-up,
+plugin-unloaded configuration edit and reload. Public explicit enable/disable
+calls and native bag counts established progress and completion; after the
+stop, native gathering readiness and stopped navigation/travel were verified.
+The supervisor tolerated one transient read error without restarting the work.
+
+This qualifies that bounded resource path, including yield overshoot. It does
+not establish fishing, leveling, long-duration supervision, every node route,
+repair recovery or folklore-book eligibility. The four targets were untimed
+and did not depend on folklore. Other behavior remains source-reviewed.
 
 Relevant source at this pin:
 

@@ -46,7 +46,7 @@ state back after dispatch. `Waiting` can mean a timed node is unavailable;
 After stopping, verify navigation and gathering/fishing have settled before
 another plugin takes control of the character.
 
-This skill supplies reference guidance, not a running scheduler. Do not claim
-an unattended duration without a measured run. No live gathering was performed
-to validate this skill; the IPC surface was checked against the installed
-assembly and the remaining behavior against pinned source.
+This skill supplies reference guidance, not a running scheduler. A finite
+MIN/BTN resource run and explicit stop were verified on this build; see
+[validation limits](references/provenance.md). That ten-minute run does not
+establish an unattended 8–16 hour duration, leveling, or fishing readiness.

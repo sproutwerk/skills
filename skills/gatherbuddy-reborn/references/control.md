@@ -66,6 +66,10 @@ collectable manager or delete a temporary Vulcan list, and disables AutoRetainer
 MultiMode if GBR enabled it. Treat it as a real operation, not a harmless read.
 It does not prove the current native gathering/fishing action has finished.
 Check character conditions and vnav readiness before travel, trade or crafting.
+In particular, `SetAutoGatherEnabled(false)` does not call the separate
+`CloseGatheringAddons` path used by `AbortAutoGather`. Require both native
+`Gathering` and `ExecutingGatheringAction` conditions to clear; a general repair
+or movement-ready flag may omit them.
 
 The supervisor should keep the allocation and observed output outside the
 plugin. On reconnect/reload, read current enabled state and bags before

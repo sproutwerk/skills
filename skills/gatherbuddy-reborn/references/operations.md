@@ -31,6 +31,14 @@ node access, aetherytes and flight. Review folklore and class/collectable quest
 requirements for selected targets. A source-side level filter is not proof all
 unlock and stat requirements are satisfied.
 
+If an adapter checks native folklore unlocks, use the book's unlock key rather
+than its item ID or gathering category. The matching API 15 consumer in
+[Questionable ItemReward](https://github.com/PunishXIV/Questionable/blob/270da3ab8aeed16873e344e0b21e91a8a71883ef/Questionable/Domain/ItemReward.cs)
+passes `Item.ItemAction.Data[0]` for item action 4107 to
+`PlayerState.IsFolkloreBookUnlocked`. MIN, BTN and FSH books can share the same
+`GatheringSubCategory.Division` but have different native keys. A category-based
+flag can misclassify a book; unknown unlock evidence must remain unknown.
+
 At this pin, `ActiveItemList.UpdateItemsToGather` filters MIN/BTN node levels
 using `(jobLevel + 5) / 5 * 5`, then considers uptime and other restrictions.
 Do not copy that formula as a complete game eligibility test. Starting and node
