@@ -3,9 +3,9 @@
 [![skills.sh](https://skills.sh/b/sproutwerk/skills)](https://skills.sh/sproutwerk/skills)
 
 Agent skills for FFXIV plugin development, plugin integration, game-data
-queries, and scripting. Each skill pairs task guidance with a pinned snapshot
-of the upstream source it describes, so an agent can look up exact signatures
-instead of guessing.
+queries, and scripting. Skills pair task guidance with pinned upstream source
+references or snapshots, so an agent can look up exact signatures instead of
+guessing.
 
 ## Skills
 
@@ -35,6 +35,9 @@ instead of guessing.
 
 **Automation**
 
+- **[artisan](skills/artisan/SKILL.md)**: crafting lists, HQ production, repairs, and Artisan IPC
+- **[ice](skills/ice/SKILL.md)**: Cosmic Exploration leveling, mission control, and repair readiness
+- **[gatherbuddy-reborn](skills/gatherbuddy-reborn/SKILL.md)**: bounded gathering, downtime supplies, leveling, and AutoGather IPC
 - **[somethingneeddoing](skills/somethingneeddoing/SKILL.md)**: SND Lua scripts and native macros
 - **[autoretainer](skills/autoretainer/SKILL.md)**: AutoRetainer IPC, venture plans, and MultiMode
 - **[questionable](skills/questionable/SKILL.md)**: Questionable IPC and quest-path JSON
@@ -89,10 +92,10 @@ command.
 | "Port this old SND script to the current Lua API." | `somethingneeddoing` |
 
 > [!IMPORTANT]
-> Every skill describes one upstream snapshot, reviewed on 2026-11-13. Check
-> your plugin's own dependency pins and the running game build before relying
-> on a signature, offset, or IPC channel. Examples were checked by reading
-> source, not compiled or run in game.
+> Check each skill's provenance for its upstream revision, review date and
+> validation limits. Match your plugin's dependency pins and the running game
+> build before relying on a signature, offset, or IPC channel. Source review
+> does not by itself establish runtime behavior.
 
 ## Skill details
 
@@ -135,6 +138,9 @@ Pinned revisions are in [sources.json](sources.json), and licenses are in
 
 | Skill | Use it for | Good to know |
 | --- | --- | --- |
+| **[artisan](skills/artisan/SKILL.md)** | Crafting lists, Endurance, HQ solvers, consumables, repairs, and IPC handoffs | Artisan 4.0.5.27, API 15. A paused list remains busy; verify output quantities and settled crafts. |
+| **[ice](skills/ice/SKILL.md)** | Cosmic mission leveling, agendas, repair readiness, and bounded IPC control | ICE 1.0.0.7, API 15. Requires unlocked jobs and missions; stopping ICE does not prove its dependent plugins stopped. |
+| **[gatherbuddy-reborn](skills/gatherbuddy-reborn/SKILL.md)** | Resource batches, downtime supplies, gatherer leveling, and AutoGather IPC | GBR 7.5.8.9, API 15, IPC 2. List quantities are stock targets; fallback lists do not schedule independent downtime routes. |
 | **[somethingneeddoing](skills/somethingneeddoing/SKILL.md)** | Writing and reviewing SND Lua scripts and native macros, porting pre-rewrite scripts, and debugging frozen or silent scripts | SND v15.13. Lua scripts can reach `os`, `io`, and .NET, so read third-party scripts before running them. |
 | **[autoretainer](skills/autoretainer/SKILL.md)** | AutoRetainerAPI and `PluginState` IPC, venture overrides, postprocessing, venture plans, MultiMode, and stalled automation | AutoRetainer 4.6.1.26. Upstream publishes non-commercial usage guidelines beside its license. |
 | **[questionable](skills/questionable/SKILL.md)** | Quest start and stop, state and completion queries, the priority list, and quest-path JSON | Questionable 15.756.3.60. Forks and downloaded path bundles can differ. |

@@ -43,6 +43,9 @@
       "description": "Drive other FFXIV plugins over IPC, and write SomethingNeedDoing scripts that tie them together.",
       "skills": [
         "somethingneeddoing",
+        "artisan",
+        "ice",
+        "gatherbuddy-reborn",
         "autoretainer",
         "questionable",
         "lifestream",

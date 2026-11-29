@@ -21,6 +21,20 @@
       ]
     },
     {
+      "skill": "artisan",
+      "path": "skills/artisan",
+      "origin": "Authored in this repository; selected upstream files bundled unchanged.",
+      "upstream": [
+        {
+          "repository": "https://github.com/PunishXIV/Artisan",
+          "revision": "071c58f48c056d7ee4b22cd9bfc96d9e645ff8a2",
+          "version": "4.0.5.27",
+          "reviewedAt": "2026-11-29",
+          "provenance": "skills/artisan/references/provenance.md"
+        }
+      ]
+    },
+    {
       "skill": "autoretainer",
       "path": "skills/autoretainer",
       "origin": "Authored in this repository; selected upstream files bundled unchanged.",
@@ -146,6 +160,34 @@
           "version": "3.2.1.26",
           "reviewedAt": "2026-11-13",
           "provenance": "skills/ecommons/references/NOTICE.md"
+        }
+      ]
+    },
+    {
+      "skill": "gatherbuddy-reborn",
+      "path": "skills/gatherbuddy-reborn",
+      "origin": "Authored in this repository; selected upstream files bundled unchanged.",
+      "upstream": [
+        {
+          "repository": "https://github.com/FFXIV-CombatReborn/GatherBuddyReborn",
+          "revision": "24f24fd5e91035a4c61230f6681e2ef11f085fea",
+          "version": "7.5.8.9",
+          "reviewedAt": "2026-11-29",
+          "provenance": "skills/gatherbuddy-reborn/references/provenance.md"
+        }
+      ]
+    },
+    {
+      "skill": "ice",
+      "path": "skills/ice",
+      "origin": "Authored in this repository; upstream source linked, not bundled.",
+      "upstream": [
+        {
+          "repository": "https://github.com/LeontopodiumNivale14/Ices-Cosmic-Exploration",
+          "revision": "cf564300b693874c04af54ff9852e3564224f670",
+          "version": "1.0.0.7",
+          "reviewedAt": "2026-11-29",
+          "provenance": "skills/ice/references/provenance.md"
         }
       ]
     },
