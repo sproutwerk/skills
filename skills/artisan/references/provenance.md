@@ -35,6 +35,13 @@ These extend the observed paths; they do not qualify every job's equipment for
 self-repair. See the IPC reference for the separate list and Endurance settings
 and for stale list fields during an Endurance craft.
 
+A subsequent production observation found an intermediate NQ result from a
+condition-sensitive Raphael macro despite configured HQ consumables. A bounded
+Standard solver trial produced HQ below maximum quality; it did not establish
+reliability. Temporary solver change and reset were verified at a paused, drained
+list boundary, preserving progress. The operations guidance distinguishes these
+observations from source-only adversarial-generation behavior.
+
 This skill was created by source inspection and document validation. No new game
 actions were run to validate the skill. ICE coordination, GatherBuddy handoffs,
 party-member repairs and 8–16 hour supervisory behavior are planning/integration

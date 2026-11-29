@@ -83,6 +83,27 @@ simulation results are useful diagnostics but do not establish live bag gains.
 If quality is wrong, pause and check effective stats, solver, recipe target,
 consumables and initial quality before spending the rest of the materials.
 
+A single HQ result below maximum quality is probabilistic evidence. Inspect the
+finished quality as well as the bag result before calling a solver reliable.
+A fixed Raphael macro can lose quality when Excellent is spent on a buff and
+the following touch lands on Poor. Standard solver selection alone is not proof
+that the current stats can reach maximum quality either.
+
+In the pinned 4.0.5.27 source, Raphael has one solver flavour. Reliability uses
+both global `AllowEnsureReliability` and `EnsureReliability`, excludes expert
+recipes, changes the cache key, and adds CLI `--adversarial`. Changing solver
+selection does not enable it. There is no per-recipe temporary reliability IPC.
+The UI warns about heavy CPU/RAM use; verify a newly generated solution and keep
+a finite generation deadline because failed generation can be retried at
+`WaitStart`. See pinned [Raphael source](https://github.com/PunishXIV/Artisan/blob/071c58f48c056d7ee4b22cd9bfc96d9e645ff8a2/Artisan/CraftingLogic/Solvers/RaphaelSolver.cs).
+
+Keep the requested quality contract explicit. Reconciled NQ intermediate
+materials may still be usable when the downstream recipe permits them, but
+must remain separate from HQ inventory. Do not silently count them toward an
+HQ-only output target, discard them, or replay completed crafts to repair a
+counter. A resumed batch needs the preserved index and reconciled quality
+baselines; finished sale stock retains its own quality requirement.
+
 ## Observe and recover
 
 Record a starting HQ/NQ count, expected delta, list/recipe identity and start
