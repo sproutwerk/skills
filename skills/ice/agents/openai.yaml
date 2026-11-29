@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ice's Cosmic Exploration"
+  short_description: "Level jobs and coordinate cosmic missions with ICE"
+  default_prompt: "Use $ice to plan a bounded cosmic leveling run and verify its repair and stop requirements."
