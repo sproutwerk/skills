@@ -27,6 +27,14 @@ NPC repair adapter using Artisan's repair routines verified condition restoratio
 and payment before crafting resumed. These observations are evidence for those
 paths, not a full validation of all IPC, solvers, leveling or unattended repair.
 
+A later authorized production run on the same installed build verified exactly
+one `CraftItem(recipe, 1)` HQ result with no NQ gain, exact raw-material and
+cluster consumption, and drained Endurance/queues. A saved list's self-repair
+also restored equipment condition and continued crafting without an NPC trip.
+These extend the observed paths; they do not qualify every job's equipment for
+self-repair. See the IPC reference for the separate list and Endurance settings
+and for stale list fields during an Endurance craft.
+
 This skill was created by source inspection and document validation. No new game
 actions were run to validate the skill. ICE coordination, GatherBuddy handoffs,
 party-member repairs and 8–16 hour supervisory behavior are planning/integration
