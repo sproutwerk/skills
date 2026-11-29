@@ -1,0 +1,44 @@
+# Provenance and verification
+
+Reviewed 2026-11-29.
+
+| Component | Pin |
+|---|---|
+| Repository | [FFXIV-CombatReborn/GatherBuddyReborn](https://github.com/FFXIV-CombatReborn/GatherBuddyReborn) |
+| Commit | `24f24fd5e91035a4c61230f6681e2ef11f085fea` |
+| Release tag | `7.5.8.9` (points at that commit) |
+| Project | `GatherBuddy/GatherBuddy.csproj`, Dalamud.NET.Sdk 15.0.0, net10.0 Windows target |
+| Installed assembly checked | GatherBuddyReborn 7.5.8.9, SHA-256 `e3f1d169237aa94505c40dde66a9894c35a60b991450b85a4b1ff510250df0df` |
+| Public IPC | Version 2, prefix `GatherBuddyReborn.` |
+
+The csproj's source version is `0.0.0.0`; the release workflow injects the tag
+into assembly/file/package/informational versions. Do not mistake that placeholder
+for the installed runtime version. An older installed directory alone is also
+not evidence of which build is loaded.
+
+The installed assembly's `GatherBuddy.Plugin.GatherBuddyIpc` was decompiled
+read-only and matched the six functions and two events documented in
+[control](control.md). No IPC mutation, plugin reload, gathering, fishing or
+leveling was performed to validate this skill. No plugin build was attempted.
+Other operational behavior was inspected in pinned source, not verified in game.
+
+Relevant source at this pin:
+
+- [GatherBuddyIpc.cs](source/GatherBuddy/Plugin/GatherBuddyIpc.cs): public gates/events.
+- [AutoGatherList.cs](source/GatherBuddy/AutoGather/Lists/AutoGatherList.cs): serialized fields and import versions.
+- [GatherableExtensions.cs](source/GatherBuddy/AutoGather/Extensions/GatherableExtensions.cs): local and retainer counts.
+- [AutoGather.Repair.cs](source/GatherBuddy/AutoGather/AutoGather.Repair.cs): repair thresholds and capability checks.
+- [AutoGather.cs](https://github.com/FFXIV-CombatReborn/GatherBuddyReborn/blob/24f24fd5e91035a4c61230f6681e2ef11f085fea/GatherBuddy/AutoGather/AutoGather.cs): enable/disable, waiting, gearsets, collectable and fishing prerequisites.
+- [ActiveItemList.cs](https://github.com/FFXIV-CombatReborn/GatherBuddyReborn/blob/24f24fd5e91035a4c61230f6681e2ef11f085fea/GatherBuddy/AutoGather/Lists/ActiveItemList.cs): node eligibility, time windows and target comparisons.
+- [AutoGatherListsManager.cs](https://github.com/FFXIV-CombatReborn/GatherBuddyReborn/blob/24f24fd5e91035a4c61230f6681e2ef11f085fea/GatherBuddy/AutoGather/Lists/AutoGatherListsManager.cs): persistence and summed active quantities.
+- [AutoGather.Gather.cs](https://github.com/FFXIV-CombatReborn/GatherBuddyReborn/blob/24f24fd5e91035a4c61230f6681e2ef11f085fea/GatherBuddy/AutoGather/AutoGather.Gather.cs): fallback slots inside the current node.
+- [AutoGather.Config.cs](https://github.com/FFXIV-CombatReborn/GatherBuddyReborn/blob/24f24fd5e91035a4c61230f6681e2ef11f085fea/GatherBuddy/AutoGather/AutoGather.Config.cs): optional features and defaults.
+- [AutoGather.AutoHook.cs](https://github.com/FFXIV-CombatReborn/GatherBuddyReborn/blob/24f24fd5e91035a4c61230f6681e2ef11f085fea/GatherBuddy/AutoGather/AutoGather.AutoHook.cs): fishing preset handling.
+- [Executor.cs](https://github.com/FFXIV-CombatReborn/GatherBuddyReborn/blob/24f24fd5e91035a4c61230f6681e2ef11f085fea/GatherBuddy/Plugin/Executor.cs) and [commands](https://github.com/FFXIV-CombatReborn/GatherBuddyReborn/blob/24f24fd5e91035a4c61230f6681e2ef11f085fea/GatherBuddy/GatherBuddy.Commands.cs): command routing.
+
+The README's older ten-stack description is less precise than this release's
+list normalization (1..999999) and separate inventory caps; the skill follows
+source behavior and still requires a finite allocation and available capacity.
+When updating, review these files and the installed provider again, preserve
+upstream source bytes and licenses, and update both the source manifest and the
+repository's `sources.json` entry.

@@ -1,0 +1,26 @@
+{
+  "repository": "https://github.com/FFXIV-CombatReborn/GatherBuddyReborn",
+  "revision": "24f24fd5e91035a4c61230f6681e2ef11f085fea",
+  "files": [
+    {
+      "path": "source/GatherBuddy/Plugin/GatherBuddyIpc.cs",
+      "sha256": "dd5ccc325b2252a3675bd5fe9e5177453199aa173c7ee101e7a422ec1cc6b4db"
+    },
+    {
+      "path": "source/GatherBuddy/AutoGather/Lists/AutoGatherList.cs",
+      "sha256": "d75be7f2ba11913f2f75c3dab4b6cf5f49df26d4dbf1f523a43a4b7f4c5644ef"
+    },
+    {
+      "path": "source/GatherBuddy/AutoGather/Extensions/GatherableExtensions.cs",
+      "sha256": "b96ab6a548a7553965d733d083b4f83845667ea81544008c393d0fed56f974cb"
+    },
+    {
+      "path": "source/GatherBuddy/AutoGather/AutoGather.Repair.cs",
+      "sha256": "e601f3d5e6f4a13fb80e9ddc5de2abb984aa184de5052e654c013ecfb6ec2e02"
+    },
+    {
+      "path": "source/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    }
+  ]
+}

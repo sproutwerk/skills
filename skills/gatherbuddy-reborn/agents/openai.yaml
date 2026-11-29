@@ -1,0 +1,4 @@
+interface:
+  display_name: "GatherBuddy Reborn"
+  short_description: "Plan and control bounded FFXIV gathering with GBR"
+  default_prompt: "Use $gatherbuddy-reborn to plan a bounded gathering run for needed crafting materials during downtime."
