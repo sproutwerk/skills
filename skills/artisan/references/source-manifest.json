@@ -1,0 +1,66 @@
+{
+  "repository": "https://github.com/PunishXIV/Artisan",
+  "revision": "071c58f48c056d7ee4b22cd9bfc96d9e645ff8a2",
+  "files": [
+    {
+      "path": "references/source/Artisan/Artisan/IPC/IPC.cs",
+      "upstream_path": "Artisan/IPC/IPC.cs",
+      "sha256": "0b12181e8151dcbf9a6aee28a6ebefe4327e8fe5002adeead479ba76a2a0522d"
+    },
+    {
+      "path": "references/source/Artisan/Artisan/Artisan.cs",
+      "upstream_path": "Artisan/Artisan.cs",
+      "sha256": "15c382bc18ce70ac3d0ba080e020430ed3ba4bbe22ec067e3c3be68ba22d9e7d"
+    },
+    {
+      "path": "references/source/Artisan/Artisan/Autocraft/Endurance.cs",
+      "upstream_path": "Artisan/Autocraft/Endurance.cs",
+      "sha256": "c8ce9c1e0eb52a97f7ab7e9ff2817f4803196bc0db4483275e51baa243ec8152"
+    },
+    {
+      "path": "references/source/Artisan/Artisan/Autocraft/RepairManager.cs",
+      "upstream_path": "Artisan/Autocraft/RepairManager.cs",
+      "sha256": "294329c6c945491907d3e5e2418d3f640fbf12128348293e5acf15eaabb23223"
+    },
+    {
+      "path": "references/source/Artisan/Artisan/Autocraft/ConsumableChecker.cs",
+      "upstream_path": "Artisan/Autocraft/ConsumableChecker.cs",
+      "sha256": "9158a25eed27be1ad5a27a4bb703b7ef71b1740ee5b15e1cd74c733151f50efc"
+    },
+    {
+      "path": "references/source/Artisan/Artisan/CraftingList/CraftingList.cs",
+      "upstream_path": "Artisan/CraftingList/CraftingList.cs",
+      "sha256": "1027a938c39b81f193000cf438779fc13e9bb5e0c96ded5642dcc2604d80b989"
+    },
+    {
+      "path": "references/source/Artisan/Artisan/CraftingList/CraftingListUI.cs",
+      "upstream_path": "Artisan/CraftingList/CraftingListUI.cs",
+      "sha256": "36f88cd0d522ad2f026c40983afbb23330b4bc7332eb2937dde278c91f9b43bb"
+    },
+    {
+      "path": "references/source/Artisan/Artisan/CraftingLogic/RecipeConfig.cs",
+      "upstream_path": "Artisan/CraftingLogic/RecipeConfig.cs",
+      "sha256": "330f6de98ee667a52f4fc18703407d12f5ad2a30e189d703ea739477ff289720"
+    },
+    {
+      "path": "references/source/Artisan/Artisan/GameInterop/PreCrafting.cs",
+      "upstream_path": "Artisan/GameInterop/PreCrafting.cs",
+      "sha256": "5df0f082c47c7dc499b0d4d7fd69d1f983e26d78cf74250ac77ee5b80d13a6bb"
+    },
+    {
+      "path": "references/source/Artisan/Artisan/Artisan.csproj",
+      "upstream_path": "Artisan/Artisan.csproj",
+      "sha256": "1dae9f44d35daaf80d070c1db9abdd717c210d9989caf23fa93c75e399933d98"
+    },
+    {
+      "path": "references/source/Artisan/Artisan/Artisan.json",
+      "upstream_path": "Artisan/Artisan.json",
+      "sha256": "b7fb75572356587a7646603077ab2755d8f5aad439c757c11dbb3cefb10d878a"
+    },
+    {
+      "path": "references/source/Artisan/LICENCE.md",
+      "upstream_path": "LICENCE.md",
+      "sha256": "43fb9e63ee674c9299563637a5eb8c711f38954132390149b7c92a8625cb8c82"
+    }
+  ]
+}

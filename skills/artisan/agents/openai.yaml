@@ -1,0 +1,4 @@
+interface:
+  display_name: "Artisan"
+  short_description: "Run and debug Artisan crafting and repair workflows"
+  default_prompt: "Use $artisan to plan a bounded crafting batch, verify its supplies and repair readiness, and monitor actual results."

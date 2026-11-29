@@ -1,0 +1,53 @@
+# Provenance and validation
+
+Reviewed 2026-11-29.
+
+| Component | Evidence |
+|---|---|
+| Repository | [PunishXIV/Artisan](https://github.com/PunishXIV/Artisan) |
+| Source revision | [`071c58f48c056d7ee4b22cd9bfc96d9e645ff8a2`](https://github.com/PunishXIV/Artisan/tree/071c58f48c056d7ee4b22cd9bfc96d9e645ff8a2) |
+| Version in source project | `4.0.5.27` |
+| Manifest API level | `15` |
+| Installed DLL compared | `4.0.5.27`, SHA-256 `f6d2365504c749cb9948a5529f3353c226af5c2a9fcd5664968e44fe94bf5bfb` |
+| Source licensing | BSD 3-Clause, `Copyright (c) 2023, Puni.sh`; [original license](source/Artisan/LICENCE.md) |
+
+The installed IPC provider was decompiled for comparison. Its registered gate
+set and the inspected `IsBusy`, `SetListPause`, `CraftItem` and `StartListById`
+behavior match the pinned source. A matching version label and selected-method
+comparison do not establish that every source file exactly reproduces the DLL.
+Recheck actual loaded assemblies after updates or reloads, especially when using
+reflection. Do not select an unloaded same-version assembly from a cached list.
+
+During an earlier authorized production session on this installed version, the
+following behavior was observed: starting existing lists, first and subsequent
+HQ output gains, list completion with index reset, `SetStopRequest(true)` waiting
+for the current craft to settle while retaining the list, and resuming the same
+list with `false`. A paused processing list continued reporting busy. An external
+NPC repair adapter using Artisan's repair routines verified condition restoration
+and payment before crafting resumed. These observations are evidence for those
+paths, not a full validation of all IPC, solvers, leveling or unattended repair.
+
+This skill was created by source inspection and document validation. No new game
+actions were run to validate the skill. ICE coordination, GatherBuddy handoffs,
+party-member repairs and 8–16 hour supervisory behavior are planning/integration
+guidance, not reported end-to-end runtime tests.
+
+## Included source
+
+The [source manifest](source-manifest.json) contains file hashes and original
+paths. Files are copied unchanged from the pin and are loaded only as needed:
+
+- `Artisan/IPC/IPC.cs`: public registrations, settings and list controls.
+- `Artisan/Artisan.cs`: command parsing and stop/resume behavior.
+- `Artisan/Autocraft/Endurance.cs`: repeated crafting and its stopping conditions.
+- `Artisan/Autocraft/RepairManager.cs`: repair capability and repair execution.
+- `Artisan/Autocraft/ConsumableChecker.cs`: item/buff requirements.
+- `Artisan/CraftingList/CraftingList.cs`: model, skip decisions and processing.
+- `Artisan/CraftingList/CraftingListUI.cs`: startup and ingredient checks.
+- `Artisan/CraftingLogic/RecipeConfig.cs`: effective solver/consumable precedence.
+- `Artisan/GameInterop/PreCrafting.cs`: preparation queue and consumable checks.
+- Project, manifest and upstream license for version/attribution evidence.
+
+This subset is an inspection reference, not a complete source distribution or a
+buildable plugin. To compile Artisan itself, use the pinned upstream checkout
+and its own project/dependency instructions.
