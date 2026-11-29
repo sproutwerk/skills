@@ -8,7 +8,8 @@ license: MIT for authored guidance; upstream source is linked, not bundled. See 
 
 Reference: ICE 1.0.0.7, Dalamud API 15, source commit
 `cf564300b693874c04af54ff9852e3564224f670`. The installed IPC surface was inspected;
-operation is source-reviewed, not live-tested.
+bounded gathering trials are recorded in the provenance reference. They do not
+establish an unattended 8–16 hour run.
 
 Use ICE for work inside Cosmic Exploration. It coordinates mission selection,
 movement, crafting through Artisan, and fishing through AutoHook; it is not an

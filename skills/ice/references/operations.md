@@ -13,7 +13,9 @@ operator must still verify their loaded state and readiness.
 
 Before ICE takes a character, let any existing crafting list, gathering route,
 trade, melding operation or distribution journey reach an appropriate handoff.
-Record the chosen ICE job/goal and effective config. Do not run another controller
+Record the chosen ICE job/goal and effective config. Verify the actual territory
+after travel: a generic Cosmic Exploration shortcut can choose the latest
+unlocked planet instead of the hub required by the plan. Do not run another controller
 for that character's movement or crafting alongside ICE.
 
 ICE can change Artisan recipe solver and consumable overrides through temporary
@@ -36,6 +38,10 @@ reasonable intervals, track actual progress changes, and bound the number of
 retries at the same state. Treat Waiting as potentially legitimate timed content,
 not success or an immediate fault; compare the selected mission's availability.
 Do not leave an unexpected non-progressing state running for the entire budget.
+Persist the stop intent before dispatch and reconcile an uncertain reply before
+retrying. A boundary-stop request needs a later idle/downstream check; an
+unreachable client cannot be reported stopped. Distinguish an intentional
+production handoff from a leveling stall, and rearm monitoring after resumption.
 
 When production needs the character, stop at a mission boundary and verify the
 handoff before starting crafting, materia work or delivery. Resume the retained
@@ -66,6 +72,16 @@ Check the user's existing budget and authorization.
 ICE's repair routine inside a supported cosmic hub does not solve repair travel
 for an unrelated Artisan production list elsewhere. Keep that distinction when
 reporting unattended readiness.
+
+## Reloaded assemblies
+
+Prefer the active public ICE IPC state over ad hoc reflection. In a qualified
+reload, older ICE assemblies remained enumerable alongside the active assembly;
+the first matching assembly reported stale Idle while the live plugin gathered.
+If reflection is unavoidable for another plugin, establish the active instance
+or require an unambiguous single assembly and fail on ambiguity. Do not load a
+second assembly merely to make a Lua type import resolve. Native readiness and
+actual job/level observations must still agree with the selected owner.
 
 ## Common stalls
 

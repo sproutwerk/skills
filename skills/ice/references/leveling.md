@@ -1,7 +1,7 @@
 # Leveling and repair readiness
 
-All plugin paths below refer to the [pinned source](provenance.md). This workflow
-has not been exercised in a live leveling run.
+All plugin paths below refer to the [pinned source](provenance.md). See provenance for the limited live gathering qualification; crafting and
+fishing leveling were not qualified by those trials.
 
 ## Enter with the right prerequisites
 
@@ -91,3 +91,20 @@ Source landmarks: `ConfigFiles/Config_Mission.cs`, `Config_CosmicAgenda.cs`,
 `Config_Character.cs`, `Config_Repair.cs`, `Scheduler/Tasks/Task_CheckState.cs`,
 `Task_CheckMissions.cs`, `Task_CheckScore.cs`, `Task_TurninMission.cs`,
 `IPC/ArtisanIPC.cs`, and `Ui/MainUi/HelpFolder/Tips_Folder/ModeSelection.cs`.
+
+## Equipment upgrade handoff
+
+Stop after a mission and verify ICE Idle, mission zero, downstream crafting and
+travel settled before changing tools or vendor gear. Check actual item level,
+wearable class/level, ownership across bags/equipped/armory, current shop price
+and the remaining repair budget. A leveling milestone does not make every item
+in that vendor category wearable. In the observed Sinus shops, a level 73 worker
+could wear the level 71 tier; a level 83 worker could wear the level 81 tier.
+Recheck the installed game's rows rather than selecting by a remembered ordinal.
+
+After a Stylist update, wait for its task and inventory-mover queues to settle.
+Then equip each intended saved set and verify the actual job, main/off hand and
+shared armor. A changed gearset label or average item level alone is insufficient.
+Preserve unrelated sets and the saved agenda. Resume the same goal and verify a
+new mission result or XP increase. NPC purchasing remains a separately guarded
+operation; ICE and Stylist do not establish a purchase receipt.

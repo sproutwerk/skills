@@ -11,8 +11,16 @@ Reviewed 2026-11-29.
   Its `ICE.IPC.IceCosmicExplorationIPC` was decompiled read-only; public provider
   methods and the setting switch matched the source reviewed here. This does
   not prove the entire DLL was built from the pinned commit.
-- No ICE operation, leveling mission, repair, or UI callback was live-tested as
-  part of writing this skill. No runtime configuration was changed.
+- Initial skill authoring was read-only. Later user-authorized operational trials
+  on 2026-11-29 exercised this installed version: MIN and BOT leveling to 73,
+  mission-boundary stop and resumed XP gain, a finite two-job ClassLevel agenda,
+  vendor repair with an observed condition increase, and a saved-set gear upgrade
+  followed by resumed gathering. A two-job 83 agenda had begun productive progress;
+  its completion had not yet been verified when this note was written.
+- The trials did not qualify crafting/fishing leveling, every supported planet,
+  or an unattended 8–16 hour session. External finite supervisors and some manual
+  handoffs were used. No additional game action was performed for this documentation
+  update, and no private character, account, host or runtime records are bundled.
 
 ## Source map
 
