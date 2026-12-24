@@ -242,8 +242,27 @@ public static uint    FindPrimaryAetheryte(uint aetheryteId)
   the in-game "X: 12.3" map coordinates. `mapId` is a `Map` sheet row id; an unknown row falls back
   to scale 100 and offset 0.
 - `FindClosestAetheryte` hard-codes territory 886 (the Firmament) to aetheryte 70. It considers
-  every `Aetheryte` row whose `Territory` matches, aethernet shards included; pass the result
-  through `FindPrimaryAetheryte` to get something teleportable.
+  every `Aetheryte` row whose `Territory` matches and never checks `IsAetheryte`, so aethernet
+  shards and hidden rows can win. `FindPrimaryAetheryte` then returns the first row of the same
+  `AethernetGroup`, which can belong to another territory. Observed on 2026-12-23: for territory
+  613 it returned row 120 (`IsAetheryte` false, `Invisible` true, `AethernetGroup` 7). A teleport
+  request for 120 did nothing, and the first row of group 7 is aetheryte 111 in territory 628.
+  For "the aetheryte to teleport to for this spot", filter the sheet yourself:
+
+  ```csharp
+  uint best = 0;
+  var bestGap = float.MaxValue;
+  foreach (var row in GetSheet<Aetheryte>().Where(a => a.IsAetheryte && a.Territory.RowId == territory))
+  {
+      var gap = float.MaxValue / 2;                      // a row without a position still beats nothing
+      var level = row.Level.FirstOrDefault(l => l.RowId != 0 && l.IsValid);
+      if (level.RowId != 0 && level.IsValid)
+          gap = Vector2.Distance(new(level.Value.X, level.Value.Z), new(worldPos.X, worldPos.Z));
+      if (best == 0 || gap < bestGap) { best = row.RowId; bestGap = gap; }
+  }
+  ```
+
+  The result can still be locked for the character; the teleport call has to report that.
 - `AetherytePosition` uses `Level[0]` when present, otherwise the `MapMarker` with `DataType == 3`
   (aetheryte) or `DataType == 4` (aethernet). `AetherytePosition(uint)` and `FindPrimaryAetheryte`
   use `GetRow<Aetheryte>(id)!.Value` and throw on an invalid id; the marker fallback uses
@@ -688,6 +707,10 @@ banned and used by `Player`: `ContentId`, `Sex`, `Race`.
 - New `Player.Available` is a raw pointer check, not `Object != null`. Do not treat it as proof that
   `Player.Object` is non-null: members built on `Object?.` are safe either way, `Name` and anything
   you dereference yourself (`Player.Object.X`) are not.
+- `Player.Available` is false during every zone change, because the local player object is gone
+  until the new area loads. It is not a logout test: automation that stops on `!Player.Available`
+  stops at each teleport. Use `Svc.ClientState.IsLoggedIn` to detect logout and skip the tick
+  while no local player exists.
 - `Player.Character`, `Player.BattleChara`, `Player.GameObject` return null pointers when there is
   no player. Check before `->`.
 - `Player.HomeAetheryteTerritory` and `Player.IsInHomeDC` use `RowRef.Value`, which throws on an
