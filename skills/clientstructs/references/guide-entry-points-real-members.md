@@ -94,6 +94,12 @@ views with `*SortedCount`.
   `IsInPvP()`, `IsJumping()`, `GetParentCharacter()`.
 - `BattleChara` (0x3810, `Inherits<Character>`): `StatusManager`, `CastInfo`,
   `ActionEffectHandler`, `ForayInfo`, `RidePillion(seat)`.
+- Riding pillion: a seated passenger has `Character.Mode ==
+  CharacterModes.RidingPillion` (`ModeParam` is the seat number), which is a
+  firmer test than distance to the mount for a driver that must wait for its
+  riders. Observed on 2026-12-23: the text command needs a target,
+  `/ridepillion <t>` or `/ridepillion <t> N`; without one the game answers
+  that a valid target name is required.
 - `StatusManager` (0x3E0): `Status` (Span<Status>, 60: `StatusId`, `Param`,
   `RemainingTime`, `SourceObject`), `NumValidStatuses`, `HasStatus(id,
   sourceId=0xE0000000)`, `GetStatusIndex`, `GetRemainingTime(idx)`,
@@ -117,6 +123,16 @@ am->GetCurrentCharges(id); ActionManager.GetMaxCharges(id, 0); ActionManager.Get
 ActionManager.CanUseActionOnTarget(id, target); am->IsActionTargetInRange(type, id);
 ```
 `ActionType` enum (`uint`, sequential): `None=0, Action=1, Item=2, EventItem=3, EventAction=4, GeneralAction=5, BuddyAction=6, MainCommand=7, Companion=8, CraftAction=9, Unk10, PetAction=11, Unk12, Mount=13, PvPAction=14, FieldMarker=15, ChocoboRaceAbility=16, ChocoboRaceItem=17, Unk18, BgcArmyAction=19, Ornament=20`. `RecastDetail`: `IsActive`, `ActionId`, `Elapsed`, `Total`.
+
+`ActionType.GeneralAction` ids are `GeneralAction` sheet rows, not `Action`
+rows. Treasure hunt: Decipher is row 19 (its `Action` link is 1694) and Dig is
+row 20 (`Action` 1695). Observed on 2026-12-23: Decipher opens
+`SelectIconString` to choose the map, and some maps open a portal straight
+from the dig, with no coffer and no fight. `EventItemManager.Instance()`
+(`Client.Game`; indexed in `all-structs.txt`, not in the curated set) has
+`GetTreasureHuntRank()` (`uint`, a `TreasureHuntRank` row) and
+`GetTreasureSpotSubKey()` (`ushort`, the `TreasureSpot` subrow) for the
+deciphered map the character holds. Both signatures were read at this pin.
 
 ### Inventory
 
