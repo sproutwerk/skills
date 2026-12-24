@@ -105,6 +105,7 @@ when the requested behavior depends on their edge cases.
 | Nonempty route stalls | Check partial routes, coordinates/floor, flight eligibility, client-path metadata and movement ownership |
 | Path idle before arrival | Treat as stopped/failed; check user-input/stuck settings and pending SimpleMove |
 | Stop followed by movement | Look for a pending SimpleMove result or stuck retry; apply owned cleanup from the consumer reference |
+| Path running, position unchanged | Blocked by a wall, a closed door or the wrong mode; run the consumer watchdog in [field observations](#field-observations-2026-12-23) |
 
 Do not repeatedly call SimpleMove every frame. Requests can replace another
 path, false can mean an existing query is still pending, and automatic stuck
@@ -112,6 +113,43 @@ retry has no attempt cap in `AsyncMoveRequest`. Use the consumer's deadline and
 a finite retry policy. Retry a corrected query only after its previous task
 settles and context is revalidated. Do not fall back from an empty path to a
 straight `Path.MoveTo([destination], ...)` route through unverified geometry.
+
+## Field observations (2026-12-23)
+
+Seen while a consumer plugin drove `SimpleMove.*` through open-world zones and
+a multi-level instanced area. The installed build was not matched to this pin.
+A sentence marked *Source* also follows from the pinned code; the rest is
+observed behaviour, not a contract.
+
+- **Diving needs `fly=true`.** With `ConditionFlag.Diving` set, a request with
+  `fly=false` returned true and the character did not move. Passing `fly=true`
+  whenever Diving worked. A character swimming on the surface could not be
+  pathed to an underwater point; it had to dive first. *Source:* `fly` selects
+  the volume query over the mesh query, and a request is accepted whether or
+  not either one finds a route.
+- **A blocked path never ends.** Pushing against a wall or a closed gate left
+  `Path.IsRunning` true and `Path.NumWaypoints` at 1 indefinitely. *Source:* a
+  waypoint is removed only when the player passes within tolerance of it, and
+  `StopOnStuck` defaults to false. A consumer that waits for idle before
+  asking again waits forever. Keep a watchdog in the consumer: while a path is
+  running, if the position has changed by less than about 0.7y for about 4
+  seconds and the character is neither casting nor between areas, call
+  `Path.Stop` and request again from the current position. Count these against
+  the run's retry budget.
+- **The mesh does not know door state.** `SimpleMove.PathfindAndMoveTo`
+  returned true for a destination beyond a closed gate, and the character
+  walked into the gate. Judge progress by position, never by acceptance.
+- **Height selects the level.** In chambers joined by descending passages, a
+  path requested from inside a chamber to a distant object routed to a
+  different, closed gate and stalled. What worked after a gate opened: sample
+  rings around the gate (10, 14 and 18y) with `Query.Mesh.PointOnFloor`,
+  starting about 6y above the gate's height with `halfExtentXZ` 1.5, keep a
+  hit on the far side whose height fits the next level, and walk to that
+  point first. `Query.Mesh.IsPointOnMesh(p, halfExtentY, allowUnreachable)`
+  tells whether floor exists under a sampled point.
+- **Interaction range is short.** Event objects (portals, coffers, gates) did
+  not answer an interact from 3y and did from 1 to 2y. Approach to within 2y
+  before interacting, whatever tolerance the path used.
 
 ## BossMod and other movement systems
 

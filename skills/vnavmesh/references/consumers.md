@@ -129,6 +129,9 @@ The follower's waypoint test uses distance to the segment traversed between
 frames, so it can consume a point after passing it.
 
 If the path becomes idle away from the destination, report stopped/failed.
+A path can also stay running while the character makes no progress, for
+example against a closed door; watch position as well as path state, as in
+[field observations](navigation.md#field-observations-2026-12-23).
 Distinguish cancellation from success even when the final position happens to
 be close. A successful path query is not proof that movement will finish;
 continue monitoring through the movement deadline.
