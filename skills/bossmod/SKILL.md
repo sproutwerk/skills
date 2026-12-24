@@ -27,7 +27,7 @@ workflow below is separate from the revision-specific APIs in the references.
 | --- | --- |
 | Call IPC, inspect availability, manage presets or transient strategies | [IPC contracts](references/ipc.md) |
 | Write an encounter component, state machine, or module pack | [Module authoring](references/modules.md) |
-| Interpret world state, AI hints, rotation selection, or stop controls | [World state and automation](references/world-and-rotation.md) |
+| Interpret world state, AI hints, rotation selection, or stop controls; share movement with a path follower | [World state and automation](references/world-and-rotation.md) |
 | Reproduce a mechanic, debug loading, or plan a build | [Replay and development](references/development.md) |
 | Identify the provider or port an integration | [Fork boundary](references/fork-boundary.md) |
 | Locate source, dependency pins, and verification limits | [Provenance](references/provenance.md) |

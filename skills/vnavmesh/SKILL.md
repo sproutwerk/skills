@@ -29,7 +29,7 @@ target source before relying on them.
 | --- | --- |
 | Bind IPC, query a route, distinguish state and return types | [IPC contracts](references/ipc.md) |
 | Start/stop movement, cancel work, observe arrival, integrate a script | [Consumer lifecycle and bounded example](references/consumers.md) |
-| Diagnose loading, bad coordinates, flight, empty paths or retries | [Navigation and troubleshooting](references/navigation.md) |
+| Diagnose loading, bad coordinates, flight, diving, empty or stalled paths, closed doors or retries | [Navigation and troubleshooting](references/navigation.md) |
 | Inspect source, dependencies, actual callers or redistribution terms | [Provenance](references/provenance.md), [notice](NOTICE.md) |
 
 ## Integration workflow

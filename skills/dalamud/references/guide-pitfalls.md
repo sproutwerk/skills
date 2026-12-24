@@ -28,6 +28,19 @@
   you actually use.
 - **`TerritoryChanged` can fire before objects exist** *(community knowledge, unverified)*. Wait for
   `ICondition[ConditionFlag.BetweenAreas]` to clear before reading the object table.
+- **`ConditionFlag.BoundByDuty` does not mean "inside an instance".** Observed on 2026-12-23: it is
+  also set in the open world after a treasure-hunt dig opens a portal. Test the current
+  `ContentFinderCondition` (ClientStructs `GameMain.Instance()->CurrentContentFinderConditionId`,
+  zero outside instanced content; ECommons `Player.IsInDuty`) or the territory's
+  `TerritoryIntendedUse`.
+- **Failures that return nothing still reach the log.** A refused action or command often yields
+  no error to the caller, only a line such as "requires a valid target name" or "cannot carry any
+  more". While an automation runs, record `XivChatType.ErrorMessage` lines from
+  `IChatGui.ChatMessage`; the kinds are in `references/topic-sestring-chat.md`. This reads chat
+  and sends none.
+- **Coordinating several clients**: have each client read the game state they share (party list
+  positions, mounts, open prompts, duty state) and do not send chat of any kind as a message bus.
+  Chat goes through the server and is visible there; the state is what each client acts on anyway.
 - **Renaming the configuration class or assembly** orphans saved configs (`$type`). Keep the name or
   migrate by hand.
 - **`Lumina.Excel.Sheets.Action` / `Status` clash** with `System.Action` and Dalamud's status types

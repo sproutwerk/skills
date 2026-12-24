@@ -94,6 +94,12 @@ UI and helpers
 - **`TryGetDalamudPlugin` with the default `ignoreCache: false` throws without
   `Module.DalamudReflector`**, outside its own try block. All three consumers read pass
   `ignoreCache: true`.
+- **`Player.Available` is false during every zone change.** Treating it as "logged out" stops
+  automation on each teleport. Use `Svc.ClientState.IsLoggedIn` for logout and skip the tick
+  while there is no local player.
+- **`Map.FindClosestAetheryte` can return a row that cannot be teleported to** (it does not check
+  `IsAetheryte`), and `FindPrimaryAetheryte` can then answer with another zone's aetheryte →
+  `references/topic-game.md`, Map.
 - **`GetFoP` returns `null` for a missing member, `SetFoP` throws.**
 - **`ContainsIgnoreCase` is a collection-membership test**, not a substring test.
 - **`GenericHelpers.UseAsyncKeyCheck` is inverted** relative to its name.

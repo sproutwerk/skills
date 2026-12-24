@@ -41,7 +41,7 @@ discipline is the durable part. Probe gates at runtime, and recheck
 | --- | --- |
 | Bind a gate, know what it calls, what it returns and whether it refuses when busy | [IPC contracts](references/ipc.md) |
 | Drive Lifestream with `/li` text or `ExecuteCommand`, parse an alias, read the help | [Command grammar](references/commands.md) |
-| Teleport near a position in another zone, wait for arrival, change world, move along a path | [Travel, waiting and pitfalls](references/travel.md) |
+| Teleport near a position in another zone, wait for arrival, answer a party teleport offer, change world, move along a path | [Travel, waiting and pitfalls](references/travel.md) |
 | Inspect pins, copied files, the release gap or redistribution terms | [Provenance](references/provenance.md), [notice](NOTICE.md) |
 
 ## Integration workflow
