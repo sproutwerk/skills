@@ -68,6 +68,12 @@ split out, so old masks and values above 110 no longer apply. For system message
 (`ILogMessage`: `LogMessageId`, `GameData`, `Parameters`, `TryGetIntParameter`, `TryGetStringParameter`,
 `SourceEntity`, `TargetEntity`, `PreventOriginal()`).
 
+Kinds worth logging as automation diagnostics (used in game on 2026-12-23; names from the pinned enum):
+`ErrorMessage = 60` at all times, and inside a duty also `SystemMessage = 57`, `SystemError = 58`, `NPCDialogue = 61`
+and `NPCDialogueAnnouncements = 68`, to capture what the game announces there. Throttle repeats by text. `LogKind`
+is already free of the relation bits in API 15; code that receives a raw kind from an older API masks it with `0x7F`
+before comparing.
+
 Macro/payload encoding reference (macro codes `0x06`-`0x61`, expressions, global parameters):
 `references/docs/docs/plugin-development/sestring.mdx` (2456 lines).
 
