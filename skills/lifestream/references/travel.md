@@ -195,6 +195,17 @@ check the player position against your last point. Lifestream also publishes
 a shared Dalamud data entry `Lifestream.PathIsRunning` (`bool[]`, index 0)
 through `GetOrCreateData`; it mirrors the same state and is not an IPC gate.
 
+## Party teleport offers (observed 2026-12-23)
+
+This is game behaviour, not Lifestream's. When a party member teleports, the
+other members in the same zone get a `SelectYesno` prompt whose English text
+starts with "Accept Teleport to". A consumer that follows that member can
+accept the offer in place of its own `Teleport` call, then wait and verify
+the territory as usual. A consumer that is not following should decline it:
+an unanswered offer stays open and sits in front of the prompts the consumer
+does expect. Match the prompt by its text in the client's language, and
+answer only this prompt.
+
 ## Known pitfalls, from the source
 
 - A refused request looks like success. `ChangeWorld` returns `true` before
@@ -224,6 +235,15 @@ through `GetOrCreateData`; it mirrors the same state and is not an IPC gate.
   `TeleportService.ReliableTeleportToAetheryte` (used by the
   `Teleport_to_Aetheryte` alias kind) retries on a throttle, but is not
   exposed over IPC.
+- `Teleport` with an id that is not in the character's aetheryte list (an
+  aethernet shard, a hidden `Aetheryte` row, a locked aetheryte) returns
+  `false` and writes only to Lifestream's internal log. No exception and no
+  chat line reach the caller, so a wrapper that drops the `bool` sees nothing
+  happen. Observed on 2026-12-23 with a hidden row picked by a
+  nearest-aetheryte helper: the consumer waited for a zone change until its
+  own timeout. Validate the id first (`IsAetheryte` and the intended
+  `Territory`), bound the wait for `BetweenAreas`, and on timeout choose the
+  destination again; do not resend the same id.
 - `GetRealTerritoryType()` depends on `TerritoryWatcher` having seen a
   residential outdoor zone since load; inside a house loaded fresh it falls
   back to the raw territory and the plugin warns about data reliability.
