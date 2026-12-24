@@ -175,3 +175,44 @@ settings. This provider does not expose the live `WorldState`, complete
 `AIHints`, or a generic timeline query. Explain that limit instead of claiming
 an active encounter from `HasModuleByDataId` or obtaining private state through
 an unreviewed reflection fallback.
+
+## Sharing a character with a path follower
+
+A pattern a consumer plugin used in game on 2026-12-23 while it also drove
+vnavmesh. The installed BossMod build was not matched to this pin. The module,
+track and option names below were checked in the pinned upstream source; those
+module files are not part of this snapshot.
+
+- **One consumer-owned preset.** Create it, call `Presets.SetActive(name)` or
+  `SetActiveList`, and read the selection back about once a second. Reassert
+  when the readback is no longer that preset. The manager changes the list on
+  its own: a death in combat with `AutorotationConfig.ClearPresetOnDeath`
+  (default true) replaces it with the force-disable sentinel, and
+  `ClearPresetOnCombatEnd` (default false) clears it when combat ends. After
+  such a death `GetActive` returns the sentinel's empty name and
+  `GetForceDisabled` is true, the same readings a user's own force-disable
+  gives. Reassert only inside a run the user started in this mode, and stop
+  when the run ends.
+- **`AIConfig.Enabled` adds `VBM Multibox`** beside the consumer's preset when
+  modules rebuild, so `GetActive`, which answers only for exactly one preset,
+  reads null. Compare with `GetActiveList`, or turn the setting off for the
+  run through `Configuration` and restore the value read beforehand.
+- **One mover at a time.** Switch BossMod's movement module with
+  `Presets.AddTransientStrategy(preset,
+  "BossMod.Autorotation.MiscAI.NormalMovement", "Destination", value)`:
+  `None` while the consumer's path runs, `Pathfind` while fighting. The preset
+  must already contain that module. Stop the consumer's path before switching
+  to `Pathfind`.
+- **Reapply transient values after a reassert.** The consumer did so each
+  time. At this pin the values are stored on the preset object in the
+  database, so `SetActive` keeps them, while `Create` with `overwrite` true
+  replaces that object and drops them. Reapplying costs one call per track
+  and covers both cases.
+- **Pulling idle enemies.** `BossMod.Autorotation.MiscAI.AutoTarget` has a
+  track `Everything` ("Prioritize EVERYTHING") with options `Disabled` and
+  `Enabled`; the IPC takes those names as strings. In source, `Enabled` raises
+  targets at `PriorityUndesirable` (enemies not in combat, or fighting another
+  party) to priority 0, except striking dummies and within the `MaxTargets`
+  track. That suits instanced content where every enemy belongs to the party.
+  The consumer set it through `AddTransientStrategy`; its effect in game was
+  not confirmed.

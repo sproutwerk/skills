@@ -149,6 +149,9 @@ caller token. Coordinate ownership and clear only the preset/module/track the
 integration owns. Broad clear methods return true for a found container even
 when its list was empty. Single-track clear returns false if no entry existed.
 
+A worked use of these calls, with checked module, track and option names, is
+in [sharing a character with a path follower](world-and-rotation.md#sharing-a-character-with-a-path-follower).
+
 `TargetEnemyOID` selects `StrategyTarget.EnemyByOID`, which resolves the nearest
 matching potential target to the player. Its `int oid` is the actor data/OID,
 not an actor instance ID. It does not guarantee a target is present.
