@@ -1,10 +1,15 @@
 # Lists and quantities
 
 Source: [AutoGatherList.cs](source/GatherBuddy/AutoGather/Lists/AutoGatherList.cs),
-[AutoGatherListsManager.cs](https://github.com/FFXIV-CombatReborn/GatherBuddyReborn/blob/24f24fd5e91035a4c61230f6681e2ef11f085fea/GatherBuddy/AutoGather/Lists/AutoGatherListsManager.cs),
-[ActiveItemList.cs](https://github.com/FFXIV-CombatReborn/GatherBuddyReborn/blob/24f24fd5e91035a4c61230f6681e2ef11f085fea/GatherBuddy/AutoGather/Lists/ActiveItemList.cs),
+[AutoGatherListsManager.cs](https://github.com/FFXIV-CombatReborn/GatherBuddyReborn/blob/3f1feee2da159b7014497d87a41cdbe0710f3029/GatherBuddy/AutoGather/Lists/AutoGatherListsManager.cs),
+[ActiveItemList.cs](https://github.com/FFXIV-CombatReborn/GatherBuddyReborn/blob/3f1feee2da159b7014497d87a41cdbe0710f3029/GatherBuddy/AutoGather/Lists/ActiveItemList.cs),
 [GatherableExtensions.cs](source/GatherBuddy/AutoGather/Extensions/GatherableExtensions.cs),
-and [AutoGather.Gather.cs](https://github.com/FFXIV-CombatReborn/GatherBuddyReborn/blob/24f24fd5e91035a4c61230f6681e2ef11f085fea/GatherBuddy/AutoGather/AutoGather.Gather.cs).
+and [AutoGather.Gather.cs](https://github.com/FFXIV-CombatReborn/GatherBuddyReborn/blob/3f1feee2da159b7014497d87a41cdbe0710f3029/GatherBuddy/AutoGather/AutoGather.Gather.cs).
+
+In 7.5.8.33, `AutoGatherList` normalizes gatherable sources and saves entries
+by item ID. Keep the serialized spelling `PrefferedLocations`. The optional
+`CreatedByCraftingIpc` flag identifies lists created through crafting IPC.
+Omitting it leaves the flag false.
 
 ## Target counts
 

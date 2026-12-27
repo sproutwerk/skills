@@ -8,6 +8,7 @@
 public static class ExcelItemHelper
     public static Item? Get(int rowId) => Get((uint)rowId);
     public static Item? Get(uint rowId) => Svc.Data.GetExcelSheet<Item>()!.GetRowOrDefault(rowId);
+    public static bool IsEquippableBy(this Item item, Job job, int? level = null)
     public static string GetName(uint id, bool includeID = false)
     public static float GetCooldown(this Item item)
     public static string GetName(this Item? item, bool includeID = false)

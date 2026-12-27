@@ -45,7 +45,9 @@ public sealed class ModulePackService(IDalamudPluginInterface dalamud, IPluginLo
 
     public IEnumerable<Assembly> Loaded => _loadContexts.Values.SelectMany(c => c.Assemblies);
 
-    // fired after all the registries have processed a file change event
+    // fired when a reload is triggered, before any registries have processed anything
+    public readonly Event BeforeModified = new();
+    // fired after all the registries are done
     public readonly Event Modified = new();
 
     async Task IHostedService.StartAsync(CancellationToken cancellationToken)
@@ -85,8 +87,6 @@ public sealed class ModulePackService(IDalamudPluginInterface dalamud, IPluginLo
             }
 
         ReloadAll(assembliesOld, assembliesNew);
-
-        Modified.Fire();
     }
 
     private void OnFileRenamed(RenamedEventArgs e)
@@ -124,7 +124,6 @@ public sealed class ModulePackService(IDalamudPluginInterface dalamud, IPluginLo
         ReloadAll(ctxOld?.Assemblies ?? [], ctxNew?.Assemblies ?? []);
         ctxOld?.Unload();
 
-        Modified.Fire();
         Service.ShowNotification($"Reloaded {Path.GetFileName(fullPath)}");
     }
 
@@ -135,18 +134,19 @@ public sealed class ModulePackService(IDalamudPluginInterface dalamud, IPluginLo
             ReloadAll(ctx.Assemblies, []);
             ctx.Unload();
 
-            Modified.Fire();
             Service.ShowNotification($"Unloaded {Path.GetFileName(fullPath)}");
         }
     }
 
     public void ReloadAll(IEnumerable<Assembly> oldAssemblies, IEnumerable<Assembly> newAssemblies)
     {
+        BeforeModified.Fire();
         Service.Config.Reload(oldAssemblies, newAssemblies);
         BossModuleRegistry.Reload(oldAssemblies, newAssemblies);
         RotationModuleRegistry.Reload(oldAssemblies, newAssemblies);
         ZoneModuleRegistry.Reload(oldAssemblies, newAssemblies);
         AnalyzerRegistry.Reload(oldAssemblies, newAssemblies);
+        Modified.Fire();
     }
 
     private void InstallLibraries(FileInfo assemblyLocation)

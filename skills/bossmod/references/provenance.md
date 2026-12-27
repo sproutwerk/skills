@@ -1,10 +1,10 @@
 # Source pins and verification
 
-Reviewed on 2026-11-13 against
-[awgil/ffxiv_bossmod](https://github.com/awgil/ffxiv_bossmod/tree/c50e67f37aa22f86d064489913ec9887f116accf),
-commit `c50e67f37aa22f86d064489913ec9887f116accf`, the `master` head on that
-date and the commit tagged `v7.5.8.2`. [Common.targets](source/Common.targets)
-declares version `7.5.8.2` for every project; the plugin project no longer
+Reviewed on 2026-12-26 against
+[awgil/ffxiv_bossmod](https://github.com/awgil/ffxiv_bossmod/tree/9b2682e75e32faa1e7db22b41967c0a8aed8e6d2),
+commit `9b2682e75e32faa1e7db22b41967c0a8aed8e6d2`, the `master` head on that
+date. Tag `v7.5.8.29` points to a different commit. [Common.targets](source/Common.targets)
+declares version `7.5.8.29` for every project; the plugin project no longer
 carries its own version. The manifest names `BossMod` / `Boss Mod` and author
 `veyn`, and the SDK reference is `Dalamud.NET.Sdk/15.0.0`.
 
@@ -48,7 +48,7 @@ The upstream git tree and [.gitmodules](source/.gitmodules) record:
 
 | Submodule | Repository | Gitlink revision |
 | --- | --- | --- |
-| `FFXIVClientStructs` | `https://github.com/aers/FFXIVClientStructs` | `fb26505058f33791e31c029e3678dbe70378b972` |
+| `FFXIVClientStructs` | `https://github.com/aers/FFXIVClientStructs` | `73c88ae0d115db0d859ffff2a55c106d7e268526` |
 | `DalaMock` | `https://github.com/xanunderscore/DalaMock.git` | `814fc7c10adde7c496d2df0929b2c118bc29ff31` |
 
 [Common.targets](source/Common.targets) sets `LocalCS=false` and

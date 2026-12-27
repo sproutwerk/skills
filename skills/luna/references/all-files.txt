@@ -470,6 +470,7 @@ Luna.Targa/Luna.Targa/Structs/Package.cs
 Luna.Targa/Luna.Targa/Structs/PixelType.cs
 Luna.Targa/Luna.Targa/TargaReader.cs
 Luna.Targa/Luna.Targa/TargaWriter.cs
+Luna/Luna.Generators/Analyzers/CreatableServiceRule.cs
 Luna/Luna.Generators/Analyzers/EnumValuesRule.cs
 Luna/Luna.Generators/Analyzers/StringU8LiteralRule.cs
 Luna/Luna.Generators/Analyzers/Utf8LiteralRule.cs
@@ -489,6 +490,9 @@ Luna/Luna.Generators/IpcGenerator.Model.cs
 Luna/Luna.Generators/IpcGenerator.cs
 Luna/Luna.Generators/LunaGenerator.cs
 Luna/Luna.Generators/NamedEnumGenerator.cs
+Luna/Luna.Generators/SharedHook/SharedHookAttribute.cs
+Luna/Luna.Generators/SharedHook/SharedHookEmitter.cs
+Luna/Luna.Generators/SharedHook/SharedHookGenerator.cs
 Luna/Luna.Generators/StrongTypeGenerator.cs
 Luna/Luna.Generators/TooltipEnumGenerator.cs
 Luna/Luna.Generators/Utility/FormattingRewriter.cs
@@ -525,10 +529,12 @@ Luna/Luna.Tests/.verified/StrongTypeTests.GenerateStrongType#StrongTypeAttribute
 Luna/Luna.Tests/AssociatedEnumTests.cs
 Luna/Luna.Tests/AutoUtf8TranscodeTests.cs
 Luna/Luna.Tests/ConfigTests.cs
+Luna/Luna.Tests/CreatableServiceTests.cs
 Luna/Luna.Tests/Initializer.cs
 Luna/Luna.Tests/IpcTests.cs
 Luna/Luna.Tests/JsonRecoveryTests.cs
 Luna/Luna.Tests/NamedEnumTests.cs
+Luna/Luna.Tests/SharedHookTests.cs
 Luna/Luna.Tests/StrongTypeTest.cs
 Luna/Luna/Colors/ColorCache.cs
 Luna/Luna/Colors/ColorCombos.cs
@@ -620,6 +626,7 @@ Luna/Luna/DirectX/ImageProcessing/ShaderFilterEffect.cs
 Luna/Luna/DirectX/ImageProcessing/SubGraphEffect.cs
 Luna/Luna/DirectX/ImageProcessing/WrapEffectBase.cs
 Luna/Luna/ErrorWindow.cs
+Luna/Luna/Events/ActionEvent.cs
 Luna/Luna/Events/EventBase.cs
 Luna/Luna/Extensions/ArrayExtensions.cs
 Luna/Luna/Extensions/AwesomeIconExtensions.cs
@@ -717,8 +724,11 @@ Luna/Luna/GameInterop/FastHook.cs
 Luna/Luna/GameInterop/HookData.cs
 Luna/Luna/GameInterop/HookManager.cs
 Luna/Luna/GameInterop/HookManagerDrawer.cs
+Luna/Luna/GameInterop/HookResolveData.cs
 Luna/Luna/GameInterop/SafeResourceHandle.cs
 Luna/Luna/GameInterop/SafeTextureHandle.cs
+Luna/Luna/GameInterop/SharedHookBase.cs
+Luna/Luna/GameInterop/SharedHookDataShare.cs
 Luna/Luna/GlobalUsings.cs
 Luna/Luna/Ipc/ActionProvider.cs
 Luna/Luna/Ipc/ActionSubscriber.cs
@@ -734,6 +744,7 @@ Luna/Luna/Ipc/FuncSubscriber.cs
 Luna/Luna/Ipc/IAdapterFactory.cs
 Luna/Luna/Ipc/IpcObjectManager.cs
 Luna/Luna/Ipc/PluginSubscriber.cs
+Luna/Luna/Ipc/SharedLifetimeHacks.cs
 Luna/Luna/Json/JsonElementExtensions.cs
 Luna/Luna/Json/JsonFunctions.cs
 Luna/Luna/Json/JsonObjectConversion.cs
@@ -830,6 +841,7 @@ Luna/Luna/Utility/LunaHelpers.cs
 Luna/Luna/Utility/ModifierHelper.cs
 Luna/Luna/Utility/NullValue.cs
 Luna/Luna/Utility/OptionalBool.cs
+Luna/Luna/Utility/OptionalPointer.cs
 Luna/Luna/Utility/QuadBool.cs
 Luna/Luna/Utility/ValueCollection.cs
 Luna/Luna/Utility/WindowsFunctions.cs

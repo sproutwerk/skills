@@ -6,8 +6,8 @@ Files copied from upstream projects keep their upstream copyright and license:
 
 | Files | Source | License | License text |
 | --- | --- | --- | --- |
-| `references/structs/`, `references/attributes/`, `references/runtime/`, `references/generator/`, `references/ida/`, `references/upstream-docs/` | [aers/FFXIVClientStructs](https://github.com/aers/FFXIVClientStructs) at `80cb4a7b7e11a6702e2eb8839afd301a918c638e` | MIT | `references/licenses/FFXIVClientStructs-MIT.txt` |
-| `references/ecommons/Callback.cs` | [NightmareXIV/ECommons](https://github.com/NightmareXIV/ECommons), `ECommons/Automation/Callback.cs`; identical to upstream at `bc38dc71340fa3b266de58e3d6d876a73313b61e` | MIT | `references/licenses/ECommons-MIT.txt` |
+| `references/structs/`, `references/attributes/`, `references/runtime/`, `references/generator/`, `references/ida/`, `references/upstream-docs/` | [aers/FFXIVClientStructs](https://github.com/aers/FFXIVClientStructs) at `996502744f041bcdef47e3b57498bca4a8fe7518` | MIT | `references/licenses/FFXIVClientStructs-MIT.txt` |
+| `references/ecommons/Callback.cs` | [NightmareXIV/ECommons](https://github.com/NightmareXIV/ECommons), `ECommons/Automation/Callback.cs`; identical to upstream at `534c249d04c91e868351115afa7758184c8c3fdf` | MIT | `references/licenses/ECommons-MIT.txt` |
 
 `references/ida/data.yml.excerpt` is a hand-cut excerpt of upstream `ida/data.yml` and stays under the FFXIVClientStructs license. Both license texts match the upstream license files at the revisions above. `references/provenance.md` records how the snapshot was taken.
 

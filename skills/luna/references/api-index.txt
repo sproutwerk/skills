@@ -1,3 +1,6 @@
+Luna/Luna.Generators/Analyzers/CreatableServiceRule.cs:10:public sealed class CreatableServiceRule : DiagnosticAnalyzer
+Luna/Luna.Generators/Analyzers/CreatableServiceRule.cs:12: public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics { get; } = [Rule];
+Luna/Luna.Generators/Analyzers/CreatableServiceRule.cs:14: public override void Initialize(AnalysisContext context)
 Luna/Luna.Generators/Analyzers/EnumValuesRule.cs:11:public sealed class EnumValuesRule : DiagnosticAnalyzer
 Luna/Luna.Generators/Analyzers/EnumValuesRule.cs:13: public override void Initialize(AnalysisContext context)
 Luna/Luna.Generators/Analyzers/EnumValuesRule.cs:20: public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics { get; } = [Rule];
@@ -53,18 +56,23 @@ Luna/Luna.Generators/DataAdapterMethod/AdapterMethodAttribute.cs:9: public const
 Luna/Luna.Generators/DataAdapterMethod/AdapterMethodAttribute.cs:13: public static CompilationUnitSyntax CreateAttribute()
 Luna/Luna.Generators/DataAdapterMethod/DataAdapterGenerator.cs:10:public sealed class DataAdapterGenerator : IIncrementalGenerator
 Luna/Luna.Generators/DataAdapterMethod/DataAdapterGenerator.cs:19: public void Initialize(IncrementalGeneratorInitializationContext context)
-Luna/Luna.Generators/DataAdapterMethod/DataAdapterMethodEntry.cs:17: public readonly IMethodSymbol     Method       = method;
-Luna/Luna.Generators/DataAdapterMethod/DataAdapterMethodEntry.cs:18: public readonly int               Id           = id;
-Luna/Luna.Generators/DataAdapterMethod/DataAdapterMethodEntry.cs:19: public readonly INamedTypeSymbol? IdEnumType   = enumType;
-Luna/Luna.Generators/DataAdapterMethod/DataAdapterMethodEntry.cs:20: public readonly IFieldSymbol?     IdEnumMember = enumMember;
-Luna/Luna.Generators/DataAdapterMethod/DataAdapterMethodEntry.cs:22: public readonly string SubscriptionEvent   = subscriptionEvent ?? string.Empty;
-Luna/Luna.Generators/DataAdapterMethod/DataAdapterMethodEntry.cs:23: public readonly string UnsubscriptionEvent = unsubscriptionEvent ?? string.Empty;
-Luna/Luna.Generators/DataAdapterMethod/DataAdapterMethodEntry.cs:25: public int Arity
-Luna/Luna.Generators/DataAdapterMethod/DataAdapterMethodEntry.cs:28: public bool IsEvent
-Luna/Luna.Generators/DataAdapterMethod/DataAdapterMethodEntry.cs:31: public int CombinedArity
-Luna/Luna.Generators/DataAdapterMethod/DataAdapterMethodEntry.cs:34: public bool IsFunction
-Luna/Luna.Generators/DataAdapterMethod/DataAdapterMethodEntry.cs:37: public bool DisposeOnFailure
-Luna/Luna.Generators/DataAdapterMethod/DataAdapterMethodEntry.cs:40: public bool AlwaysAlive
+Luna/Luna.Generators/DataAdapterMethod/DataAdapterMethodEntry.cs:24: public readonly ExpressionSyntax Target                = target;
+Luna/Luna.Generators/DataAdapterMethod/DataAdapterMethodEntry.cs:25: public readonly MethodKind       Kind                  = kind;
+Luna/Luna.Generators/DataAdapterMethod/DataAdapterMethodEntry.cs:26: public readonly bool             IsIndexer             = isIndexer;
+Luna/Luna.Generators/DataAdapterMethod/DataAdapterMethodEntry.cs:27: public readonly TypeSyntax?      ReturnType            = returnType;
+Luna/Luna.Generators/DataAdapterMethod/DataAdapterMethodEntry.cs:28: public readonly bool             ReturnIsReferenceType = returnIsReferenceType;
+Luna/Luna.Generators/DataAdapterMethod/DataAdapterMethodEntry.cs:29: public readonly Location?        Location              = location;
+Luna/Luna.Generators/DataAdapterMethod/DataAdapterMethodEntry.cs:31: public readonly (TypeSyntax Type, bool IsReferenceType)[] Parameters = parameters;
+Luna/Luna.Generators/DataAdapterMethod/DataAdapterMethodEntry.cs:33: public readonly int               Id           = id;
+Luna/Luna.Generators/DataAdapterMethod/DataAdapterMethodEntry.cs:34: public readonly INamedTypeSymbol? IdEnumType   = enumType;
+Luna/Luna.Generators/DataAdapterMethod/DataAdapterMethodEntry.cs:35: public readonly IFieldSymbol?     IdEnumMember = enumMember;
+Luna/Luna.Generators/DataAdapterMethod/DataAdapterMethodEntry.cs:37: public readonly string SubscriptionEvent   = subscriptionEvent ?? string.Empty;
+Luna/Luna.Generators/DataAdapterMethod/DataAdapterMethodEntry.cs:38: public readonly string UnsubscriptionEvent = unsubscriptionEvent ?? string.Empty;
+Luna/Luna.Generators/DataAdapterMethod/DataAdapterMethodEntry.cs:40: public int Arity
+Luna/Luna.Generators/DataAdapterMethod/DataAdapterMethodEntry.cs:43: public bool IsEvent
+Luna/Luna.Generators/DataAdapterMethod/DataAdapterMethodEntry.cs:46: public bool IsFunction
+Luna/Luna.Generators/DataAdapterMethod/DataAdapterMethodEntry.cs:49: public bool DisposeOnFailure
+Luna/Luna.Generators/DataAdapterMethod/DataAdapterMethodEntry.cs:52: public bool AlwaysAlive
 Luna/Luna.Generators/IpcGenerator.Model.cs:7: public readonly TypeDefinition                DeclaringType;
 Luna/Luna.Generators/IpcGenerator.Model.cs:8: public readonly TypeKind                      DeclaringTypeKind;
 Luna/Luna.Generators/IpcGenerator.Model.cs:9: public readonly string                        DeclaringTypeNamespace;
@@ -132,6 +140,11 @@ Luna/Luna.Generators/NamedEnumGenerator.cs:16: public readonly ValueCollection<(
 Luna/Luna.Generators/NamedEnumGenerator.cs:18: public NamedEnumData(string name, string methodName, string unknownName, bool utf16, bool utf8, string @namespace, string @class,
 Luna/Luna.Generators/NamedEnumGenerator.cs:33:public sealed class NamedEnumGenerator : IIncrementalGenerator
 Luna/Luna.Generators/NamedEnumGenerator.cs:66: public void Initialize(IncrementalGeneratorInitializationContext context)
+Luna/Luna.Generators/SharedHook/SharedHookAttribute.cs:9: public const string MetadataName = $"Luna.Generators.{nameof(SharedHookAttribute)}";
+Luna/Luna.Generators/SharedHook/SharedHookAttribute.cs:11: public static CompilationUnitSyntax CreateAttribute()
+Luna/Luna.Generators/SharedHook/SharedHookEmitter.cs:24: public CompilationUnitSyntax Generate()
+Luna/Luna.Generators/SharedHook/SharedHookGenerator.cs:10:public sealed class SharedHookGenerator : IIncrementalGenerator
+Luna/Luna.Generators/SharedHook/SharedHookGenerator.cs:17: public void Initialize(IncrementalGeneratorInitializationContext context)
 Luna/Luna.Generators/StrongTypeGenerator.cs:9: public readonly TypeDefinition Name;
 Luna/Luna.Generators/StrongTypeGenerator.cs:10: public readonly TypeDefinition BaseType;
 Luna/Luna.Generators/StrongTypeGenerator.cs:11: public readonly string         Namespace;
@@ -225,15 +238,21 @@ Luna/Luna.Generators/Utility/SyntaxExtensions.cs:67: public SyntaxToken Identifi
 Luna/Luna.Generators/Utility/SyntaxExtensions.cs:70: public IdentifierNameSyntax IdentifierName()
 Luna/Luna.Generators/Utility/SyntaxExtensions.cs:73: public SyntaxTrivia Comment()
 Luna/Luna.Generators/Utility/SyntaxExtensions.cs:76: public LiteralExpressionSyntax Literal()
-Luna/Luna.Generators/Utility/SyntaxExtensions.cs:80: public static CompilationUnitSyntax Normalize(this CompilationUnitSyntax syntax)
-Luna/Luna.Generators/Utility/SyntaxExtensions.cs:84: public static MemberAccessExpressionSyntax EnumValue<T>(this T value, string? enumName = null) where T : Enum
-Luna/Luna.Generators/Utility/SyntaxExtensions.cs:90: public static AttributeSyntax Embedded()
-Luna/Luna.Generators/Utility/SyntaxExtensions.cs:93: public static AttributeSyntax Generated()
-Luna/Luna.Generators/Utility/SyntaxExtensions.cs:99: public static FileScopedNamespaceDeclarationSyntax LunaGeneratorsNamespace()
-Luna/Luna.Generators/Utility/SyntaxExtensions.cs:106: public static AttributeSyntax AttributeUsage(AttributeTargets first, params ReadOnlySpan<AttributeTargets> remaining)
-Luna/Luna.Generators/Utility/SyntaxExtensions.cs:119: public static SyntaxTrivia Inheritdoc()
-Luna/Luna.Generators/Utility/SyntaxExtensions.cs:122: public static SyntaxTriviaList DefaultFileTrivia()
-Luna/Luna.Generators/Utility/SyntaxExtensions.cs:127: public static PropertyDeclarationSyntax CreateProperty(string name, string summary, TypeSyntax type)
+Luna/Luna.Generators/Utility/SyntaxExtensions.cs:79: public ParameterSyntax Parameter(TypeSyntax type)
+Luna/Luna.Generators/Utility/SyntaxExtensions.cs:82: public ParameterSyntax Parameter(string type)
+Luna/Luna.Generators/Utility/SyntaxExtensions.cs:85: public LocalDeclarationStatementSyntax Local(TypeSyntax type)
+Luna/Luna.Generators/Utility/SyntaxExtensions.cs:89: public LocalDeclarationStatementSyntax Local(TypeSyntax type, ExpressionSyntax value)
+Luna/Luna.Generators/Utility/SyntaxExtensions.cs:96: public ParameterSyntax ByRef()
+Luna/Luna.Generators/Utility/SyntaxExtensions.cs:102: public MethodDeclarationSyntax AggressiveInlining()
+Luna/Luna.Generators/Utility/SyntaxExtensions.cs:110: public static CompilationUnitSyntax Normalize(this CompilationUnitSyntax syntax)
+Luna/Luna.Generators/Utility/SyntaxExtensions.cs:114: public static MemberAccessExpressionSyntax EnumValue<T>(this T value, string? enumName = null) where T : Enum
+Luna/Luna.Generators/Utility/SyntaxExtensions.cs:120: public static AttributeSyntax Embedded()
+Luna/Luna.Generators/Utility/SyntaxExtensions.cs:123: public static AttributeSyntax Generated()
+Luna/Luna.Generators/Utility/SyntaxExtensions.cs:129: public static FileScopedNamespaceDeclarationSyntax LunaGeneratorsNamespace()
+Luna/Luna.Generators/Utility/SyntaxExtensions.cs:136: public static AttributeSyntax AttributeUsage(AttributeTargets first, params ReadOnlySpan<AttributeTargets> remaining)
+Luna/Luna.Generators/Utility/SyntaxExtensions.cs:149: public static SyntaxTrivia Inheritdoc()
+Luna/Luna.Generators/Utility/SyntaxExtensions.cs:152: public static SyntaxTriviaList DefaultFileTrivia()
+Luna/Luna.Generators/Utility/SyntaxExtensions.cs:157: public static PropertyDeclarationSyntax CreateProperty(string name, string summary, TypeSyntax type)
 Luna/Luna.Generators/Utility/TypeDefinition.cs:9: public TypeDefinition(Type type)
 Luna/Luna.Generators/Utility/TypeDefinition.cs:16: public TypeDefinition(string fullName)
 Luna/Luna.Generators/Utility/TypeDefinition.cs:24: public TypeDefinition(INamedTypeSymbol type)
@@ -384,6 +403,20 @@ Luna/Luna.Tests/ConfigTests.cs:35: public void Save2()
 Luna/Luna.Tests/ConfigTests.cs:47: public void TestPrivateConfig()
 Luna/Luna.Tests/ConfigTests.cs:105: public Task GenerateConfigTests()
 Luna/Luna.Tests/ConfigTests.cs:110: public partial class Config
+Luna/Luna.Tests/CreatableServiceTests.cs:9:public class CreatableServiceTests
+Luna/Luna.Tests/CreatableServiceTests.cs:25: public async Task ValidateFactory(string members, bool invalid)
+Luna/Luna.Tests/CreatableServiceTests.cs:30: public interface ICreatableService { }
+Luna/Luna.Tests/CreatableServiceTests.cs:32: public ref struct Dependency { }
+Luna/Luna.Tests/CreatableServiceTests.cs:33: public class Service : Luna.ICreatableService
+Luna/Luna.Tests/CreatableServiceTests.cs:52: public async Task IgnoreMarkerAndUnrelatedMarkers()
+Luna/Luna.Tests/CreatableServiceTests.cs:57: public interface ICreatableService { }
+Luna/Luna.Tests/CreatableServiceTests.cs:58: public class Service : ICreatableService { }
+Luna/Luna.Tests/CreatableServiceTests.cs:71: public async Task ValidateInterfaceAndAbstractFactory(string declaration, string members, bool invalid)
+Luna/Luna.Tests/CreatableServiceTests.cs:75: public {{declaration}} Service : Luna.ICreatableService
+Luna/Luna.Tests/CreatableServiceTests.cs:88: public async Task ValidateInheritedMarkerOnConcreteType()
+Luna/Luna.Tests/CreatableServiceTests.cs:92: public abstract class Base : Luna.ICreatableService
+Luna/Luna.Tests/CreatableServiceTests.cs:94: public static Base Create() => null;
+Luna/Luna.Tests/CreatableServiceTests.cs:96: public class Service : Base { }
 Luna/Luna.Tests/Initializer.cs:7:public static class ModuleInitializer
 Luna/Luna.Tests/Initializer.cs:10: public static void Init()
 Luna/Luna.Tests/Initializer.cs:17: public static Task VerifyCode<T>(string source) where T : IIncrementalGenerator, new()
@@ -452,6 +485,10 @@ Luna/Luna.Tests/NamedEnumTests.cs:25: public Task GenerateCustomNamedEnum()
 Luna/Luna.Tests/NamedEnumTests.cs:31: public enum Test
 Luna/Luna.Tests/NamedEnumTests.cs:42: public Task GenerateComplexNamedEnum()
 Luna/Luna.Tests/NamedEnumTests.cs:50: public enum Test
+Luna/Luna.Tests/SharedHookTests.cs:7:public delegate int LifetimeTestDelegate(nint actor, int value);
+Luna/Luna.Tests/SharedHookTests.cs:10:public delegate void VoidLifetimeTestDelegate(nint actor);
+Luna/Luna.Tests/SharedHookTests.cs:12:public class SharedHookTests
+Luna/Luna.Tests/SharedHookTests.cs:17: public void GeneratedWrapperAcceptsSharedLifetimeService(Type wrapper)
 Luna/Luna.Tests/StrongTypeTest.cs:6:public readonly partial struct TestId
 Luna/Luna.Tests/StrongTypeTest.cs:8: public override string ToString()
 Luna/Luna.Tests/StrongTypeTest.cs:12:public class StrongTypeTests
@@ -1503,27 +1540,27 @@ Luna/Luna/ErrorWindow.cs:34: public override void Draw()
 Luna/Luna/ErrorWindow.cs:67: protected virtual void DrawFailure()
 Luna/Luna/ErrorWindow.cs:76: protected virtual void DrawDebugUtilities()
 Luna/Luna/ErrorWindow.cs:80: public void Dispose()
+Luna/Luna/Events/ActionEvent.cs:8:public class ActionEvent<T1, TPriority>(string name, ILogger log, IComparer<TPriority>? comparer = null)
+Luna/Luna/Events/ActionEvent.cs:12: protected readonly IComparer<TPriority> Comparer = comparer ?? Comparer<TPriority>.Default;
+Luna/Luna/Events/ActionEvent.cs:18: public bool HasSubscribers
+Luna/Luna/Events/ActionEvent.cs:22: public void Dispose()
+Luna/Luna/Events/ActionEvent.cs:30: protected virtual void Dispose(bool disposing)
+Luna/Luna/Events/ActionEvent.cs:36: public virtual void Subscribe(Action<T1> subscriber, TPriority priority)
+Luna/Luna/Events/ActionEvent.cs:41: public virtual void Unsubscribe(Action<T1> subscriber)
+Luna/Luna/Events/ActionEvent.cs:46: public virtual void Invoke(T1 a1)
 Luna/Luna/Events/EventBase.cs:5:public class EventBase(string name, ILogger log)
 Luna/Luna/Events/EventBase.cs:8: public readonly string Name = name;
 Luna/Luna/Events/EventBase.cs:11: protected readonly ILogger Log = log;
 Luna/Luna/Events/EventBase.cs:14: protected readonly Lock Lock = new();
-Luna/Luna/Events/EventBase.cs:111:public abstract class EventBase<TPriority>(string name, ILogger log, IComparer<TPriority>? comparer = null)
-Luna/Luna/Events/EventBase.cs:115: protected readonly IComparer<TPriority> Comparer = comparer ?? Comparer<TPriority>.Default;
-Luna/Luna/Events/EventBase.cs:121: public bool HasSubscribers
-Luna/Luna/Events/EventBase.cs:125: public void Dispose()
-Luna/Luna/Events/EventBase.cs:133: protected virtual void Dispose(bool disposing)
-Luna/Luna/Events/EventBase.cs:139: public virtual void Subscribe(Action subscriber, TPriority priority)
-Luna/Luna/Events/EventBase.cs:144: public virtual void Unsubscribe(Action subscriber)
-Luna/Luna/Events/EventBase.cs:149: public virtual void Invoke()
-Luna/Luna/Events/EventBase.cs:172:public abstract class EventBase<TArguments, TPriority>(string name, ILogger log, IComparer<TPriority>? comparer = null)
-Luna/Luna/Events/EventBase.cs:177: protected readonly IComparer<TPriority> Comparer = comparer ?? Comparer<TPriority>.Default;
-Luna/Luna/Events/EventBase.cs:183: public bool HasSubscribers
-Luna/Luna/Events/EventBase.cs:187: public void Dispose()
-Luna/Luna/Events/EventBase.cs:195: protected virtual void Dispose(bool disposing)
-Luna/Luna/Events/EventBase.cs:201: public virtual void Subscribe(InAction<TArguments> subscriber, TPriority priority)
-Luna/Luna/Events/EventBase.cs:206: public virtual void Unsubscribe(InAction<TArguments> subscriber)
-Luna/Luna/Events/EventBase.cs:212: public virtual void Invoke(in TArguments arguments)
-Luna/Luna/Events/EventBase.cs:230:public delegate void InAction<TArguments>(in TArguments arguments) where TArguments : allows ref struct;
+Luna/Luna/Events/EventBase.cs:111:public abstract class EventBase<TArguments, TPriority>(string name, ILogger log, IComparer<TPriority>? comparer = null)
+Luna/Luna/Events/EventBase.cs:116: protected readonly IComparer<TPriority> Comparer = comparer ?? Comparer<TPriority>.Default;
+Luna/Luna/Events/EventBase.cs:122: public bool HasSubscribers
+Luna/Luna/Events/EventBase.cs:126: public void Dispose()
+Luna/Luna/Events/EventBase.cs:134: protected virtual void Dispose(bool disposing)
+Luna/Luna/Events/EventBase.cs:140: public virtual void Subscribe(InAction<TArguments> subscriber, TPriority priority)
+Luna/Luna/Events/EventBase.cs:145: public virtual void Unsubscribe(InAction<TArguments> subscriber)
+Luna/Luna/Events/EventBase.cs:151: public virtual void Invoke(in TArguments arguments)
+Luna/Luna/Events/EventBase.cs:169:public delegate void InAction<TArguments>(in TArguments arguments) where TArguments : allows ref struct;
 Luna/Luna/Extensions/ArrayExtensions.cs:4:public static class ArrayExtensions
 Luna/Luna/Extensions/ArrayExtensions.cs:14: public static T[] Repeat<T>(in T value, int count)
 Luna/Luna/Extensions/ArrayExtensions.cs:29: public T[] Without(int index)
@@ -1645,7 +1682,8 @@ Luna/Luna/Extensions/StreamExtensions.cs:17: public static void Write<T>(this Bi
 Luna/Luna/Extensions/StringExtensions.cs:3:public static class StringExtensions
 Luna/Luna/Extensions/StringExtensions.cs:6: public static bool Contains(this string text, ReadOnlySpan<char> needle, StringComparison comparison = StringComparison.Ordinal)
 Luna/Luna/Extensions/StringExtensions.cs:16: public static unsafe bool Contains(this ISpanFormattable data, ReadOnlySpan<char> needle,
-Luna/Luna/Extensions/StringExtensions.cs:28: public static string ReplaceBadXivSymbols(this string s, bool onlyAscii, string replacement = "_")
+Luna/Luna/Extensions/StringExtensions.cs:27: public static string AppendBeforeExtension(this string path, string suffix)
+Luna/Luna/Extensions/StringExtensions.cs:35: public static string ReplaceBadXivSymbols(this string s, bool onlyAscii, string replacement = "_")
 Luna/Luna/Extensions/SymbolExtensions.cs:3:public static class SymbolExtensionsUtf8
 Luna/Luna/Extensions/SymbolExtensions.cs:8: public static ReadOnlySpan<byte> EmDash
 Luna/Luna/Extensions/SymbolExtensions.cs:13:public static class SymbolExtensionsChar
@@ -2446,6 +2484,13 @@ Luna/Luna/GameInterop/HookManagerDrawer.cs:89: protected override string ToFilte
 Luna/Luna/GameInterop/HookManagerDrawer.cs:97: public Cache(HookFilter filter, HookManager manager)
 Luna/Luna/GameInterop/HookManagerDrawer.cs:107: protected override IEnumerable<CachedHook> GetItems()
 Luna/Luna/GameInterop/HookManagerDrawer.cs:110: protected override void Dispose(bool disposing)
+Luna/Luna/GameInterop/HookResolveData.cs:5:public readonly struct HookResolveData
+Luna/Luna/GameInterop/HookResolveData.cs:7: public readonly string Name      = string.Empty;
+Luna/Luna/GameInterop/HookResolveData.cs:8: public readonly string Signature = string.Empty;
+Luna/Luna/GameInterop/HookResolveData.cs:9: public readonly nint   Address   = nint.Zero;
+Luna/Luna/GameInterop/HookResolveData.cs:11: public HookResolveData(string name, string signature)
+Luna/Luna/GameInterop/HookResolveData.cs:17: public HookResolveData(string name, nint address)
+Luna/Luna/GameInterop/HookResolveData.cs:23: public Hook<T> CreateHook<T>(SharedLifetimeHacks lifetime, T detour) where T : Delegate
 Luna/Luna/GameInterop/SafeResourceHandle.cs:6:public unsafe class SafeResourceHandle : SafeHandle, ICloneable
 Luna/Luna/GameInterop/SafeResourceHandle.cs:9: public ResourceHandle* ResourceHandle
 Luna/Luna/GameInterop/SafeResourceHandle.cs:14: public override bool IsInvalid
@@ -2464,6 +2509,26 @@ Luna/Luna/GameInterop/SafeTextureHandle.cs:92: public void Exchange(ref nint ppT
 Luna/Luna/GameInterop/SafeTextureHandle.cs:103: public Image ToImage()
 Luna/Luna/GameInterop/SafeTextureHandle.cs:112: public static SafeTextureHandle CreateInvalid()
 Luna/Luna/GameInterop/SafeTextureHandle.cs:116: protected override bool ReleaseHandle()
+Luna/Luna/GameInterop/SharedHookBase.cs:6:public abstract class SharedHookBase(IDalamudPluginInterface pluginInterface, string tag) : IDisposable
+Luna/Luna/GameInterop/SharedHookBase.cs:8: public readonly    string                                   Tag       = tag;
+Luna/Luna/GameInterop/SharedHookBase.cs:9: protected readonly ConcurrentDictionary<Delegate, Delegate> BeforeMap = [];
+Luna/Luna/GameInterop/SharedHookBase.cs:10: protected readonly ConcurrentDictionary<Delegate, Delegate> AfterMap  = [];
+Luna/Luna/GameInterop/SharedHookBase.cs:12: protected readonly IDalamudPluginInterface PluginInterface = pluginInterface;
+Luna/Luna/GameInterop/SharedHookBase.cs:13: protected          IIdDataShareAdapter?    Hook;
+Luna/Luna/GameInterop/SharedHookBase.cs:15: public bool IsDisposed
+Luna/Luna/GameInterop/SharedHookBase.cs:18: public abstract void UnsubscribeBefore(Delegate subscriber);
+Luna/Luna/GameInterop/SharedHookBase.cs:19: public abstract void UnsubscribeAfter(Delegate subscriber);
+Luna/Luna/GameInterop/SharedHookBase.cs:20: protected abstract bool CheckCompatibility();
+Luna/Luna/GameInterop/SharedHookBase.cs:22: public void Dispose()
+Luna/Luna/GameInterop/SharedHookDataShare.cs:5:public abstract class SharedHookDataShare(LunaLogger log, SharedLifetimeHacks lifetime, Version version, HookResolveData hookData)
+Luna/Luna/GameInterop/SharedHookDataShare.cs:9: public Version Version { get; } = version;
+Luna/Luna/GameInterop/SharedHookDataShare.cs:12: public event Action? Disposed;
+Luna/Luna/GameInterop/SharedHookDataShare.cs:14: public readonly    HookResolveData      HookData = hookData;
+Luna/Luna/GameInterop/SharedHookDataShare.cs:15: protected readonly LunaLogger           Log      = log;
+Luna/Luna/GameInterop/SharedHookDataShare.cs:16: protected readonly SharedLifetimeHacks Lifetime = lifetime;
+Luna/Luna/GameInterop/SharedHookDataShare.cs:18: public bool IsDisposed { get; private set; }
+Luna/Luna/GameInterop/SharedHookDataShare.cs:20: public void Dispose()
+Luna/Luna/GameInterop/SharedHookDataShare.cs:43: protected virtual void Dispose(bool _)
 Luna/Luna/Ipc/ActionProvider.cs:9:public abstract partial class ActionProviderBase : IDisposable
 Luna/Luna/Ipc/ActionProvider.cs:11: protected ICallGateProvider? Provider;
 Luna/Luna/Ipc/ActionProvider.cs:14: public bool IsRegistered
@@ -2481,27 +2546,28 @@ Luna/Luna/Ipc/ActionSubscriber.cs:27: protected ActionSubscriber(IDalamudPluginI
 Luna/Luna/Ipc/ActionSubscriber.cs:41: protected void Invoke(in T1 a1)
 Luna/Luna/Ipc/AdapterInvocationException.cs:4:public class AdapterInvocationException : Exception
 Luna/Luna/Ipc/AdapterInvocationException.cs:6: protected AdapterInvocationException(string message)
-Luna/Luna/Ipc/BasicAdapter.cs:5:public sealed partial class IpcObjectManager
-Luna/Luna/Ipc/BasicAdapter.cs:8: public interface IBasicAdapter : IIdDataShareAdapter
-Luna/Luna/Ipc/BasicAdapter.cs:11: public CallerPlugin Owner { get; }
-Luna/Luna/Ipc/BasicAdapter.cs:14: public string Type { get; }
-Luna/Luna/Ipc/BasicAdapter.cs:17: public IEnumerable<string> EventSubscriptions { get; }
-Luna/Luna/Ipc/BasicAdapter.cs:21: public abstract class BasicAdapter(IAdapterFactory parent, CallerPlugin owner, string type) : IDisposable
-Luna/Luna/Ipc/BasicAdapter.cs:24: protected readonly ConcurrentSet<string> SubscribedEvents = [];
-Luna/Luna/Ipc/BasicAdapter.cs:27: public IEnumerable<string> EventSubscriptions
-Luna/Luna/Ipc/BasicAdapter.cs:31: protected IAdapterFactory? Parent { get; private set; } = parent;
-Luna/Luna/Ipc/BasicAdapter.cs:34: public CallerPlugin Owner { get; } = owner;
-Luna/Luna/Ipc/BasicAdapter.cs:37: public string Type { get; } = type;
-Luna/Luna/Ipc/BasicAdapter.cs:40: public abstract bool IsDisposed { get; }
-Luna/Luna/Ipc/BasicAdapter.cs:43: public abstract Version Version { get; }
-Luna/Luna/Ipc/BasicAdapter.cs:46: protected abstract void InvokeDisposed();
-Luna/Luna/Ipc/BasicAdapter.cs:50: protected static TOut CheckValue<TArg, TOut>(int method, int numArguments, bool func, int argumentIndex, ref TArg arg)
-Luna/Luna/Ipc/BasicAdapter.cs:62: protected static TRet? CheckRet<TRet, TOut>(int method, int numArguments, TOut? value)
-Luna/Luna/Ipc/BasicAdapter.cs:77: protected static TOut? CheckValue<TIn, TOut>(int method, int numArguments, bool func, int argumentIndex, TIn arg)
-Luna/Luna/Ipc/BasicAdapter.cs:93: protected static TRet? CheckRet<TRet>(int method, int numArguments, object? value, bool dispose = false)
-Luna/Luna/Ipc/BasicAdapter.cs:110: public void Dispose()
-Luna/Luna/Ipc/BasicAdapter.cs:139: protected virtual void DisposeInternal()
-Luna/Luna/Ipc/BasicAdapter.cs:145: protected void CheckAlive()
+Luna/Luna/Ipc/BasicAdapter.cs:5:public static class Adapter
+Luna/Luna/Ipc/BasicAdapter.cs:9: public static TOut CheckValue<TArg, TOut>(int method, int numArguments, bool func, int argumentIndex, ref TArg arg)
+Luna/Luna/Ipc/BasicAdapter.cs:21: public static TRet? CheckRet<TRet, TOut>(int method, int numArguments, TOut? value)
+Luna/Luna/Ipc/BasicAdapter.cs:36: public static TOut? CheckValue<TIn, TOut>(int method, int numArguments, bool func, int argumentIndex, TIn arg)
+Luna/Luna/Ipc/BasicAdapter.cs:52: public static TRet? CheckRet<TRet>(int method, int numArguments, object? value, bool dispose = false)
+Luna/Luna/Ipc/BasicAdapter.cs:69:public sealed partial class IpcObjectManager
+Luna/Luna/Ipc/BasicAdapter.cs:72: public interface IBasicAdapter : IIdDataShareAdapter
+Luna/Luna/Ipc/BasicAdapter.cs:75: public CallerPlugin Owner { get; }
+Luna/Luna/Ipc/BasicAdapter.cs:78: public string Type { get; }
+Luna/Luna/Ipc/BasicAdapter.cs:81: public IEnumerable<string> EventSubscriptions { get; }
+Luna/Luna/Ipc/BasicAdapter.cs:85: public abstract class BasicAdapter(IAdapterFactory parent, CallerPlugin owner, string type) : IDisposable
+Luna/Luna/Ipc/BasicAdapter.cs:88: protected readonly ConcurrentSet<string> SubscribedEvents = [];
+Luna/Luna/Ipc/BasicAdapter.cs:91: public IEnumerable<string> EventSubscriptions
+Luna/Luna/Ipc/BasicAdapter.cs:95: protected IAdapterFactory? Parent { get; private set; } = parent;
+Luna/Luna/Ipc/BasicAdapter.cs:98: public CallerPlugin Owner { get; } = owner;
+Luna/Luna/Ipc/BasicAdapter.cs:101: public string Type { get; } = type;
+Luna/Luna/Ipc/BasicAdapter.cs:104: public abstract bool IsDisposed { get; }
+Luna/Luna/Ipc/BasicAdapter.cs:107: public abstract Version Version { get; }
+Luna/Luna/Ipc/BasicAdapter.cs:110: protected abstract void InvokeDisposed();
+Luna/Luna/Ipc/BasicAdapter.cs:113: public void Dispose()
+Luna/Luna/Ipc/BasicAdapter.cs:142: protected virtual void DisposeInternal()
+Luna/Luna/Ipc/BasicAdapter.cs:148: protected void CheckAlive()
 Luna/Luna/Ipc/BasicWrapper.cs:7:public sealed class AdapterVersionMismatchException(string adapterName, Version? actualVersion, int requiredMajor, int minimumMinor = 0)
 Luna/Luna/Ipc/BasicWrapper.cs:11: public readonly string AdapterName   = adapterName;
 Luna/Luna/Ipc/BasicWrapper.cs:12: public readonly int    ActualMajor   = actualVersion?.Major ?? 0;
@@ -2650,6 +2716,11 @@ Luna/Luna/Ipc/PluginSubscriber.cs:98: protected virtual void Initialize()
 Luna/Luna/Ipc/PluginSubscriber.cs:102: public void Dispose()
 Luna/Luna/Ipc/PluginSubscriber.cs:111: protected virtual void InternalDispose()
 Luna/Luna/Ipc/PluginSubscriber.cs:115: protected void OnPluginDispose()
+Luna/Luna/Ipc/SharedLifetimeHacks.cs:13:public sealed class SharedLifetimeHacks : ISingletonService
+Luna/Luna/Ipc/SharedLifetimeHacks.cs:21: public SharedLifetimeHacks(IFramework framework, IGameInteropProvider interop)
+Luna/Luna/Ipc/SharedLifetimeHacks.cs:39: public event IFramework.OnUpdateDelegate OnUpdate
+Luna/Luna/Ipc/SharedLifetimeHacks.cs:52: public Hook<T> CreatePersistentHook<T>(nint address, T detour, bool enabled = true) where T : Delegate
+Luna/Luna/Ipc/SharedLifetimeHacks.cs:62: public Hook<T> CreatePersistentHook<T>(string signature, T detour, bool enabled = true) where T : Delegate
 Luna/Luna/Json/JsonElementExtensions.cs:5:public static partial class JsonFunctions
 Luna/Luna/Json/JsonElementExtensions.cs:14: public bool TryReadArray(ReadOnlySpan<byte> property, out JsonElement array)
 Luna/Luna/Json/JsonElementExtensions.cs:27: public bool TryReadObject(ReadOnlySpan<byte> property, out JsonElement @object)
@@ -3391,7 +3462,7 @@ Luna/Luna/PluginLoader/IPluginLoader.cs:29: public string GameVersion { get; }
 Luna/Luna/PluginLoader/IPluginLoader.cs:33: public string CommitHash { get; }
 Luna/Luna/PluginLoader/IPluginLoader.cs:36: public bool HasIntermediaryPlugin { get; }
 Luna/Luna/PluginLoader/IPluginLoader.cs:39: public bool HasPlugin { get; }
-Luna/Luna/PluginLoader/IPluginLoader.cs:42: public string GetWindowLabel(string? fixedLabel);
+Luna/Luna/PluginLoader/IPluginLoader.cs:44: public string GetWindowLabel(string? fixedLabel = null, string? addendum = null);
 Luna/Luna/PluginLoader/NopIntermediary.cs:6:public sealed class NopIntermediary<TPlugin>(PluginLoader<TPlugin> parent) : IIntermediaryPlugin<TPlugin>
 Luna/Luna/PluginLoader/NopIntermediary.cs:10: public PluginLoader<TPlugin> Parent
 Luna/Luna/PluginLoader/NopIntermediary.cs:14: public Task<bool> ValidateAsync(CancellationToken cancel)
@@ -3415,13 +3486,13 @@ Luna/Luna/PluginLoader/PluginLoader.cs:42: public TPlugin? Plugin { get; private
 Luna/Luna/PluginLoader/PluginLoader.cs:45: public bool HasIntermediaryPlugin
 Luna/Luna/PluginLoader/PluginLoader.cs:49: public bool HasPlugin
 Luna/Luna/PluginLoader/PluginLoader.cs:53: public string PluginName
-Luna/Luna/PluginLoader/PluginLoader.cs:57: public string GetWindowLabel(string? fixedLabel)
-Luna/Luna/PluginLoader/PluginLoader.cs:67: protected PluginLoader(IDalamudPluginInterface pluginInterface, string? pluginName)
-Luna/Luna/PluginLoader/PluginLoader.cs:79: public async Task LoadAsync(CancellationToken cancellationToken)
-Luna/Luna/PluginLoader/PluginLoader.cs:110: protected virtual async Task InitializeIntermediaryAsync()
-Luna/Luna/PluginLoader/PluginLoader.cs:188: public virtual async Task InitializePluginAsync(CancellationToken cancel)
-Luna/Luna/PluginLoader/PluginLoader.cs:258: public async ValueTask DisposeAsync()
-Luna/Luna/PluginLoader/PluginLoader.cs:331: protected virtual Task DisposeAsync(bool disposing)
+Luna/Luna/PluginLoader/PluginLoader.cs:57: public string GetWindowLabel(string? fixedLabel = null, string? addendum = null)
+Luna/Luna/PluginLoader/PluginLoader.cs:74: protected PluginLoader(IDalamudPluginInterface pluginInterface, string? pluginName)
+Luna/Luna/PluginLoader/PluginLoader.cs:86: public async Task LoadAsync(CancellationToken cancellationToken)
+Luna/Luna/PluginLoader/PluginLoader.cs:117: protected virtual async Task InitializeIntermediaryAsync()
+Luna/Luna/PluginLoader/PluginLoader.cs:195: public virtual async Task InitializePluginAsync(CancellationToken cancel)
+Luna/Luna/PluginLoader/PluginLoader.cs:265: public async ValueTask DisposeAsync()
+Luna/Luna/PluginLoader/PluginLoader.cs:338: protected virtual Task DisposeAsync(bool disposing)
 Luna/Luna/PluginLoader/StubPluginLoader.cs:8:public sealed class StubPluginLoader<TPlugin> : IPluginLoader
 Luna/Luna/PluginLoader/StubPluginLoader.cs:15: public StubPluginLoader(TPlugin plugin, IDalamudPluginInterface pluginInterface, MainLogger log, ServiceManager services)
 Luna/Luna/PluginLoader/StubPluginLoader.cs:28: public IDalamudPluginInterface PluginInterface { get; }
@@ -3435,11 +3506,11 @@ Luna/Luna/PluginLoader/StubPluginLoader.cs:50: public string GameVersion { get; 
 Luna/Luna/PluginLoader/StubPluginLoader.cs:53: public string CommitHash { get; }
 Luna/Luna/PluginLoader/StubPluginLoader.cs:56: public bool HasIntermediaryPlugin
 Luna/Luna/PluginLoader/StubPluginLoader.cs:60: public bool HasPlugin
-Luna/Luna/PluginLoader/StubPluginLoader.cs:63: public string GetWindowLabel(string? fixedLabel)
+Luna/Luna/PluginLoader/StubPluginLoader.cs:64: public string GetWindowLabel(string? fixedLabel, string? addendum = null)
 Luna/Luna/Resources/ResourceProvider.cs:18: public static byte[] GetManifestResourceBytes(string name)
 Luna/Luna/Services/DayChangeTracker.cs:4:public interface IDayChangeTracker
 Luna/Luna/Services/DayChangeTracker.cs:7: public event Action<int, int, int>? DayChanged;
-Luna/Luna/Services/DayChangeTracker.cs:12:public sealed class DayChangeTracker : IDayChangeTracker, IDisposable
+Luna/Luna/Services/DayChangeTracker.cs:12:public sealed class DayChangeTracker : IDayChangeTracker, IDisposable, IScopedService
 Luna/Luna/Services/DayChangeTracker.cs:15: public event Action<int, int, int>? DayChanged;
 Luna/Luna/Services/DayChangeTracker.cs:18: public DayChangeTracker(LunaLogger? log = null)
 Luna/Luna/Services/DayChangeTracker.cs:31: public DayChangeTracker(TimeProvider provider, LunaLogger? log = null)
@@ -3495,24 +3566,25 @@ Luna/Luna/Services/FrameworkManager.cs:144: public void Dispose()
 Luna/Luna/Services/IService.cs:3:public interface IService;
 Luna/Luna/Services/IService.cs:7:public interface ISingletonService : IService;
 Luna/Luna/Services/IService.cs:11:public interface IScopedService : IService;
-Luna/Luna/Services/IService.cs:14:public interface IDataContainer : ISingletonService
-Luna/Luna/Services/IService.cs:17: public string Name { get; }
-Luna/Luna/Services/IService.cs:20: public long Time { get; }
-Luna/Luna/Services/IService.cs:23: public long Memory { get; }
-Luna/Luna/Services/IService.cs:26: public int TotalCount { get; }
-Luna/Luna/Services/IService.cs:30:public interface IAsyncService
-Luna/Luna/Services/IService.cs:33: public Task Awaiter { get; }
-Luna/Luna/Services/IService.cs:36: public bool Finished { get; }
-Luna/Luna/Services/IService.cs:40:public interface IRequiredService : IService;
-Luna/Luna/Services/IService.cs:43:public interface IAwaitedService : IRequiredService, IAsyncService;
-Luna/Luna/Services/IService.cs:46:public interface IHookService : IAwaitedService
-Luna/Luna/Services/IService.cs:48: public nint Address { get; }
-Luna/Luna/Services/IService.cs:49: public void Enable();
-Luna/Luna/Services/IService.cs:50: public void Disable();
-Luna/Luna/Services/IService.cs:54:public interface IAsyncDataContainer : IDataContainer, IAsyncService;
-Luna/Luna/Services/IService.cs:57:public interface IApiService : IScopedService;
-Luna/Luna/Services/IService.cs:60:public interface IUiService : IScopedService;
-Luna/Luna/Services/IService.cs:63:public interface IConstructedService : IService;
+Luna/Luna/Services/IService.cs:18:public interface ICreatableService : IService;
+Luna/Luna/Services/IService.cs:21:public interface IDataContainer : ISingletonService
+Luna/Luna/Services/IService.cs:24: public string Name { get; }
+Luna/Luna/Services/IService.cs:27: public long Time { get; }
+Luna/Luna/Services/IService.cs:30: public long Memory { get; }
+Luna/Luna/Services/IService.cs:33: public int TotalCount { get; }
+Luna/Luna/Services/IService.cs:37:public interface IAsyncService
+Luna/Luna/Services/IService.cs:40: public Task Awaiter { get; }
+Luna/Luna/Services/IService.cs:43: public bool Finished { get; }
+Luna/Luna/Services/IService.cs:47:public interface IRequiredService : IService;
+Luna/Luna/Services/IService.cs:50:public interface IAwaitedService : IRequiredService, IAsyncService;
+Luna/Luna/Services/IService.cs:53:public interface IHookService : IAwaitedService
+Luna/Luna/Services/IService.cs:55: public nint Address { get; }
+Luna/Luna/Services/IService.cs:56: public void Enable();
+Luna/Luna/Services/IService.cs:57: public void Disable();
+Luna/Luna/Services/IService.cs:61:public interface IAsyncDataContainer : IDataContainer, IAsyncService;
+Luna/Luna/Services/IService.cs:64:public interface IApiService : IScopedService;
+Luna/Luna/Services/IService.cs:67:public interface IUiService : IScopedService;
+Luna/Luna/Services/IService.cs:70:public interface IConstructedService : IService;
 Luna/Luna/Services/ImSharpDalamudContext.cs:11:public sealed unsafe class ImSharpDalamudContext : ISingletonService, IRequiredService, IDisposable
 Luna/Luna/Services/ImSharpDalamudContext.cs:13: public static Im.Native.ImFont* AwesomeFont { get; private set; } = null;
 Luna/Luna/Services/ImSharpDalamudContext.cs:15: public static Im.Native.ImFont* MonoFont
@@ -3557,38 +3629,43 @@ Luna/Luna/Services/PredefinedTagManager.cs:261: protected abstract void ChangeLo
 Luna/Luna/Services/PredefinedTagManager.cs:267: protected virtual void ChangeGlobalTag(TObj obj, int tagIndex, string tag)
 Luna/Luna/Services/PredefinedTagManager.cs:272: public void DrawListMulti(IEnumerable<TObj> selection)
 Luna/Luna/Services/ServiceManager.cs:11:public class ServiceManager : IDisposable, IAsyncDisposable
-Luna/Luna/Services/ServiceManager.cs:24: public readonly StartTimeTracker Timers = new();
-Luna/Luna/Services/ServiceManager.cs:30: public bool HasProvider
-Luna/Luna/Services/ServiceManager.cs:37: public bool InScope
-Luna/Luna/Services/ServiceManager.cs:46: public ServiceManager(MainLogger logger, string? name = null)
-Luna/Luna/Services/ServiceManager.cs:61: public void EnterScope()
-Luna/Luna/Services/ServiceManager.cs:75: public ValueTask ExitScope()
-Luna/Luna/Services/ServiceManager.cs:91: public IEnumerable<T> GetServicesImplementing<T>()
-Luna/Luna/Services/ServiceManager.cs:108: public T GetService<T>() where T : class
-Luna/Luna/Services/ServiceManager.cs:114: public object GetService(Type type)
-Luna/Luna/Services/ServiceManager.cs:119: public void EnsureRequiredServices(CancellationToken cancel)
-Luna/Luna/Services/ServiceManager.cs:141: public void BuildProvider()
-Luna/Luna/Services/ServiceManager.cs:154: public ServiceManager AddSingleton<T>()
-Luna/Luna/Services/ServiceManager.cs:161: public ServiceManager AddScoped<T>()
-Luna/Luna/Services/ServiceManager.cs:168: public ServiceManager AddGenericSingleton(Type queryType, Type? implementationType = null)
-Luna/Luna/Services/ServiceManager.cs:179: public ServiceManager AddSingleton<T>(Func<IServiceProvider, T> factory) where T : class
-Luna/Luna/Services/ServiceManager.cs:196: public ServiceManager AddScoped<T>(Func<IServiceProvider, T> factory) where T : class
-Luna/Luna/Services/ServiceManager.cs:211: public void AddIServices(Assembly assembly)
-Luna/Luna/Services/ServiceManager.cs:227: public ServiceManager AddDalamudServices(IDalamudPluginInterface pi)
-Luna/Luna/Services/ServiceManager.cs:237: public ServiceManager AddExistingService<T>(T service, bool takeOwnership = false) where T : class
-Luna/Luna/Services/ServiceManager.cs:247: public void Dispose()
-Luna/Luna/Services/ServiceManager.cs:268: public async ValueTask DisposeAsync()
-Luna/Luna/Services/SupportInfoProvider.cs:5:public class SupportInfoProvider(IPluginLoader pluginLoader)
-Luna/Luna/Services/SupportInfoProvider.cs:7: protected readonly IPluginLoader PluginLoader = pluginLoader;
-Luna/Luna/Services/SupportInfoProvider.cs:11: public int Priority { get; set; } = Priority;
-Luna/Luna/Services/SupportInfoProvider.cs:20: protected virtual IEnumerable<string> RelevantPlugins
-Luna/Luna/Services/SupportInfoProvider.cs:55: public string GatherSupportInformation(IReadOnlySet<CallerPlugin>? callers = null)
-Luna/Luna/Services/SupportInfoProvider.cs:86: protected virtual void PrepareData(IReadOnlySet<CallerPlugin>? callers)
-Luna/Luna/Services/SupportInfoProvider.cs:94: protected void AddPluginData()
-Luna/Luna/Services/SupportInfoProvider.cs:111: protected void StartSection(string header, int priority)
-Luna/Luna/Services/SupportInfoProvider.cs:133: protected void AddProperty(string property, string value, bool countAlignment = true)
-Luna/Luna/Services/SupportInfoProvider.cs:146: protected void AddProperty<T>(string property, T? value, bool countAlignment = true)
-Luna/Luna/Services/SupportInfoProvider.cs:150: protected void GatherRelevantPlugins(IReadOnlySet<CallerPlugin>? callers = null)
+Luna/Luna/Services/ServiceManager.cs:25: public readonly StartTimeTracker Timers = new();
+Luna/Luna/Services/ServiceManager.cs:31: public bool HasProvider
+Luna/Luna/Services/ServiceManager.cs:38: public bool InScope
+Luna/Luna/Services/ServiceManager.cs:47: public ServiceManager(MainLogger logger, string? name = null)
+Luna/Luna/Services/ServiceManager.cs:62: public void EnterScope()
+Luna/Luna/Services/ServiceManager.cs:76: public ValueTask ExitScope()
+Luna/Luna/Services/ServiceManager.cs:92: public IEnumerable<T> GetServicesImplementing<T>()
+Luna/Luna/Services/ServiceManager.cs:109: public T GetService<T>() where T : class
+Luna/Luna/Services/ServiceManager.cs:115: public object GetService(Type type)
+Luna/Luna/Services/ServiceManager.cs:120: public void EnsureRequiredServices(CancellationToken cancel)
+Luna/Luna/Services/ServiceManager.cs:142: public void BuildProvider()
+Luna/Luna/Services/ServiceManager.cs:155: public ServiceManager AddSingleton<T>()
+Luna/Luna/Services/ServiceManager.cs:162: public ServiceManager AddScoped<T>()
+Luna/Luna/Services/ServiceManager.cs:169: public ServiceManager AddGenericSingleton(Type queryType, Type? implementationType = null)
+Luna/Luna/Services/ServiceManager.cs:180: public ServiceManager AddSingleton<T>(Func<IServiceProvider, T> factory) where T : class
+Luna/Luna/Services/ServiceManager.cs:197: public ServiceManager AddScoped<T>(Func<IServiceProvider, T> factory) where T : class
+Luna/Luna/Services/ServiceManager.cs:212: public void AddIServices(Assembly assembly)
+Luna/Luna/Services/ServiceManager.cs:243: public ServiceManager AddDalamudServices(IDalamudPluginInterface pi)
+Luna/Luna/Services/ServiceManager.cs:253: public ServiceManager AddExistingService<T>(T service, bool takeOwnership = false) where T : class
+Luna/Luna/Services/ServiceManager.cs:263: public void Dispose()
+Luna/Luna/Services/ServiceManager.cs:284: public async ValueTask DisposeAsync()
+Luna/Luna/Services/SupportInfoProvider.cs:7:public class SupportInfoProvider(IPluginLoader pluginLoader, MessageService messager)
+Luna/Luna/Services/SupportInfoProvider.cs:9: protected readonly IPluginLoader  PluginLoader = pluginLoader;
+Luna/Luna/Services/SupportInfoProvider.cs:10: protected readonly MessageService Messager     = messager;
+Luna/Luna/Services/SupportInfoProvider.cs:14: public int Priority { get; set; } = Priority;
+Luna/Luna/Services/SupportInfoProvider.cs:23: protected virtual IEnumerable<string> RelevantPlugins
+Luna/Luna/Services/SupportInfoProvider.cs:56: public static ReadOnlySpan<byte> SupportInfoButtonText
+Luna/Luna/Services/SupportInfoProvider.cs:60: public void DrawSupportButton()
+Luna/Luna/Services/SupportInfoProvider.cs:73: public string GatherSupportInformation(IReadOnlySet<CallerPlugin>? callers = null)
+Luna/Luna/Services/SupportInfoProvider.cs:104: protected virtual void PrepareData(IReadOnlySet<CallerPlugin>? callers)
+Luna/Luna/Services/SupportInfoProvider.cs:112: protected void AddPluginData()
+Luna/Luna/Services/SupportInfoProvider.cs:129: protected void StartSection(string header, int priority)
+Luna/Luna/Services/SupportInfoProvider.cs:151: protected void AddProperty(string property, string value, bool countAlignment = true)
+Luna/Luna/Services/SupportInfoProvider.cs:165: protected void AddPropertyIfNot(string property, string value, string defaultValue, bool countAlignment = true)
+Luna/Luna/Services/SupportInfoProvider.cs:181: protected void AddProperty<T>(string property, T? value, bool countAlignment = true)
+Luna/Luna/Services/SupportInfoProvider.cs:189: protected void AddPropertyIfNot<T>(string property, T? value, T? defaultValue, bool countAlignment = true)
+Luna/Luna/Services/SupportInfoProvider.cs:196: protected void GatherRelevantPlugins(IReadOnlySet<CallerPlugin>? callers = null)
 Luna/Luna/Spans/SpanBinaryReader.cs:8:public unsafe ref struct SpanBinaryReader
 Luna/Luna/Spans/SpanBinaryReader.cs:25: public override string ToString()
 Luna/Luna/Spans/SpanBinaryReader.cs:30: public SpanBinaryReader(ReadOnlySpan<byte> span)
@@ -3701,11 +3778,13 @@ Luna/Luna/Utility/CycleChecker.cs:26: public static bool Check<TChild, TParent>(
 Luna/Luna/Utility/DebugHelpers/IconButtonTest.cs:5:public static class IconButtonTest
 Luna/Luna/Utility/DebugHelpers/IconButtonTest.cs:9: public static void Draw()
 Luna/Luna/Utility/FormattingFunctions.cs:4:public static class FormattingFunctions
-Luna/Luna/Utility/FormattingFunctions.cs:10: public static string HumanReadableSize(long size, string format = "{0:0.#} {1}")
-Luna/Luna/Utility/FormattingFunctions.cs:24: public static string DurationString(long timestamp)
-Luna/Luna/Utility/FormattingFunctions.cs:31: public static string DurationString(long timestamp, DateTime now)
-Luna/Luna/Utility/FormattingFunctions.cs:49: public static unsafe StringU8 BytewiseHex(ReadOnlySpan<byte> bytes, bool capitalized = true)
-Luna/Luna/Utility/FormattingFunctions.cs:75: public static unsafe StringU8 BytewiseHexSpaced(ReadOnlySpan<byte> bytes, bool capitalized = true)
+Luna/Luna/Utility/FormattingFunctions.cs:11: public static string Human(this TimeSpan timer, IFormatProvider? format = null)
+Luna/Luna/Utility/FormattingFunctions.cs:26: public static string Human(this Stopwatch timer, IFormatProvider? format = null)
+Luna/Luna/Utility/FormattingFunctions.cs:33: public static string HumanReadableSize(long size, string format = "{0:0.#} {1}")
+Luna/Luna/Utility/FormattingFunctions.cs:47: public static string DurationString(long timestamp)
+Luna/Luna/Utility/FormattingFunctions.cs:54: public static string DurationString(long timestamp, DateTime now)
+Luna/Luna/Utility/FormattingFunctions.cs:74: public static unsafe StringU8 BytewiseHex(ReadOnlySpan<byte> bytes, bool capitalized = true)
+Luna/Luna/Utility/FormattingFunctions.cs:101: public static unsafe StringU8 BytewiseHexSpaced(ReadOnlySpan<byte> bytes, bool capitalized = true)
 Luna/Luna/Utility/GenericJsonConverterAttribute.cs:7:public sealed class GenericJsonConverterAttribute(Type genericTypeDefinition) : JsonConverterAttribute
 Luna/Luna/Utility/GenericJsonConverterAttribute.cs:10: public override JsonConverter? CreateConverter(Type typeToConvert)
 Luna/Luna/Utility/IndexSet.cs:6:public class IndexSet(int capacity, bool initiallyFull) : IEnumerable<int>
@@ -3770,6 +3849,43 @@ Luna/Luna/Utility/OptionalBool.cs:60: public bool IsNull
 Luna/Luna/Utility/OptionalBool.cs:64: public bool Equals(bool? other)
 Luna/Luna/Utility/OptionalBool.cs:74: public bool Equals(bool other)
 Luna/Luna/Utility/OptionalBool.cs:78: public override string ToString()
+Luna/Luna/Utility/OptionalPointer.cs:4:public static unsafe class OptionalPointer
+Luna/Luna/Utility/OptionalPointer.cs:9: public static OptionalPointer<T> Create<T>(T* pointer) where T : unmanaged
+Luna/Luna/Utility/OptionalPointer.cs:15: public static OptionalPointer<nint> Create<T>(T** pointer) where T : unmanaged
+Luna/Luna/Utility/OptionalPointer.cs:21: public static OptionalPointer<T> Create<T>(ref T pointer) where T : unmanaged
+Luna/Luna/Utility/OptionalPointer.cs:27: public static OptionalPointer<byte> Create(void* pointer)
+Luna/Luna/Utility/OptionalPointer.cs:33: public static OptionalPointer<nint> CreatePointer(void* pointer)
+Luna/Luna/Utility/OptionalPointer.cs:39: public static OptionalPointer<byte> Create(nint pointer)
+Luna/Luna/Utility/OptionalPointer.cs:45:public readonly unsafe struct OptionalPointer<T> : IEquatable<OptionalPointer<T>>, IEquatable<nint>,
+Luna/Luna/Utility/OptionalPointer.cs:52: public readonly bool HasValue;
+Luna/Luna/Utility/OptionalPointer.cs:55: public T* Value
+Luna/Luna/Utility/OptionalPointer.cs:62: public static readonly OptionalPointer<T> NoPointer = new();
+Luna/Luna/Utility/OptionalPointer.cs:65: public static readonly OptionalPointer<T> Null = new(null);
+Luna/Luna/Utility/OptionalPointer.cs:69: public OptionalPointer(T* value)
+Luna/Luna/Utility/OptionalPointer.cs:77: public OptionalPointer(nint value)
+Luna/Luna/Utility/OptionalPointer.cs:85: public OptionalPointer(void* value)
+Luna/Luna/Utility/OptionalPointer.cs:92: public T* GetValueOrDefault()
+Luna/Luna/Utility/OptionalPointer.cs:96: public T* GetValueOrDefault(T* defaultValue)
+Luna/Luna/Utility/OptionalPointer.cs:100: public bool Equals(OptionalPointer<T> other)
+Luna/Luna/Utility/OptionalPointer.cs:104: public bool Equals(nint other)
+Luna/Luna/Utility/OptionalPointer.cs:108: public bool Equals(void* other)
+Luna/Luna/Utility/OptionalPointer.cs:112: public override bool Equals(object? other)
+Luna/Luna/Utility/OptionalPointer.cs:127: public override int GetHashCode()
+Luna/Luna/Utility/OptionalPointer.cs:131: public override string ToString()
+Luna/Luna/Utility/OptionalPointer.cs:134: public static implicit operator OptionalPointer<T>(T* pointer)
+Luna/Luna/Utility/OptionalPointer.cs:137: public static explicit operator OptionalPointer<T>(nint pointer)
+Luna/Luna/Utility/OptionalPointer.cs:140: public static explicit operator T*(OptionalPointer<T> pointer)
+Luna/Luna/Utility/OptionalPointer.cs:143: public static explicit operator nint(OptionalPointer<T> pointer)
+Luna/Luna/Utility/OptionalPointer.cs:146: public static bool operator ==(OptionalPointer<T> left, OptionalPointer<T> right)
+Luna/Luna/Utility/OptionalPointer.cs:149: public static bool operator !=(OptionalPointer<T> left, OptionalPointer<T> right)
+Luna/Luna/Utility/OptionalPointer.cs:152: public static bool operator ==(OptionalPointer<T> left, nint right)
+Luna/Luna/Utility/OptionalPointer.cs:155: public static bool operator !=(OptionalPointer<T> left, nint right)
+Luna/Luna/Utility/OptionalPointer.cs:158: public static bool operator ==(OptionalPointer<T> left, void* right)
+Luna/Luna/Utility/OptionalPointer.cs:161: public static bool operator !=(OptionalPointer<T> left, void* right)
+Luna/Luna/Utility/OptionalPointer.cs:164: public static bool operator ==(nint left, OptionalPointer<T> right)
+Luna/Luna/Utility/OptionalPointer.cs:167: public static bool operator !=(nint left, OptionalPointer<T> right)
+Luna/Luna/Utility/OptionalPointer.cs:170: public static bool operator ==(void* left, OptionalPointer<T> right)
+Luna/Luna/Utility/OptionalPointer.cs:173: public static bool operator !=(void* left, OptionalPointer<T> right)
 Luna/Luna/Utility/QuadBool.cs:7:public readonly struct QuadBool : IEquatable<QuadBool>, IEquatable<OptionalBool>, IEquatable<bool?>, IEquatable<bool>
 Luna/Luna/Utility/QuadBool.cs:12: public static readonly QuadBool True = new(true, true);
 Luna/Luna/Utility/QuadBool.cs:15: public static readonly QuadBool False = new(false, true);
@@ -10232,19 +10348,19 @@ Luna.Targa/Luna.Targa/Structs/PixelType.cs:302: public uint GetRgba(in ColorMapC
 Luna.Targa/Luna.Targa/Structs/PixelType.cs:312: public static void ConvertBatch(ReadOnlySpan<byte> data, Span<uint> rgba, in ColorMapContext<TPixelType> context, int repetitions)
 Luna.Targa/Luna.Targa/Structs/PixelType.cs:315: public uint RawValue
 Luna.Targa/Luna.Targa/Structs/PixelType.cs:318: public static byte Size
-Luna.Targa/Luna.Targa/TargaReader.cs:9:public readonly unsafe ref struct TargaReader
-Luna.Targa/Luna.Targa/TargaReader.cs:12: public readonly ReadOnlySpan<byte> Data;
-Luna.Targa/Luna.Targa/TargaReader.cs:25: public TargaReader(ReadOnlySpan<byte> data)
-Luna.Targa/Luna.Targa/TargaReader.cs:51: public static bool TryReadTarga(ReadOnlySpan<byte> data, out TargaReader targa)
-Luna.Targa/Luna.Targa/TargaReader.cs:66: public ref readonly Header Header
-Luna.Targa/Luna.Targa/TargaReader.cs:70: public ReadOnlySpan<byte> Id
-Luna.Targa/Luna.Targa/TargaReader.cs:83: public ReadOnlySpan<byte> ColorMap
-Luna.Targa/Luna.Targa/TargaReader.cs:99: public ReadOnlySpan<byte> ImageData
-Luna.Targa/Luna.Targa/TargaReader.cs:129: public static bool ValidateSize(ReadOnlySpan<byte> data, out Header header)
-Luna.Targa/Luna.Targa/TargaReader.cs:153: public static bool ValidateColorMap(ReadOnlySpan<byte> data, in Header header)
-Luna.Targa/Luna.Targa/TargaReader.cs:194: public static bool ValidateRunLength(in Header header, ReadOnlySpan<byte> imageData, out int length)
-Luna.Targa/Luna.Targa/TargaReader.cs:202: public static bool ValidateColorMapRunLength(in Header header, ReadOnlySpan<byte> imageData, out int length)
-Luna.Targa/Luna.Targa/TargaReader.cs:207: public byte[] CreateRgba32Data()
+Luna.Targa/Luna.Targa/TargaReader.cs:7:public readonly ref struct TargaReader
+Luna.Targa/Luna.Targa/TargaReader.cs:10: public readonly ReadOnlySpan<byte> Data;
+Luna.Targa/Luna.Targa/TargaReader.cs:23: public TargaReader(ReadOnlySpan<byte> data)
+Luna.Targa/Luna.Targa/TargaReader.cs:49: public static bool TryReadTarga(ReadOnlySpan<byte> data, out TargaReader targa)
+Luna.Targa/Luna.Targa/TargaReader.cs:64: public ref readonly Header Header
+Luna.Targa/Luna.Targa/TargaReader.cs:68: public ReadOnlySpan<byte> Id
+Luna.Targa/Luna.Targa/TargaReader.cs:81: public ReadOnlySpan<byte> ColorMap
+Luna.Targa/Luna.Targa/TargaReader.cs:97: public ReadOnlySpan<byte> ImageData
+Luna.Targa/Luna.Targa/TargaReader.cs:127: public static bool ValidateSize(ReadOnlySpan<byte> data, out Header header)
+Luna.Targa/Luna.Targa/TargaReader.cs:151: public static bool ValidateColorMap(ReadOnlySpan<byte> data, in Header header)
+Luna.Targa/Luna.Targa/TargaReader.cs:192: public static bool ValidateRunLength(in Header header, ReadOnlySpan<byte> imageData, out int length)
+Luna.Targa/Luna.Targa/TargaReader.cs:200: public static bool ValidateColorMapRunLength(in Header header, ReadOnlySpan<byte> imageData, out int length)
+Luna.Targa/Luna.Targa/TargaReader.cs:205: public byte[] CreateRgba32Data()
 Luna.Targa/Luna.Targa/TargaWriter.cs:10:public static class TargaWriter
 Luna.Targa/Luna.Targa/TargaWriter.cs:31: public static void WriteRgba32(Stream stream, in Image data, ReadOnlySpan<byte> id = default, bool encodeRunLength = true)
 Luna.Targa/Luna.Targa/TargaWriter.cs:95: public static void WriteColorMapped(Stream stream, in Image data, ReadOnlySpan<byte> id = default, bool encodeRunLength = true,

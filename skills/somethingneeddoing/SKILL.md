@@ -11,11 +11,11 @@ which are lists of `/` commands with waits and modifiers, and Lua scripts,
 which call a set of modules and issue the same commands through `yield`.
 This offline reference covers the public source of
 [Jaksuhn/SomethingNeedDoing](https://github.com/Jaksuhn/SomethingNeedDoing)
-at commit `527ca83892506c74fea4d5e07b9b9436e50ef95d`, tag `v15.13` (Dalamud
+at commit `dde8f3aa875040b8642a14fcef9c04bb910e0405`, tag `v15.20` (Dalamud
 API level 15, NLua 1.7.9). Pins and the reason this repository was chosen
 are in [provenance](references/provenance.md).
 
-The snapshot was reviewed on 2026-11-13 from source only. Nothing here was
+The snapshot was reviewed on 2026-12-26 from source only. Nothing here was
 compiled or run in the game, and the example scripts are unrun. The
 plugin's Help window documents the installed build (Lua tab, Commands tab,
 Clicks tab) and wins over this file when they differ.

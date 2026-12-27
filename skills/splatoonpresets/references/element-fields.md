@@ -1,4 +1,8 @@
-# Element fields (Splatoon 3.9.2.32, `Splatoon/Serializables/Element.cs`)
+# Element fields (Splatoon 3.9.2.34, `Splatoon/Serializables/Element.cs`)
+
+In 3.9.2.34, `Element.CastFractionOverride` is a public `float` initialized
+to zero. Older snapshots declared it internal. Verify the target renderer
+and export behavior before depending on a nonzero override.
 
 Serialized with `DefaultValueHandling.Ignore`: a field equal to its default is
 omitted. "Gate" = a `ShouldSerializeX()` rule that also suppresses the field

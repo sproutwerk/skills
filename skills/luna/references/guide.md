@@ -12,9 +12,9 @@ Pinned versions this skill was written against:
 
 | Thing | Value |
 |---|---|
-| Luna | `52eb0fe` (2026-11-13), `main` |
-| ImSharp | `4d09327` (2026-11-03), branch `gc1.88` — exactly the commit Luna `52eb0fe` pins (`git ls-tree HEAD ImSharp`) |
-| Luna.Targa | `8f66a2d` (2026-11-07), `main` — exactly the commit Luna `52eb0fe` pins (`git ls-tree HEAD Luna.Targa`) |
+| Luna | `9fc2bfe` (2026-12-10), `main` |
+| ImSharp | `4d09327` (2026-11-03), branch `gc1.88` — exactly the commit Luna `9fc2bfe` pins (`git ls-tree HEAD ImSharp`) |
+| Luna.Targa | `87c2554` (2026-11-17), `main` — exactly the commit Luna `9fc2bfe` pins (`git ls-tree HEAD Luna.Targa`) |
 | SDK | `Dalamud.NET.Sdk/15.0.0` (`Luna/Luna.csproj`); SDK sets `net10.0-windows`. CI uses .NET `10.x.x` |
 | ImGui | `Im.Version.VersionString = "1.88"`, `VersionNumber = 18800`, DLL name `"cimgui"` |
 | Dalamud compared against | `43b3411` (2026-11-10), `DalamudVersion 15.0.3.9` |
@@ -55,9 +55,9 @@ Paths written as `references/...` are relative to the skill directory. Read only
 
 ## Recent API changes
 
-The bundled sources moved from Luna `ff4467b` / ImSharp `fcf41fc` to Luna `52eb0fe` / ImSharp
-`4d09327` on 2026-11-13
-([Luna compare](https://github.com/Ottermandias/Luna/compare/ff4467b...52eb0fec6795b10c7e389c268486def9d18a9c36),
+The bundled sources moved from Luna `ff4467b` / ImSharp `fcf41fc` to Luna `9fc2bfe` / ImSharp
+`4d09327` on 2026-12-10
+([Luna compare](https://github.com/Ottermandias/Luna/compare/ff4467b...9fc2bfe6f2475376a0874e89b6e6fa45b79749c6),
 [ImSharp compare](https://github.com/Ottermandias/ImSharp/compare/fcf41fc...4d09327e3d7ea7d4cfda7fef2a0ca04dddda5cee)).
 A consumer pinned to an older Luna commit still has the left-hand side of each item below, so
 check its submodule before applying one. These are source comparisons, without a consumer build or

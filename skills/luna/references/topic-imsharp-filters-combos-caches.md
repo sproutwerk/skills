@@ -1,7 +1,7 @@
 # ImSharp filter combos, filters and caches
 
 Covers `SimpleFilterCombo<T>` and the other filter combos, the `IFilter` implementations,
-`CacheManager` / `BasicCache`, and clipping a cached list. Verified against Luna `52eb0fe` and
+`CacheManager` / `BasicCache`, and clipping a cached list. Verified against Luna `9fc2bfe` and
 ImSharp `4d09327` (branch `gc1.88`, ImGui 1.88). Paths are relative to the skill root. Grep
 `references/api-index.txt` before using a member that is not shown here.
 

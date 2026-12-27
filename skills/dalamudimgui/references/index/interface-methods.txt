@@ -462,6 +462,7 @@ ListBoxDisposable.void Dispose()	// Dalamud/Interface/Utility/Raii/Disposables/L
 ListBoxDisposable.static void EndUnsafe()	// Dalamud/Interface/Utility/Raii/Disposables/ListBoxDisposable.cs
 ListBoxDisposable.static bool operator false(ListBoxDisposable i)	// Dalamud/Interface/Utility/Raii/Disposables/ListBoxDisposable.cs
 ListBoxDisposable.static bool operator true(ListBoxDisposable i)	// Dalamud/Interface/Utility/Raii/Disposables/ListBoxDisposable.cs
+Locs.static string Error(Exception exception)	// Dalamud/Interface/ImGuiFontChooserDialog/SingleFontChooserDialog.cs
 MainMenuBarDisposable.static implicit operator bool(MainMenuBarDisposable value)	// Dalamud/Interface/Utility/Raii/Disposables/MainMenuBarDisposable.cs
 MainMenuBarDisposable.void Dispose()	// Dalamud/Interface/Utility/Raii/Disposables/MainMenuBarDisposable.cs
 MainMenuBarDisposable.static void EndUnsafe()	// Dalamud/Interface/Utility/Raii/Disposables/MainMenuBarDisposable.cs

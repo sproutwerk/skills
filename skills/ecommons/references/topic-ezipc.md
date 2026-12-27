@@ -2,8 +2,8 @@
 
 Covers: attribute-driven Dalamud IPC (`EzIPC`, `[EzIPC]`, `[EzIPCEvent]`, `SafeWrapper`,
 `EzIPCExtensions.TryInvoke`, `EzIPCDisposalToken`), the separate `ECommons.IPC` package as far as it
-is visible, and `EzSharedData` over Dalamud DataShare. Verified against ECommons `bc38dc7`
-(2026-11-08, v3.2.1.26, Dalamud API 15); nothing here was compiled. Paths are relative to the skill
+is visible, and `EzSharedData` over Dalamud DataShare. Verified against ECommons `534c249`
+(2026-12-26, v3.2.1.31, Dalamud API 15); nothing here was compiled. Paths are relative to the skill
 root.
 
 Underlying Dalamud call gates (`ICallGateProvider`/`ICallGateSubscriber`, `IpcError` types,
@@ -392,7 +392,7 @@ Not part of the ECommons repository. Repo `NightmareXIV/ECommons.IPC` (from Auto
 directory is empty in the inspected clone, so nothing below was read from its source. It is also
 published on nuget.org as `ECommons.IPC`; latest is 1.0.0.24, whose nuspec names commit `43cbcb0`
 of that repo, targets `net10.0-windows7.0` and depends on `ECommons >= 3.2.0.11` (checked on
-nuget.org, 2026-11-13).
+nuget.org, 2026-12-26).
 
 What AutoRetainer's usage shows (names only; signatures *(unverified)*):
 

@@ -104,13 +104,13 @@ namespace Artisan.IPC
             Svc.PluginInterface.GetIpcProvider<bool, object>("Artisan.SetStopRequest").UnregisterAction();
 
             Svc.PluginInterface.GetIpcProvider<ushort, int, object>("Artisan.CraftItem").UnregisterAction();
-            Svc.PluginInterface.GetIpcProvider<ushort, int, object>("Artisan.IsBusy").UnregisterFunc();
+            Svc.PluginInterface.GetIpcProvider<bool>("Artisan.IsBusy").UnregisterFunc();
 
             Svc.PluginInterface.GetIpcProvider<uint, string, bool, object>("Artisan.ChangeSolver").UnregisterAction();
             Svc.PluginInterface.GetIpcProvider<uint, object>("Artisan.SetTempSolverBackToNormal").UnregisterAction();
 
             Svc.PluginInterface.GetIpcProvider<uint, uint, bool, bool, object>("Artisan.ChangeFood").UnregisterAction();
-            Svc.PluginInterface.GetIpcProvider<uint>("Artisan.SetTempFoodBackToNormal").UnregisterAction();
+            Svc.PluginInterface.GetIpcProvider<uint, object>("Artisan.SetTempFoodBackToNormal").UnregisterAction();
 
             Svc.PluginInterface.GetIpcProvider<uint, uint, bool, bool, object>("Artisan.ChangePotion").UnregisterAction();
             Svc.PluginInterface.GetIpcProvider<uint, object>("Artisan.SetTempPotionBackToNormal").UnregisterAction();
@@ -134,9 +134,6 @@ namespace Artisan.IPC
             Svc.PluginInterface.GetIpcProvider<uint, uint, bool, object>("Artisan.ChangeExpertMaxMaterialMiracleUses").UnregisterAction();
             Svc.PluginInterface.GetIpcProvider<uint, object>("Artisan.SetTempExpertMaxMaterialMiracleUsesBackToNormal").UnregisterAction();
 
-            Svc.PluginInterface.GetIpcProvider<uint, uint, bool, object>("Artisan.ChangeExpertMaxMaterialMiracleUses").UnregisterAction();
-            Svc.PluginInterface.GetIpcProvider<uint, object>("Artisan.SetTempExpertMaxMaterialMiracleUsesBackToNormal").UnregisterAction();
-
             Svc.PluginInterface.GetIpcProvider<uint, uint, bool, object>("Artisan.ChangeExpertMinimumStepsBeforeMiracle").UnregisterAction();
             Svc.PluginInterface.GetIpcProvider<uint, object>("Artisan.SetTempExpertMinimumStepsBeforeMiracleBackToNormal").UnregisterAction();
 
@@ -146,7 +143,7 @@ namespace Artisan.IPC
             Svc.PluginInterface.GetIpcProvider<uint, bool, object>("Artisan.ChangeStandardMinimumStepsBeforeMiracle").UnregisterAction();
             Svc.PluginInterface.GetIpcProvider<object>("Artisan.SetTempStandardMinimumStepsBeforeMiracleBackToNormal").UnregisterAction();
 
-            Svc.PluginInterface.GetIpcProvider<List<(string, uint)>>("Artisan.ReturnMacroInfo").UnregisterFunc();
+            Svc.PluginInterface.GetIpcProvider<List<(string, int)>>("Artisan.ReturnMacroInfo").UnregisterFunc();
         }
 
         static bool GetEnduranceStatus()
@@ -171,7 +168,7 @@ namespace Artisan.IPC
 
         static void SetListPause(bool s)
         {
-            if (IsListPaused())
+            if (CraftingListUI.Processing)
                 CraftingListFunctions.Paused = s;
         }
 
@@ -183,9 +180,9 @@ namespace Artisan.IPC
         static void SetStopRequest(bool s)
         {
             if (s)
-                DuoLog.Information("Artisan has been requested to stop by an external plugin.");
+                DuoLog.Information(CraftingStrings.ArtisanHasBeenRequestedToStopBy);
             else
-                DuoLog.Information("Artisan has been requested to restart by an external plugin.");
+                DuoLog.Information(CraftingStrings.ArtisanHasBeenRequestedToRestartBy);
 
             StopCraftingRequest = s;
         }
@@ -236,7 +233,16 @@ namespace Artisan.IPC
 
                 foreach (var solver in solvers)
                 {
-                    if (solver.Name == solverName)
+                    // The built-in solvers are shown under translated names, but callers know them by the English ones
+                    var englishName = solver.Def switch
+                    {
+                        CraftingLogic.Solvers.StandardSolverDefinition => CraftingLogic.Solvers.StandardSolverDefinition.EnglishName,
+                        CraftingLogic.Solvers.ExpertSolverDefinition => CraftingLogic.Solvers.ExpertSolverDefinition.EnglishName,
+                        CraftingLogic.Solvers.RaphaelSolverDefintion => CraftingLogic.Solvers.RaphaelSolverDefintion.EnglishName,
+                        CraftingLogic.Solvers.ProgressOnlySolverDefinition => CraftingLogic.Solvers.ProgressOnlySolverDefinition.EnglishName,
+                        _ => solver.Name,
+                    };
+                    if (solver.Name == solverName || englishName == solverName)
                     {
                         if (temporary)
                         {
@@ -406,22 +412,6 @@ namespace Artisan.IPC
         }
 
         /// <summary>
-        /// DEPRECATED: Please use ChangeExpertMaxMaterialMiracleUses
-        /// </summary>
-        /// <param name="recipeId">The ID of the recipe to be changed</param>
-        /// <param name="useMiracle">Whether to use Material Miracle</param>
-        /// <param name="temporary">Whether to save this change to the config file</param>
-        [Obsolete("Deprecated; please use ChangeExpertMaxMaterialMiracleUses")]
-        public static void ChangeExpertUseMaterialMiracle(uint recipeId, bool useMiracle, bool temporary)
-        {
-            var config = P.Config.RecipeConfigs.GetValueOrDefault(recipeId) ?? new();
-            config.TempExpertUseMaterialMiracle = useMiracle;
-            P.Config.RecipeConfigs[recipeId] = config;
-            if (!temporary)
-                P.Config.Save();
-        }
-
-        /// <summary>
         /// Change the expert solver's maximum Material Miracle uses for a given recipe
         /// </summary>
         /// <param name="recipeId">The ID of the recipe to be changed</param>
@@ -574,7 +564,7 @@ namespace Artisan.IPC
                 throw new Exception("List ID does not exist.");
 
             if (Endurance.Enable)
-                throw new Exception("Cannot start list while Endurance is active. Please disable Endurance and try again.");
+                throw new Exception("Cannot start list while Repeat Crafting (Endurance) is active. Please stop it and try again.");
 
             CraftingListUI.selectedList = list;
             CraftingListUI.StartList();
@@ -592,14 +582,6 @@ namespace Artisan.IPC
             var config = P.Config.RecipeConfigs.GetValueOrDefault(recipeId) ?? new();
             if (config.TempExpertMaxSteadyUses != null)
                 config.TempExpertMaxSteadyUses = null;
-        }
-
-        [Obsolete("Deprecated; please use SetTempExpertMaxMaterialMiracleUsesBackToNormal")]
-        public static void SetTempExpertUseMaterialMiracleBackToNormal(uint recipeId)
-        {
-            var config = P.Config.RecipeConfigs.GetValueOrDefault(recipeId) ?? new();
-            if (config.TempExpertUseMaterialMiracle != null)
-                config.TempExpertUseMaterialMiracle = null;
         }
 
         public static void SetTempExpertMaxMaterialMiracleUsesBackToNormal(uint recipeId)

@@ -1,5 +1,10 @@
 # Encounter modules and components
 
+On 7.5.8.29 review overrides of `OnActorEState` and `OnActorEAnim`.
+The current component exposes `OnActorTimelineStateChange(Actor, uint)`
+and `OnActorModeAttributeFlags(Actor, uint)`. Check the event meaning
+against the relevant encounter before porting the handler.
+
 These contracts describe the recorded VBM revision. Start with
 [BossModule](source/BossMod/BossModule/BossModule.cs),
 [BossComponent](source/BossMod/BossModule/BossComponent.cs), and

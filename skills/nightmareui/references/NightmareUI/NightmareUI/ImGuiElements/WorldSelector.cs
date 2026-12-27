@@ -73,7 +73,7 @@ public class WorldSelector
                 if(dc.Region.RowId == (byte)region)
                 {
                     regions[region][dc.RowId] = [];
-                    foreach(var world in ExcelWorldHelper.GetPublicWorlds(dc.RowId))
+                    foreach(var world in ExcelWorldHelper.GetVisualPublicWorlds(dc.RowId))
                     {
                         if(WorldFilter == "" || world.Name.ToString().Contains(WorldFilter, StringComparison.OrdinalIgnoreCase) || world.RowId.ToString().Contains(WorldFilter, StringComparison.OrdinalIgnoreCase))
                         {

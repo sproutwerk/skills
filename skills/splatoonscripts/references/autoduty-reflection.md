@@ -3,8 +3,8 @@
 Covers: reading another plugin's state with `DalamudReflector` (the
 AutoDuty `Stage` pattern) and the `GetFoP` / `Call` helper family.
 
-Verified against: Splatoon 3.9.2.32 (commit f396ef6, 2026-11-13), ECommons
-bc38dc7, Lifestream b363201 — the pins in `references/provenance.md`.
+Verified against: Splatoon 3.9.2.34 (commit f1b2d94, 2026-12-25), ECommons
+534c249, Lifestream d478087 — the pins in `references/provenance.md`.
 
 Paths beginning with `references/` are relative to the skill root.
 

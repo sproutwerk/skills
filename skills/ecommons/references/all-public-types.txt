@@ -87,7 +87,7 @@ ECommons/ExcelServices/ExcelItemHelper.cs:11: public static class ExcelItemHelpe
 ECommons/ExcelServices/ExcelJobHelper.cs:12: public static class ExcelJobHelper
 ECommons/ExcelServices/ExcelTerritoryHelper.cs:16: public static class ExcelTerritoryHelper
 ECommons/ExcelServices/ExcelWorldHelper.cs:14: public static class ExcelWorldHelper
-ECommons/ExcelServices/ExcelWorldHelper.cs:135: public enum Region
+ECommons/ExcelServices/ExcelWorldHelper.cs:150: public enum Region
 ECommons/ExcelServices/Sheets/ExtendedBaseParam.cs:10: public readonly unsafe struct ExtendedBaseParam(ExcelPage page, uint offset, uint row) : IRowExtension<ExtendedBaseParam, BaseParam>
 ECommons/ExcelServices/Sheets/IRowExtension.cs:10: public interface IRowExtension<out TExtension, in TBase> : IExcelRow<TExtension> where TBase : struct, IExcelRow<TBase> where TExtension : struct, IExcelRow<TExtension>, IRowExtension<TExtension, TBase>
 ECommons/ExcelServices/Sheets/QuestDialogueText.cs:7: public struct QuestDialogueText(ExcelPage page, uint offset, uint row) : IExcelRow<QuestDialogueText>
@@ -118,6 +118,8 @@ ECommons/EzHookManager/EzPatch.cs:12: public class EzPatch : IDisposable
 ECommons/EzHookManager/EzPatch.cs:175: public class Data
 ECommons/EzHookManager/EzPatchWithPointer.cs:8: public unsafe class EzPatchWithPointer<T> : EzPatch, IDisposable where T : unmanaged
 ECommons/EzHookManager/EzSignatureHelper.cs:9: public static class EzSignatureHelper
+ECommons/EzHookManager/MemoryProtectionInfo.cs:10: public static unsafe class MemoryProtectionInfo
+ECommons/EzHookManager/MemoryProtectionInfo.cs:14: public readonly record struct MemoryRegionFlags(nuint BaseAddress, nuint RegionSize, string State, string BaseProtection, bool IsReadable, bool IsWritable, bool IsExecutable, bool HasGuard, bool HasNoCache, bool HasWriteCombine, bool IsCommitted, uint Protect)
 ECommons/EzIpcManager/EzIPC.cs:15: public static class EzIPC
 ECommons/EzIpcManager/EzIPCAttribute.cs:5: public class EzIPCAttribute : Attribute
 ECommons/EzIpcManager/EzIPCDisposalToken.cs:8: public sealed class EzIPCDisposalToken
@@ -162,9 +164,10 @@ ECommons/GenericHelpers/CollectionHelpers.cs:13: public static unsafe partial cl
 ECommons/GenericHelpers/ConversionHelpers.cs:13: public static unsafe partial class GenericHelpers
 ECommons/GenericHelpers/ExcelHelpers.cs:15: public static unsafe partial class GenericHelpers
 ECommons/GenericHelpers/GenericHelpers.Forms.cs:9: public static partial class GenericHelpers
-ECommons/GenericHelpers/GenericHelpers.cs:34: public static unsafe partial class GenericHelpers
+ECommons/GenericHelpers/GenericHelpers.cs:36: public static unsafe partial class GenericHelpers
 ECommons/GenericHelpers/LogHelpers.cs:6: public static unsafe partial class GenericHelpers
-ECommons/GenericHelpers/StringHelpers.cs:15: public static unsafe partial class GenericHelpers
+ECommons/GenericHelpers/StringHelpers.cs:16: public static unsafe partial class GenericHelpers
+ECommons/GenericHelpers/StructDumper.cs:11: public static unsafe partial class GenericHelpers
 ECommons/Hooks/ActionEffect.cs:12: public static unsafe class ActionEffect
 ECommons/Hooks/ActionEffect.cs:16: public delegate void ProcessActionEffect(uint sourceId, Character* sourceCharacter, Vector3* pos, EffectHeader* effectHeader, EffectEntry* effectArray, ulong* effectTail);
 ECommons/Hooks/ActionEffect.cs:19: public delegate void ActionEffectCallback(ActionEffectSet set);
@@ -217,7 +220,7 @@ ECommons/ImGuiMethods/ImGuiEx/EnumCombo.cs:11: public static partial class ImGui
 ECommons/ImGuiMethods/ImGuiEx/ExcelCombos.cs:11: public static partial class ImGuiEx
 ECommons/ImGuiMethods/ImGuiEx/Extensions.cs:8: public static partial class ImGuiEx
 ECommons/ImGuiMethods/ImGuiEx/EzTable.cs:7: public static unsafe partial class ImGuiEx
-ECommons/ImGuiMethods/ImGuiEx/EzTable.cs:48: public struct EzTableEntry
+ECommons/ImGuiMethods/ImGuiEx/EzTable.cs:73: public struct EzTableEntry
 ECommons/ImGuiMethods/ImGuiEx/ImGuiEx.cs:31: public static unsafe partial class ImGuiEx
 ECommons/ImGuiMethods/ImGuiEx/ImGuiEx.cs:722: public readonly record struct RequiredPluginInfo
 ECommons/ImGuiMethods/ImGuiEx/ImGuiEx.cs:899: public enum JobSelectorOption
@@ -320,7 +323,7 @@ ECommons/Throttlers/FrameThrottler.cs:5: public static class FrameThrottler
 ECommons/Throttlers/FrameThrottler{T}.cs:9: public class FrameThrottler<T>
 ECommons/UIHelpers/AddonFinder.cs:11: public unsafe class AddonFinder
 ECommons/UIHelpers/AddonMasterCombinedImplementations/ICombinedInventory.cs:9: public static unsafe partial class AddonMasterCombined
-ECommons/UIHelpers/AddonMasterCombinedImplementations/ICombinedInventory.cs:11: public interface ICombinedInventory 
+ECommons/UIHelpers/AddonMasterCombinedImplementations/ICombinedInventory.cs:11: public interface ICombinedInventory
 ECommons/UIHelpers/AddonMasterImplementations/!AddonMaster.cs:18: public partial class AddonMaster
 ECommons/UIHelpers/AddonMasterImplementations/!AddonMasterBase.cs:8: public abstract unsafe class AddonMasterBase<T> : IAddonMasterBase where T : unmanaged
 ECommons/UIHelpers/AddonMasterImplementations/!AddonMasterBase.cs:116: public abstract unsafe class AddonMasterBase : AddonMasterBase<AtkUnitBase>
@@ -617,6 +620,7 @@ ECommons/UIHelpers/AtkReaderImplementations/ReaderMiragePrismPrismSetConvert.cs:
 ECommons/UIHelpers/AtkReaderImplementations/ReaderMiragePrismPrismSetConvert.cs:31: public enum ItemFlag : uint
 ECommons/UIHelpers/AtkReaderImplementations/ReaderRetainerList.cs:7: public unsafe class ReaderRetainerList(AtkUnitBase* Addon) : AtkReader(Addon)
 ECommons/UIHelpers/AtkReaderImplementations/ReaderRetainerList.cs:12: public unsafe class Retainer(nint Addon, int start) : AtkReader(Addon, start)
+ECommons/UIHelpers/AtkReaderImplementations/ReaderSalvageAutoDialog.cs:5: public unsafe class ReaderSalvageAutoDialog(AtkUnitBase* Addon) : AtkReader(Addon)
 ECommons/UIHelpers/AtkReaderImplementations/ReaderSelectString.cs:7: public unsafe class ReaderSelectString(AtkUnitBase* a) : AtkReader(a)
 ECommons/UIHelpers/AtkReaderImplementations/ReaderSelectString.cs:13: public unsafe class Entry(nint a, int s) : AtkReader(a, s)
 ECommons/UIHelpers/AtkReaderImplementations/ReaderSynthesis.cs:6: public unsafe class ReaderSynthesis(AtkUnitBase* Addon) : AtkReader(Addon)

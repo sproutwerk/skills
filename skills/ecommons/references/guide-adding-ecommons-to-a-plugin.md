@@ -4,7 +4,7 @@ Two channels, same source. Details, version table and consumer evidence → `ref
 
 ```xml
 <!-- NuGet: no Dalamud path setup, works with Dalamud.NET.Sdk. Package has no dependencies. -->
-<PackageReference Include="ECommons" Version="3.2.1.26" />
+<PackageReference Include="ECommons" Version="3.2.1.31" />
 
 <!-- or git submodule (git submodule add https://github.com/NightmareXIV/ECommons ECommons) -->
 <ProjectReference Include="..\ECommons\ECommons\ECommons.csproj" />

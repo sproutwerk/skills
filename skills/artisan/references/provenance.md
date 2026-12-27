@@ -1,24 +1,25 @@
 # Provenance and validation
 
-Reviewed 2026-11-29.
+Source reviewed 2026-12-26. Runtime observations below date from 2026-11-29.
 
 | Component | Evidence |
 |---|---|
 | Repository | [PunishXIV/Artisan](https://github.com/PunishXIV/Artisan) |
-| Source revision | [`071c58f48c056d7ee4b22cd9bfc96d9e645ff8a2`](https://github.com/PunishXIV/Artisan/tree/071c58f48c056d7ee4b22cd9bfc96d9e645ff8a2) |
-| Version in source project | `4.0.5.27` |
+| Source revision | [`516afcbaa5dd7434f029cf68791183c49da6e1aa`](https://github.com/PunishXIV/Artisan/tree/516afcbaa5dd7434f029cf68791183c49da6e1aa) |
+| Version in source project | `5.0.3.0` |
 | Manifest API level | `15` |
-| Installed DLL compared | `4.0.5.27`, SHA-256 `f6d2365504c749cb9948a5529f3353c226af5c2a9fcd5664968e44fe94bf5bfb` |
+| Previously tested DLL | `4.0.5.27`, SHA-256 `f6d2365504c749cb9948a5529f3353c226af5c2a9fcd5664968e44fe94bf5bfb` |
 | Source licensing | BSD 3-Clause, `Copyright (c) 2023, Puni.sh`; [original license](source/Artisan/LICENCE.md) |
 
-The installed IPC provider was decompiled for comparison. Its registered gate
+The 2026-11-29 comparison used the older 4.0.5.27 provider. Its registered gate
 set and the inspected `IsBusy`, `SetListPause`, `CraftItem` and `StartListById`
-behavior match the pinned source. A matching version label and selected-method
+behavior matched that earlier source. Version 5.0.3.0 changed the pause guard
+and accepts English names for built-in solvers alongside translated names. A matching version label and selected-method
 comparison do not establish that every source file exactly reproduces the DLL.
 Recheck actual loaded assemblies after updates or reloads, especially when using
 reflection. Do not select an unloaded same-version assembly from a cached list.
 
-During an earlier authorized production session on this installed version, the
+During an earlier authorized production session on version 4.0.5.27, the
 following behavior was observed: starting existing lists, first and subsequent
 HQ output gains, list completion with index reset, `SetStopRequest(true)` waiting
 for the current craft to settle while retaining the list, and resuming the same

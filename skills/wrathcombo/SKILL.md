@@ -7,9 +7,8 @@ license: "MIT for authored guidance; bundled BSD, AGPL, and inherited GPL notice
 # WrathCombo integration
 
 Use the public Dalamud IPC for consumer plugins and scripts. The bundled
-snapshot is WrathCombo `main` at `a457838` (project version `1.0.4.27`, six
-commits after that tag, Dalamud API 15) with its WrathCombo.API `0.5.8` gitlink
-`b40c88c`. It was reviewed on 2026-11-13.
+snapshot is WrathCombo `main` at `e34e8b8` (tag `1.0.4.29`, Dalamud API 15) with its WrathCombo.API `0.5.8` gitlink
+`b40c88c`. It was reviewed on 2026-12-26.
 Full pins, dependencies, and source paths are in
 [provenance](references/provenance.md).
 

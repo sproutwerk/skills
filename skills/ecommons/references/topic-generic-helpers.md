@@ -2,8 +2,8 @@
 
 Covers: the `ECommons.GenericHelpers` static class (core, collection, string, conversion and
 WinForms parts), `ECommons.MathHelpers`, `CircularBuffers`, `Collections`, `Numeric`,
-`EqualStrings`, `PointerHelpers`, `Constants` and `ErrorCode`. Verified against ECommons `bc38dc7`
-(2026-11-08, v3.2.1.26, Dalamud API 15); nothing here was compiled. Paths are relative to the skill
+`EqualStrings`, `PointerHelpers`, `Constants` and `ErrorCode`. Verified against ECommons `534c249`
+(2026-12-26, v3.2.1.31, Dalamud API 15); nothing here was compiled. Paths are relative to the skill
 root.
 
 Not covered here although they are parts of the same `GenericHelpers` partial class:
@@ -138,7 +138,7 @@ foreach(var x in Enum.GetValues<LimitedKeys>())
 | `bool NotNull<T>(this T obj, [NotNullWhen(true)] out T outobj)` | **ext**. Null test that also hands back the value. |
 | `bool TryGetValue<T>(this T? nullable, out T value) where T : struct` | **ext**. Unwraps a `Nullable<T>`. |
 | `bool AllNull(params object[] objects)` | **static** (declared in `CollectionHelpers.cs`). |
-| `bool ContainsNull<T>(params T[] objects)`, `bool ContainsNull<T>(this IEnumerable<T> objects)` | **static** and **ext**. `master` only: they replace `bool AnyNull(params object[] objects)`, which packages up to 3.2.1.26 have and `master` does not. |
+| `bool ContainsNull<T>(params T[] objects)`, `bool ContainsNull<T>(this IEnumerable<T> objects)` | **static** and **ext**. In 3.2.1.31 they replace `bool AnyNull(params object[] objects)`, which packages up to 3.2.1.26 have and `master` does not. |
 | `bool Invert(this bool b, bool invert)` | **ext**. `invert ? !b : b`. |
 | `bool If<T>(this T obj, Func<T, bool> func)` | **ext**. `[Obsolete]`, scheduled for removal, no replacement named. |
 | `bool ApproximatelyEquals(this Vector3 one, Vector3 two, float diff = 0.01f)` | **ext**. Per-component `Math.Abs(a - b) < diff`. |
@@ -229,7 +229,7 @@ Lookup and safe access:
 | `T SafeSelect<T>(this T[] array, int index)` | `default` for index out of range; a null array throws. |
 | `T? SafeSelectNullable<T>(this IReadOnlyList<T> list, int index) where T : struct`, `(this T[] array, int index)` | Same rules, but `null` instead of `default(T)`, so a missing entry is distinguishable from a zero value. 3.2.1.25 and later. |
 | `bool TryGetValue<T>(this IList<T> collection, int index, out T result)`, `(this T[] collection, int index, out T result)` | `false` for a null collection or an index out of range. 3.2.1.23 and later. |
-| `T FirstOrAdd<T>(this IList<T> list, Func<T> generator = null)` | Returns `list[0]`, or adds and returns `generator()` (or `Activator.CreateInstance<T>()`) when the list is empty. `master` only. |
+| `T FirstOrAdd<T>(this IList<T> list, Func<T> generator = null)` | Returns `list[0]`, or adds and returns `generator()` (or `Activator.CreateInstance<T>()`) when the list is empty. Available in 3.2.1.31. |
 | `T GetOrDefault<T>(this IReadOnlyList<T> List, int index)`, `(this T[] Array, int index)` | `[Obsolete]`, use `SafeSelect`. |
 | `V GetOrDefault<K, V>(this IDictionary<K, V> dic, K key)` | Not obsolete. `default` when absent; null dictionary throws. |
 | `V GetSafe<K, V>(this IDictionary<K, V> dic, K key, V Default = default)` | `[Obsolete("Use SafeSelect")]`. Still used by AutoRetainer. |

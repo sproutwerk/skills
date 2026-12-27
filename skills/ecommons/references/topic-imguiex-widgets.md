@@ -2,7 +2,7 @@
 
 Covers: the widget half of `ECommons.ImGuiMethods.ImGuiEx` (buttons, checkbox variants, collection
 checkboxes, numeric/text inputs, sliders, enum and sheet-backed combos, row drag-drop) plus the
-`ImGuiDragDrop` payload helpers. Verified against ECommons `bc38dc7` (2026-11-08, v3.2.1.26, Dalamud
+`ImGuiDragDrop` payload helpers. Verified against ECommons `534c249` (2026-12-26, v3.2.1.31, Dalamud
 API 15); nothing here was compiled. Paths are relative to the skill root.
 
 Not covered here: text, alignment, tables, tooltips, `Scale()`, `Ctrl`/`Shift`/`Alt`,

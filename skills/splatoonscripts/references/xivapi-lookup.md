@@ -3,8 +3,8 @@
 Covers: XIVAPI v2 query grammar, the lookup table a vendor-run script
 needs (items, NPCs, shops, aetherytes, territories) and map ↔ world math.
 
-Verified against: Splatoon 3.9.2.32 (commit f396ef6, 2026-11-13), ECommons
-bc38dc7, Lifestream b363201 — the pins in `references/provenance.md`.
+Verified against: Splatoon 3.9.2.34 (commit f1b2d94, 2026-12-25), ECommons
+534c249, Lifestream d478087 — the pins in `references/provenance.md`.
 
 Paths beginning with `references/` are relative to the skill root.
 

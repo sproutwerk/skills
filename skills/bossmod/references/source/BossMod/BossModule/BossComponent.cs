@@ -58,10 +58,10 @@ public class BossComponent(BossModule module)
     public virtual void OnEventCast(Actor caster, ActorCastEvent spell) { } // note: action is always a spell; not called for player spells
     public virtual void OnEventIcon(Actor actor, uint iconID, ulong targetID) { }
     public virtual void OnEventVFX(Actor actor, uint vfxID, ulong targetID) { }
-    public virtual void OnActorEState(Actor actor, ushort state) { }
-    public virtual void OnActorEAnim(Actor actor, uint state) { }
+    public virtual void OnActorTimelineStateChange(Actor actor, uint state) { }
     public virtual void OnActorPlayActionTimelineEvent(Actor actor, ushort id) { }
     public virtual void OnActorPlayActionTimelineSync(Actor actor, List<(ulong InstanceID, ushort ID)> events) { }
+    public virtual void OnActorModeAttributeFlags(Actor actor, uint flags) { }
     public virtual void OnActorNpcYell(Actor actor, ushort id) { }
     public virtual void OnActorModelStateChange(Actor actor, byte modelState, byte animState1, byte animState2) { }
     public virtual void OnMapEffect(byte index, uint state) { }

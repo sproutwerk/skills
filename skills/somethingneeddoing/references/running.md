@@ -1,7 +1,7 @@
 # Script kinds, storage and control
 
-Everything here describes SomethingNeedDoing `v15.13` at commit
-`527ca83892506c74fea4d5e07b9b9436e50ef95d`. Paths in parentheses are files
+Everything here describes SomethingNeedDoing `v15.20` at commit
+`dde8f3aa875040b8642a14fcef9c04bb910e0405`. Paths in parentheses are files
 under [source/SomethingNeedDoing/](source/SomethingNeedDoing/).
 
 ## Two kinds of macro

@@ -70,6 +70,6 @@ No live purchase, travel, or AutoDuty action was performed for this reference.
 
 ## Sources
 
-- [Lifestream IPCProvider at b363201](https://github.com/NightmareXIV/Lifestream/blob/b363201/Lifestream/IPC/IPCProvider.cs): void enqueue methods and busy handling.
+- [Lifestream IPCProvider at d478087](https://github.com/NightmareXIV/Lifestream/blob/d478087/Lifestream/IPC/IPCProvider.cs): void enqueue methods and busy handling.
 - Bundled `ecommons/TaskManagerConfiguration.cs`: non-aborting timeouts discard a task and continue the queue; unset options inherit manager configuration.
 - Bundled `ecommons/AddonMaster/ShopExchangeCurrency.cs`: currency/icon lookup, purchase callback and item fields.

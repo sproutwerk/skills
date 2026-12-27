@@ -2,14 +2,15 @@
 name: autoretainer
 description: "Integrate and debug the FFXIV Dalamud AutoRetainer plugin: AutoRetainerAPI and PluginState IPC, venture overrides, retainer and character postprocessing, venture plans, MultiMode relogging, and workshop scheduling. Use for AutoRetainer consumer plugins or scripts, configuration questions, and stalled automation. For unrelated plugin lifecycle or game-sheet lookups, use the relevant Dalamud or XIVAPI guidance."
 license: "MIT; bundled AutoRetainer source is BSD-3-Clause and AutoRetainerAPI source is MIT. See NOTICE.md."
-compatibility: "Offline source reference. Compiling integrations requires the target Dalamud libraries and matching AutoRetainerAPI/ECommons dependencies; live IPC requires a running FFXIV client with AutoRetainer."
+metadata:
+  compatibility: "Offline source reference. Compiling integrations requires the target Dalamud libraries and matching AutoRetainerAPI/ECommons dependencies; live IPC requires a running FFXIV client with AutoRetainer."
 ---
 
 # AutoRetainer
 
 Use the bundled source to answer version-specific questions and write consumers
 of AutoRetainer's in-process Dalamud IPC. The snapshot is AutoRetainer
-`4.6.1.26`, commit `cc020df`, with AutoRetainerAPI `7ccf0f6`; full pins and
+`4.6.2.30`, commit `a166577`, with AutoRetainerAPI `7935af4`; full pins and
 dependency details are in [provenance](references/provenance.md).
 
 ## Choose the reference

@@ -26,7 +26,7 @@ unavailable/error state instead of reporting a failed `IsRunning` call as idle.
    already running. Query completion first, then acceptance and eligibility as
    appropriate. An accepted quest need not be ready to accept again.
 2. Call `StartSingleQuest` once. Record a local operation generation and
-   deadline. A false result means parsing or registry lookup failed. A true
+   deadline. A false result can also mean the quest is ineligible or the controller refused to start. A true
    result only confirms that the provider dispatched the start.
 3. Observe on later framework updates. Query completion for the requested ID;
    also inspect the current ID and running state for interruption or a change
@@ -39,7 +39,7 @@ unavailable/error state instead of reporting a failed `IsRunning` call as idle.
 
 For repeatables and pseudo-elements, define a result appropriate to that work
 before implementing the loop. Read `QuestFunctions` for the exact query
-semantics. The provider has no general completion event carrying a request ID.
+semantics. The `QuestCompleted` message carries the quest ID without a request ID.
 
 ## Stopping and concurrent callers
 

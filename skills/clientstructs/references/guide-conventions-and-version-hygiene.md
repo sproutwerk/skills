@@ -42,9 +42,9 @@ build, and in-game verification separate.
 - File-scoped namespaces, 4-space indent, `var`, CRLF (`.editorconfig`).
   Sigs: 2 hex chars per byte, `??` wildcards, uppercase.
 - Offsets and signatures can change with patches, including hotfixes. Check the checkout's
-  `ida/data.yml` `version:` header (`2026.11.03.0000.0000`) against the
+  `ida/data.yml` `version:` header (`2026.11.25.0000.0000`) against the
   running client's `Framework.Instance()->GameVersionString` (or the
-  `ffxivgame.ver` file); check `AssemblyVersion` in the csproj (`7.57.0`) and
+  `ffxivgame.ver` file); check `AssemblyVersion` in the csproj (`7.58.1`) and
   the `ida/old/data_<version>.yml` snapshots to see which exe a commit
   targeted. A `ThrowNullAddress` exception at call time = broken sig; a wrong
   value with no exception can indicate a shifted field offset or invalid state.
@@ -56,27 +56,27 @@ build, and in-game verification separate.
 ### Reading `data.yml`
 
 ```yaml
-version: 2026.11.03.0000.0000
+version: 2026.11.25.0000.0000
 globals:
-  0x1428B09A0: g_EmptyUtf8String          # named data addresses (exe base 0x140000000)
+  0x1428B29A0: g_EmptyUtf8String          # named data addresses (exe base 0x140000000)
 functions:
   0x14005E020: WinMain                    # free functions
 classes:
   Client::System::Framework::Framework:
     instances:
-      - ea: 0x142904928
+      - ea: 0x142906928
         pointer: true                     # static Framework* (→ StaticAddress isPointer: true)
-      - ea: 0x14290BE90
+      - ea: 0x14290DE90
         name: InstancePointer2
         pointer: true
     vtbls:
-      - ea: 0x142129480                   # first vtbl; later ones need `base:` (multiple inheritance)
+      - ea: 0x142135350                   # first vtbl; later ones need `base:` (multiple inheritance)
     vfuncs:
       1: Setup                            # index in vtable → [VirtualFunction(1)]
       4: Tick
     funcs:
-      0x1400CEA00: ctor                   # address → name (# comments for args, "static")
-      0x1400D1E20: Exit
+      0x1400CEB10: ctor                   # address → name (# comments for args, "static")
+      0x1400D1F30: Exit
 ```
 
 To find a function by name: `grep -nw 'GetInventoryItemCount' ida/data.yml`
@@ -84,15 +84,15 @@ gives the address (entries are `      0xADDR: Name # comment` — one space
 after the colon, so a fixed-indent pattern like `'  GetInventoryItemCount'`
 does not match); the C# `[MemberFunction]` sig in the struct is what
 locates it at runtime. To find the C# from an address in a crash log:
-`grep -n '0x140875440' ida/data.yml`.
+`grep -n '0x1408768F0' ida/data.yml`.
 
 This skill ships only `references/ida/data.yml.excerpt`: the header,
 `globals:`/`functions:` samples and the `Framework`, `InventoryManager` and
 `AtkUnitBase` class entries (`# ...` marks elided lines). The full
-`ida/data.yml` (2637 class entries) exists only in the checkout. When
+`ida/data.yml` (2643 class entries) exists only in the checkout. When
 `references/all-structs.txt` or the excerpt leads beyond the curated files, read
 the upstream repository (`aers/FFXIVClientStructs`) at the pinned commit
-`80cb4a7b7e11a6702e2eb8839afd301a918c638e` in a checkout the user provides (current `main`
+`996502744f041bcdef47e3b57498bca4a8fe7518` in a checkout the user provides (current `main`
 is a newer commit; re-verify offsets against it). `data-validator.js` enforces the
 schema (numeric keys, string values, `version` regex, optional numeric vtable
 `size`); `data_schema.py` is

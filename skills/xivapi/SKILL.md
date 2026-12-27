@@ -2,7 +2,8 @@
 name: xivapi
 description: Query XIVAPI v2 for FFXIV (Final Fantasy XIV) game IDs, sheet data, NPC shops, currencies, map coordinates, and datamining lookups. Use when resolving FFXIV items, actions, statuses, quests, territories, or aetherytes without a running game client; covers query syntax, schema fields, joins, pagination, and coordinate conversion. Does not provide live actor state or plugin automation.
 license: "MIT; bundled upstream files retain their own licenses, listed in NOTICE.md."
-compatibility: Needs network access to v2.xivapi.com. The optional helper CLI needs Go 1.26 or newer and has no module dependencies.
+metadata:
+  compatibility: Needs network access to v2.xivapi.com. The optional helper CLI needs Go 1.26 or newer and has no module dependencies.
 ---
 
 # XIVAPI v2

@@ -6,8 +6,8 @@ Unmodified upstream files retain their own copyright notices and licenses:
 
 | Files | Source | License | License text |
 | --- | --- | --- | --- |
-| `references/dalamud/` | [goatcorp/Dalamud](https://github.com/goatcorp/Dalamud) at `43b34118bcf7213e575ec39517d033191b1acf17` | AGPL-3.0-only | `references/dalamud/LICENSE` |
-| `references/docs/` | [goatcorp/dalamud-docs](https://github.com/goatcorp/dalamud-docs) at `3c7597d643d8a8c01ee55930303057a8ce7c6820` | MIT, Copyright (c) 2023 Goat Systems Interactive | `references/docs/LICENSE` |
+| `references/dalamud/` | [goatcorp/Dalamud](https://github.com/goatcorp/Dalamud) at `c55be22c6a93166b6b234d20a465e26eb595ddf6` | AGPL-3.0-only | `references/dalamud/LICENSE` |
+| `references/docs/` | [goatcorp/dalamud-docs](https://github.com/goatcorp/dalamud-docs) at `d0367d6ca974c663af627e3fbc46aae540597813` | MIT, Copyright (c) 2023 Goat Systems Interactive | `references/docs/LICENSE` |
 | `references/sampleplugin/` | [goatcorp/SamplePlugin](https://github.com/goatcorp/SamplePlugin) at `b8477daaa678a5dd72cdcd4a32bc249d3c23a598` | AGPL-3.0-only | `LICENSES/AGPL-3.0-only.txt` |
 
 Dalamud and SamplePlugin each ship the GNU Affero General Public License version 3 text without an "or any later version" statement, so the identifier used here is AGPL-3.0-only. `LICENSES/AGPL-3.0-only.txt` is SamplePlugin's `LICENSE.md` at the pinned commit and is identical to `references/dalamud/LICENSE`.

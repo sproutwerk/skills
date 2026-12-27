@@ -4,7 +4,7 @@ Covers: `ECommons/UIHelpers/` (`AddonMaster` and its 117 nested addon wrappers,
 `AddonMasterBase<T>`,
 `AddonMasterCombined`, `AtkReader` and its readers, `AddonFinder`, `AtkEventDataBuilder`) and
 `ECommons/GenericHelpers/AddonHelpers.cs` (`TryGetAddonByName`, `TryGetAddonMaster`, `IsAddonReady`,
-`IsReady`). Verified against ECommons `bc38dc7` (2026-11-08, v3.2.1.26, Dalamud
+`IsReady`). Verified against ECommons `534c249` (2026-12-26, v3.2.1.31, Dalamud
 API 15); nothing here was compiled. Paths are relative to the skill root.
 
 Sources: `references/ecommons/ECommons/UIHelpers/**` and

@@ -2,7 +2,7 @@
 
 Covers: `ECommons.Reflection` (`DalamudReflector`, `ReflectionHelper`, `FieldPropertyUnion`),
 `ECommons.Interop`, `ECommons.WindowsFormsReflector`, `ECommons.LanguageHelpers` and
-`ECommons.Networking`. Verified against ECommons `bc38dc7` (2026-11-08, v3.2.1.26, Dalamud
+`ECommons.Networking`. Verified against ECommons `534c249` (2026-12-26, v3.2.1.31, Dalamud
 API 15); nothing here was compiled. Paths are relative to the skill root.
 
 Reflection targets inside Dalamud (type, field and method names) were additionally checked against

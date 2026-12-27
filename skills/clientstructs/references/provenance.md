@@ -1,55 +1,35 @@
 # Source provenance and snapshot use
 
-The curated FFXIVClientStructs source, generator files, upstream docs and indexes
-track [80cb4a7b7e11a6702e2eb8839afd301a918c638e](https://github.com/aers/FFXIVClientStructs/tree/80cb4a7b7e11a6702e2eb8839afd301a918c638e)
-(2026-11-10), which was upstream `main` on the review date. Its `ida/data.yml`
-executable version is `2026.11.03.0000.0000`; its assembly version is still
-`7.57.0.$(GitCommits)`, although the upstream commit that moved `data.yml` to
-this build is titled "7.58". Upstream publishes no tags or releases.
-Dalamud [43b3411](https://github.com/goatcorp/Dalamud/tree/43b34118bcf7213e575ec39517d033191b1acf17)
-(version 15.0.3.9) pins that commit. This identifies the reviewed Dalamud
-source tree, not every installed release or testing channel.
+The curated files track [FFXIVClientStructs `9965027`](https://github.com/aers/FFXIVClientStructs/tree/996502744f041bcdef47e3b57498bca4a8fe7518)
+on `main` (2026-12-24). The executable version in `ida/data.yml` is
+`2026.11.25.0000.0000` and the assembly version is `7.58.1.$(GitCommits)`.
+
+Check the submodule in the target Dalamud build before using a layout.
+[Dalamud master `c55be22`](https://github.com/goatcorp/Dalamud/tree/c55be22c6a93166b6b234d20a465e26eb595ddf6)
+(15.0.5.0) pins [`1f97c64`](https://github.com/aers/FFXIVClientStructs/tree/1f97c64bc2a89ffae4b64cb3eb19551c1b2a708e).
+Only `ida/ffxiv_structs.yml` differs between that pin and this snapshot.
+[Dalamud 15.0.4.3](https://github.com/goatcorp/Dalamud/tree/15.0.4.3) pins
+[`8de5337`](https://github.com/aers/FFXIVClientStructs/tree/8de5337fa4288a68ff049247619d52a4c92fbaaa).
 
 The upstream MIT notice is preserved in
 [licenses/FFXIVClientStructs-MIT.txt](licenses/FFXIVClientStructs-MIT.txt).
 `ecommons/Callback.cs` is identical to `ECommons/Automation/Callback.cs` at
-ECommons [bc38dc7](https://github.com/NightmareXIV/ECommons/tree/bc38dc71340fa3b266de58e3d6d876a73313b61e)
-(2026-11-08); upstream last changed that file in `d435e12`. The ECommons MIT
+ECommons [534c249](https://github.com/NightmareXIV/ECommons/tree/534c249d04c91e868351115afa7758184c8c3fdf)
+(2026-12-26); upstream last changed that file in `d435e12`. The ECommons MIT
 notice is in [licenses/ECommons-MIT.txt](licenses/ECommons-MIT.txt).
 
-## Review on 2026-11-13
+## Review on 2026-12-26
 
-The [comparison from the previous snapshot](https://github.com/aers/FFXIVClientStructs/compare/dd57986b8287e7c6ed9c27198f8c76cb04a81dfe...80cb4a7b7e11a6702e2eb8839afd301a918c638e)
-changes the game build and every `data.yml` address. Six curated files changed:
-
-- `AtkResNode.GetAsAtkComponentTextInput` has a new signature.
-- `AtkTextNode.SetText(ReadOnlySpan<byte>)` and
-  `AtkComponentButton.SetText(ReadOnlySpan<byte>)` now pass a pointer to a zero
-  byte when the span is empty.
-- `StringArrayType` gains `InventoryBuddy = 87`.
-- `FFXIVClientStructs.csproj` sets `UseTemplatedCode` and `GitRepositoryUrl`.
-- `pr-change-check.yaml` now runs only for pull requests against `main`.
-
-The other 96 curated files, including the generator, attributes and runtime
-resolver, are unchanged. Outside the curated set, upstream added inventory
-string and number array types under `Client/UI/Arrays`, look-at and IK
-animation structs, DLSS structs, and the `SQEX.Sd` audio driver types; the
-type index lists them.
-
-All 102 copied FFXIVClientStructs files were compared byte for byte with a
-checkout of the selected commit. Upstream's `.gitattributes` checks text files
-out with CRLF line endings, and the copies keep them. The type index now lists
-1686 C# files; the `data.yml` excerpt retains the same selection of globals,
-functions and the Framework, InventoryManager and AtkUnitBase entries from a
-file with 2637 classes. The guide's version strings, example addresses, counts
-and Dalamud crossing notes were rechecked against these sources. Nothing was
-compiled. No game, memory reads, callbacks or signature resolver checks were
-run. Source review alone does not validate runtime addresses.
+The type index covers 1702 C# files. The address excerpt selects globals,
+functions and three classes from 2643 entries. Use the new
+`AtkComponentList.RebuildRendererNodes(uint newNodeCount, uint categoryNodeId = 0, uint startingNodeId = 0)`
+signature only if the target build provides it. This was a source review.
+No runtime addresses, callbacks or game behavior were tested.
 
 See [refresh criteria](guide-conventions-and-version-hygiene.md#when-to-refresh-this-skill)
 for when a newer upstream commit calls for another refresh.
 
 Copied upstream documentation retains repository-relative links to omitted
 files. Resolve Ghidra/IDA links against the
-[pinned upstream tree](https://github.com/aers/FFXIVClientStructs/tree/80cb4a7b7e11a6702e2eb8839afd301a918c638e).
+[pinned upstream tree](https://github.com/aers/FFXIVClientStructs/tree/996502744f041bcdef47e3b57498bca4a8fe7518).
 The full `ida/data.yml` and tools are not bundled.

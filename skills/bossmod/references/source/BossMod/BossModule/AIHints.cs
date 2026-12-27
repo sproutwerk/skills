@@ -5,6 +5,8 @@ namespace BossMod;
 // information relevant for AI decision making process for a specific player
 public sealed class AIHints
 {
+    private static readonly AIHintsConfig _config = Service.Config.Get<AIHintsConfig>();
+
     public class Enemy
     {
         public const int PriorityPointless = -1; // attacking enemy won't improve your parse, but will give gauge and advance combo (e.g. boss locked to 1 HP, useless add in raid, etc)
@@ -25,9 +27,8 @@ public sealed class AIHints
                 {
                     _priority = value;
 
-                    // will be empty if tracing is off, ideally quicker than checking the config flag dozens of times every frame
-                    if (PrioHistory.Count > 0)
-                        PrioHistory.Add((_priority, new StackFrame(1, true).ToString()));
+                    if (_config.PriorityTracing)
+                        PrioHistory.Add((_priority, string.Join("", new StackTrace(1, true).GetFrames().Select(f => f.ToString()))));
                 }
             }
         }
@@ -68,13 +69,17 @@ public sealed class AIHints
         }
     }
 
+    [Flags]
     public enum SpecialMode
     {
-        Normal,
-        Pyretic, // pyretic/acceleration bomb type of effects - no movement, no actions, no casting allowed at activation time
-        Freezing, // should be moving at activation time
-        Misdirection, // temporary misdirection - if current time is greater than activation, use special pathfinding codepath
-        PyreticMove, // movement not allowed, but actions ok (e.g. caloric)
+        Normal = 0,
+        NoMovement = 1 << 0, // e.g. chains of condemnation
+        NoActions = 1 << 1, // e.g. causality (ramuh)
+        MustMove = 1 << 2, // e.g. deep freeze
+        Misdirection = 1 << 3,
+
+        Freezing = MustMove,
+        Pyretic = NoMovement | NoActions // e.g. pyretic, acceleration bomb
     }
 
     public enum PredictedDamageType
@@ -117,6 +122,8 @@ public sealed class AIHints
     // this should be set only if either explicitly planned by user or by ai, otherwise it will be annoying to user
     public Actor? ForcedTarget;
     public Actor? ForcedFocusTarget;
+    public bool WantClearTarget;
+    public bool WantClearFocusTarget;
 
     // low-level forced movement - if set, character will move in specified direction (ignoring casts, uptime, forbidden zones, etc), or stay in place if set to default
     public Vector3? ForcedMovement;
@@ -138,9 +145,16 @@ public sealed class AIHints
     // other parts of the code can return small (e.g. 0.01) values to slightly (de)prioritize some positions, or large (e.g. 1000) values to effectively soft-override target position (but still utilize pathfinding)
     public GoalList GoalZones = [];
 
-    public class GoalList : List<GoalFn>
+    public class GoalList : List<(GoalFn, string[])>
     {
-        public void AddSimple(PointTest fun, float value) => Add(p => fun(p).WithValue(VV.Create(value)));
+        public void AddSimple(PointTest fun, float value) => AddSimple(fun.Call, value);
+        public void AddSimple(Func<WVec, VBool> fun, float value) => Add(p => fun(p).WithValue(VV.Create(value)));
+        public void Add(Func<WVec, VFloat> f) => Add(new GoalFn(f));
+#if DEBUG
+        public void Add(GoalFn f) => Add((f, new StackTrace(1, true).GetFrames().Take(10).Select(f => f.ToString()).ToArray()));
+#else
+        public void Add(GoalFn f) => Add((f, []));
+#endif
     }
 
     public class TempObstaclesList : List<Sdf>
@@ -173,8 +187,27 @@ public sealed class AIHints
     // AI will attempt to shield & mitigate
     public List<DamagePrediction> PredictedDamage = [];
 
-    // list of party members with cleansable debuffs that are dangerous enough to sacrifice a GCD to cleanse them, i.e. doom, throttle, some types of vuln debuff, etc
-    public BitMask ShouldCleanse;
+    // for each party member, expiration times of special debuffs that are of interest to healers, sorted in activation order (NoHealing is reversed since we care about the longest one)
+    public record struct SpecialDebuff(
+        DateTime Cleanse,
+        DateTime Doom,
+        DateTime NoHealing
+    )
+    {
+        public static SpecialDebuff Empty() => new(Cleanse: DateTime.MaxValue, Doom: DateTime.MaxValue, NoHealing: DateTime.MinValue);
+
+        public void Merge(SpecialDebuff other)
+        {
+            if (other.Cleanse < Cleanse)
+                Cleanse = other.Cleanse;
+            if (other.Doom < Doom)
+                Doom = other.Doom;
+            if (other.NoHealing > NoHealing)
+                NoHealing = other.NoHealing;
+        }
+    }
+
+    public SpecialDebuff[] Debuffs = Utils.GenArray(PartyState.MaxAllies, SpecialDebuff.Empty);
 
     // maximal time we can spend casting before we need to move
     // this is used by the action queue to skip casts that we won't be able to finish and execute lower-priority fallback actions instead
@@ -184,13 +217,13 @@ public sealed class AIHints
     // it takes 0.2s to reach top speed (30m/s^2 acceleration, 6m/s speed), during which the player travels at half speed on average, which is equivalent to staying stationary for 0.1s and then moving at top speed
     public float EffectiveMaxCastTime => Math.Max(0, MaxCastTime - 0.1f);
 
-    public bool ForceCancelCast;
+    public bool WantCancelCast;
 
     // actions that we want to be executed, gathered from various sources (manual input, autorotation, planner, ai, modules, etc.)
     public ActionQueue ActionsToExecute = new();
 
     // buffs to be canceled asap
-    public List<(uint statusId, ulong sourceId)> StatusesToCancel = [];
+    public List<(uint statusId, ulong sourceId)> WantCancelStatus = [];
 
     // scripted party wipes in some encounters; in these cases we shouldn't run the disable-on-death logic
     public bool ScriptedDeath;
@@ -225,11 +258,13 @@ public sealed class AIHints
         ImminentSpecialMode = default;
         MisdirectionThreshold = 15.Degrees();
         PredictedDamage.Clear();
-        ShouldCleanse.Reset();
+        Array.Fill(Debuffs, SpecialDebuff.Empty());
         MaxCastTime = float.MaxValue;
-        ForceCancelCast = false;
+        WantCancelCast = false;
         ActionsToExecute.Clear();
-        StatusesToCancel.Clear();
+        WantCancelStatus.Clear();
+        WantClearTarget = false;
+        WantClearFocusTarget = false;
         ScriptedDeath = false;
         WantJump = false;
         WantDismount = false;
@@ -268,6 +303,7 @@ public sealed class AIHints
     public void InteractWithOID(WorldState ws, uint oid) => InteractWithTarget = ws.Actors.FirstOrDefault(a => a.OID == oid && a.IsTargetable);
     public void InteractWithOID<OID>(WorldState ws, OID oid) where OID : Enum => InteractWithOID(ws, (uint)(object)oid);
 
+    public void AddForbiddenZone(Func<WVec, VFloat> containsFn, DateTime activation = new(), ulong source = 0) => ForbiddenZones.Add((Sdf.Continuous(containsFn), activation, source));
     public void AddForbiddenZone(DistFn containsFn, DateTime activation = new(), ulong source = 0) => ForbiddenZones.Add((Sdf.Continuous(containsFn), activation, source));
     public void AddForbiddenZone(Sdf sdf, DateTime activation = new(), ulong source = 0) => ForbiddenZones.Add((sdf, activation, source));
     public void AddForbiddenZone(AOEShape shape, WPos origin, Angle rot = new(), DateTime activation = new(), ulong source = 0) => ForbiddenZones.Add((shape.GetSdf(origin, rot), activation, source));
@@ -346,6 +382,24 @@ public sealed class AIHints
         return arr;
     }
 
+    public void SetDebuffs(int slot, SpecialDebuff d)
+    {
+        if (slot < 0 || slot >= Debuffs.Length)
+            return;
+
+        Debuffs[slot].Merge(d);
+    }
+
+    public void SetCleanseDeadline(int slot, DateTime deadline) => SetDebuffs(slot, SpecialDebuff.Empty() with { Cleanse = deadline });
+    public void SetDoomDeadline(int slot, DateTime deadline) => SetDebuffs(slot, SpecialDebuff.Empty() with { Doom = deadline });
+    public void SetNoHealDuration(int slot, DateTime deadline) => SetDebuffs(slot, SpecialDebuff.Empty() with { NoHealing = deadline });
+
+    public SpecialDebuff DebuffsFor(int slot) => Debuffs.BoundSafeAt(slot, SpecialDebuff.Empty());
+
+    public bool ShouldCleanse(int slot, out DateTime deadline) => (deadline = DebuffsFor(slot).Cleanse) < DateTime.MaxValue;
+    public bool HasDoom(int slot, out DateTime deadline) => (deadline = DebuffsFor(slot).Doom) < DateTime.MaxValue;
+    public bool HasNoHeal(int slot, out DateTime deadline) => (deadline = DebuffsFor(slot).NoHealing) > DateTime.MinValue;
+
     // query utilities
     public IEnumerable<Enemy> PotentialTargetsEnumerable => PotentialTargets;
     public IEnumerable<Enemy> PriorityTargets => PotentialTargets.TakeWhile(e => e.Priority == HighestPotentialTargetPriority);
@@ -369,14 +423,14 @@ public sealed class AIHints
     public static GoalFn GoalSingleTarget(WPos target, float radius, float weight = 1)
     {
         var effrsq = radius * radius;
-        return p => VV.ConditionalSelect((p - target).LengthSq() <= effrsq, VV.Create(weight), VFloat.Zero);
+        return new(p => VV.ConditionalSelect((p - target).LengthSq() <= effrsq, VV.Create(weight), VFloat.Zero));
     }
     public GoalFn GoalSingleTarget(Actor target, Actor player, ActorState actorState, float range, float weight = 1)
     {
         var f = GoalSingleTarget(target.Position, range + target.HitboxRadius + 0.5f, weight);
         var g = FollowTarget(target, player, actorState, range);
 
-        return p => f(p) + g(p);
+        return new(p => f.Call(p) + g.Call(p));
     }
 
     public static GoalFn GoalSingleTarget(WPos target, Angle rotation, Positional positional, float radius, float cushion = 0)
@@ -388,7 +442,7 @@ public sealed class AIHints
         var targetDir = rotation.ToDirection();
         var cushionThreshold = cushion * MathF.Sqrt(2);
 
-        return p =>
+        return new(p =>
         {
             var offset = p - target;
             var lsq = offset.LengthSq();
@@ -409,14 +463,14 @@ public sealed class AIHints
                 VFloat.Zero,
                 VV.ConditionalSelect(inPositional, VV.Create(2f), VFloat.One)
             );
-        };
+        });
     }
     public GoalFn GoalSingleTarget(Actor target, Positional positional, Actor player, ActorState actorState, float range = 3, float cushion = 0)
     {
         var f = GoalSingleTarget(target.Position, target.Rotation, positional, range + target.HitboxRadius + 0.5f, cushion);
         var g = FollowTarget(target, player, actorState, range);
 
-        return new(p => f(p) + g(p));
+        return new(p => f.Call(p) + g.Call(p));
     }
 
     GoalFn FollowTarget(Actor target, Actor player, ActorState actorState, float maxRange)
@@ -433,7 +487,7 @@ public sealed class AIHints
             }
         }
 
-        return _ => VFloat.Zero;
+        return new(_ => VFloat.Zero);
     }
 
     // simple goal zone that returns number of targets in aoes; note that performance is a concern for these functions, and perfection isn't required, so eg they ignore forbidden targets, etc
@@ -441,16 +495,16 @@ public sealed class AIHints
     {
         var tt = targets.ToList();
 
-        return p =>
+        return new(p =>
         {
             var circles = ShapeDistance.CircleMulti(p, range);
             var counter = VFloat.Zero;
 
             foreach (var t in tt)
-                counter += (circles(new(t.pos)) < t.radius).WithValue(VFloat.One);
+                counter += (circles.Call(new(t.pos)) < t.radius).WithValue(VFloat.One);
 
             return counter;
-        };
+        });
     }
 
     public GoalFn GoalAOECircle(float radius) => GoalAOECircle(PriorityTargets.Select(e => (e.Actor.Position, e.Actor.HitboxRadius)), radius);
@@ -463,7 +517,7 @@ public sealed class AIHints
         var effRange = radius + primaryTarget.HitboxRadius;
         var effRsq = effRange * effRange;
 
-        return p =>
+        return new(p =>
         {
             var toTarget = new WVec(aimPoint) - p;
             var lenSq = toTarget.LengthSq();
@@ -473,10 +527,10 @@ public sealed class AIHints
             var counter = VFloat.Zero;
 
             foreach (var t in targets)
-                counter += (cones(new(t.pos)) < t.radius).WithValue(VFloat.One);
+                counter += (cones.Call(new(t.pos)) < t.radius).WithValue(VFloat.One);
 
             return VV.ConditionalSelect(lenSq > effRsq, VFloat.Zero, counter);
-        };
+        });
     }
 
     public GoalFn GoalAOERect(Actor primaryTarget, float lenFront, float halfWidth, float lenBack = 0)
@@ -486,7 +540,7 @@ public sealed class AIHints
         var effRange = lenFront + primaryTarget.HitboxRadius;
         var effRsq = effRange * effRange;
 
-        return p =>
+        return new(p =>
         {
             var toTarget = new WVec(aimPoint) - p;
             var lenSq = toTarget.LengthSq();
@@ -496,10 +550,10 @@ public sealed class AIHints
             var counter = VFloat.Zero;
 
             foreach (var t in targets)
-                counter += (rects(new(t.pos)) < t.radius).WithValue(VFloat.One);
+                counter += (rects.Call(new(t.pos)) < t.radius).WithValue(VFloat.One);
 
             return VV.ConditionalSelect(lenSq > effRsq, VFloat.Zero, counter);
-        };
+        });
     }
 
     // combined goal zone: returns 'aoe' priority if targets hit are at or above minimum, otherwise returns 'single-target' priority
@@ -509,9 +563,9 @@ public sealed class AIHints
             return singleTarget; // assume aoe is never efficient, so don't bother
         return new(p =>
         {
-            var aoeTargets = aoe(p) - minAOETargets;
+            var aoeTargets = aoe.Call(p) - minAOETargets;
 
-            return VV.ConditionalSelect(aoeTargets >= 0, aoeTargets + minAOETargets, singleTarget(p));
+            return VV.ConditionalSelect(aoeTargets >= 0, aoeTargets + minAOETargets, singleTarget.Call(p));
         });
     }
 
@@ -519,19 +573,19 @@ public sealed class AIHints
     public static GoalFn GoalProximity(WPos destination, float maxDistance, float maxWeight)
     {
         var invDist = 1.0f / maxDistance;
-        return p =>
+        return new(p =>
         {
             var dist = (p - destination).Length();
             var weight = 1 - VV.Clamp(dist * invDist, VFloat.Zero, VFloat.One);
             return weight * maxWeight;
-        };
+        });
     }
 
     public GoalFn PullTargetToLocation(Actor target, WPos destination, Actor player, float gcd, float destRadius = 2, bool greed = true)
     {
         var enemy = FindEnemy(target);
         if (enemy == null)
-            return _ => VFloat.Zero;
+            return new(_ => VFloat.Zero);
 
         var adjRange = enemy.TankDistance + target.HitboxRadius + player.HitboxRadius;
         var dirToGoal = destination - target.Position;
@@ -550,6 +604,6 @@ public sealed class AIHints
         }
 
         var sh = ShapeDistance.PrecisePosition(target.Position + dirToGoal.Normalized() * distToGoal, new(0, 1), PathfindMapBounds.MapResolution, player.Position, 0.1f);
-        return p => VV.ConditionalSelect(sh(p) >= VFloat.Zero, VV.Create(15f), VFloat.Zero);
+        return new(p => VV.ConditionalSelect(sh.Call(p) >= VFloat.Zero, VV.Create(15f), VFloat.Zero));
     }
 }

@@ -3,8 +3,8 @@
 Covers: the `CustomAlias` JSON shape, the numeric `Kind` table, how
 `Interact` and `SelectOption` behave, and a worked alias.
 
-Verified against: Splatoon 3.9.2.32 (commit f396ef6, 2026-11-13), ECommons
-bc38dc7, Lifestream b363201 — the pins in `references/provenance.md`.
+Verified against: Splatoon 3.9.2.34 (commit f1b2d94, 2026-12-25), ECommons
+534c249, Lifestream d478087 — the pins in `references/provenance.md`.
 
 Paths beginning with `references/` are relative to the skill root.
 
@@ -29,6 +29,12 @@ numeric `CustomAliasKind`:
 11 Wait_for_Transition    waits for screen not-ready then ready; RequireTerritoryChange
 12 Return_to_Home_World   World (row id); no-op when already home
 13 Close_UI               SelectOption = exact addon names to close via Callback.Fire(addon, true, -1); Timeout (ms, 0 = 30000); RequireUiOpen
+14 Go_to_House            Ward, PlotOrApartment, HouseEnterMode
+15 Go_to_Apartment        Ward, IsSubdivision, PlotOrApartment, HouseEnterMode
+16 Use_Return             Return action
+17 Wait                   Timeout passed to DelayTask
+18 Use_Plugin_Command     ChatCommand passed to the plugin command manager
+19 Send_Message           ChatCommand submitted through game chat
 ```
 
 Only non-default fields are serialised. Full field-by-field table and

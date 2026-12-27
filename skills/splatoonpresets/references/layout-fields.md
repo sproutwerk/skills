@@ -1,4 +1,4 @@
-# Layout fields (Splatoon 3.9.2.32, `Splatoon/Serializables/Layout.cs`)
+# Layout fields (Splatoon 3.9.2.34, `Splatoon/Serializables/Layout.cs`)
 
 | Field | Type | Default | Meaning / notes |
 |---|---|---|---|
@@ -29,7 +29,7 @@
 | `IntervalBetweenFreezes` | float s | 10 | cooldown before the next snapshot (min 0.1 s; UI warns < 0.5) |
 | `FreezeDisplayDelay` | float s | 0 | delay before a snapshot becomes visible |
 | `FreezeResetTerr` | bool | true | clear snapshots on zone change |
-| `FreezeResetCombat` | bool | true | serialized, **not read** in 3.9.2.32 |
+| `FreezeResetCombat` | bool | true | serialized, **not read** in 3.9.2.34 |
 | `ElementsL` | `Element[]` | [] | the default element set |
 | `Elements` | dict | {} | obsolete; only migrated on legacy (`Name~json`) import, ignored for `~Lv2~` |
 | `Subconfigurations` | `[{Guid,Name,Elements[]}]` | [] | alternative element sets; gate: non-empty |

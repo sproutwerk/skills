@@ -9,9 +9,9 @@ license: "MIT; bundled upstream files retain their own licenses, listed in NOTIC
 A Splatoon script is one `.cs` file containing a class that derives from
 `Splatoon.SplatoonScripting.SplatoonScript`. Splatoon compiles it with Roslyn
 inside the game and calls its virtual hooks. ECommons supplies its helpers;
-Lifestream supplies travel IPC. The bundled sources are Splatoon 3.9.2.32
-(`f396ef6`, Dalamud API level 15), ECommons `bc38dc7` and Lifestream 2.6.0.13
-(`b363201`), reviewed 2026-11-13. Compare the installed dependency set with
+Lifestream supplies travel IPC. The bundled sources are Splatoon 3.9.2.34
+(`f1b2d94`, Dalamud API level 15), ECommons `534c249` and Lifestream tag 2.6.2.2
+(`d478087`), reviewed 2026-12-26. Compare the installed dependency set with
 [the recorded source pins](references/provenance.md) before adapting an example.
 For an offline build, use the matching checkout and dependencies described in
 [compilation requirements](references/compilation.md). Compilation checks syntax
@@ -267,7 +267,7 @@ thicc = 5, radius = 4, tether = true })` or `RegisterElementFromCode(name,
 exportString)` from the Splatoon UI export), and toggles `Enabled` /
 `refX/refY` from `OnCombatStart`, `OnMapEffect`, `OnStartingCast`,
 `OnActionEffectEvent`, `OnTetherCreate`, `OnGainBuffEffect`, resetting in
-`OnReset`/`OnCombatEnd`. `OnActionEffectApplied` (3.9.2.32 and later) fires
+`OnReset`/`OnCombatEnd`. `OnActionEffectApplied` (3.9.2.34 and later) fires
 when the server applies an effect, after `OnActionEffectEvent` announced it;
 use it when HP or shield before and after matter. `Element.SetRefPosition(Vector3)` swaps Y/Z for
 you. For duty examples, use the `splatoonpresets` skill when installed or inspect

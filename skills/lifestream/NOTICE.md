@@ -6,9 +6,8 @@ That license does not relicense upstream source.
 
 Selected files under `references/source/Lifestream/` are unchanged Git
 objects from
-[NightmareXIV/Lifestream](https://github.com/NightmareXIV/Lifestream/tree/b36320170faafc8315f7585edb45cfbcd34e7046),
-commit `b36320170faafc8315f7585edb45cfbcd34e7046` (release tags `2.6.0.8`
-through `2.6.0.13`).
+[NightmareXIV/Lifestream](https://github.com/NightmareXIV/Lifestream/tree/d4780877826ab1042f6a587f94236bbd523a7aa0),
+commit `d4780877826ab1042f6a587f94236bbd523a7aa0` (including tag `2.6.2.2`).
 The plugin manifest and project credit `NightmareXIV` as author. Preserve
 upstream authorship and any file-level notices.
 
@@ -34,8 +33,8 @@ has no recorded license grant either (see the `vnavmesh` skill notice), so
 the follower sources carry two unresolved provenance questions.
 
 `references/source/ECommons/ECommons/ErrorCode.cs` is an unchanged file from
-[NightmareXIV/ECommons](https://github.com/NightmareXIV/ECommons/tree/958af5c7e735e1633b92070a5b67f8d6c48c30f3),
-the plugin's gitlink at `958af5c7e735e1633b92070a5b67f8d6c48c30f3`. ECommons
+[NightmareXIV/ECommons](https://github.com/NightmareXIV/ECommons/tree/d3a3321508fa31fbc62b1449a8ac350c5e79d134),
+the plugin's gitlink at `d3a3321508fa31fbc62b1449a8ac350c5e79d134`. ECommons
 is MIT, copyright 2023 NightmareXIV; the unchanged text is in
 [LICENSES/ECommons-LICENSE.md](LICENSES/ECommons-LICENSE.md). Only that one
 file is bundled from the dependency; its other sources and transitive

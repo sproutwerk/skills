@@ -1,8 +1,8 @@
 # Script patterns
 
 Lua snippets here are written against the API in [lua-api.md](lua-api.md)
-at SomethingNeedDoing `v15.13`
-(`527ca83892506c74fea4d5e07b9b9436e50ef95d`). None of them has been run in
+at SomethingNeedDoing `v15.20`
+(`dde8f3aa875040b8642a14fcef9c04bb910e0405`). None of them has been run in
 the game. They show structure; check names against the Help window's Lua
 tab on the installed build.
 

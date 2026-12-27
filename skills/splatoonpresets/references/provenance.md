@@ -1,9 +1,9 @@
 # Source provenance
 
 Curated serializables, behavior excerpts and upstream docs track
-[Splatoon f396ef6](https://github.com/PunishXIV/Splatoon/tree/f396ef6c74da85ad5d4d7e1e5ed9401f666bb8e4),
-the `main` head on 2026-11-13. `Splatoon/Splatoon.csproj` at that commit
-declares plugin version 3.9.2.32 and `Splatoon/Splatoon.json` declares
+[Splatoon f1b2d94](https://github.com/PunishXIV/Splatoon/tree/f1b2d94cd41fb49b9745f1c461a414162b5edbdf),
+the `main` head on 2026-12-25. `Splatoon/Splatoon.csproj` at that commit
+declares plugin version 3.9.2.34 and `Splatoon/Splatoon.json` declares
 Dalamud API level 15. Upstream's newest git tag is the much older `3.8.4.3`,
 so the pin is a commit, not a tagged release.
 
@@ -29,19 +29,14 @@ Every bundled file is byte-identical to its upstream path at the pin.
 
 Copied upstream docs retain repository-root links such as `/Presets/...` and
 `/docs/images/...`. Those assets are not bundled; resolve them against the
-[pinned upstream tree](https://github.com/PunishXIV/Splatoon/tree/f396ef6c74da85ad5d4d7e1e5ed9401f666bb8e4).
+[pinned upstream tree](https://github.com/PunishXIV/Splatoon/tree/f1b2d94cd41fb49b9745f1c461a414162b5edbdf).
 Their presence is not a claim that the source mirror is a complete offline manual.
 
-## What was checked on 2026-11-13
+## Source review on 2026-12-26
 
-The authored references were compared with the source at the pin by reading
-it. Nothing was compiled, and no import, rendering or HTTP request was run
-against a game client.
-
-Between 3.9.2.25 (`b6b10c4`, 2026-09-22) and the pin, none of the bundled
-files changed, and neither did the files the authored references cite for
-layout evaluation, projection, import and the HTTP server. Changes that touch
-this skill's subject:
+In 3.9.2.34, `Element.CastFractionOverride` changed from internal to public.
+No plugin build, import, rendering or HTTP request against a game client was
+part of this review. Other changes since 3.9.2.25 (`b6b10c4`) include the following.
 
 - `SplatoonScript.OnActionEffectApplied(ActionEffectSet, int, ActionEffectResult)`
   is new; see [scripts and configurations](scripts-and-configurations.md).

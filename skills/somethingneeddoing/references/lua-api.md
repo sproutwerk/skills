@@ -1,7 +1,13 @@
-# Lua API at v15.13
+# Lua API at v15.20
+
+For v15.20, check `Player.Achievements.IsLoaded` before interpreting
+`IsComplete(id)`. If needed, call `RequestCompleted()` and wait with a
+deadline. An unloaded list also returns false. Other additions include
+`InstancedContent.DeepDungeon`, `System.GetProcessId()` and
+`IPC.AutoRetainer.GetFCData(fcid)`. Handle a missing FC record.
 
 Derived from `LuaMacro/` and `External/` at commit
-`527ca83892506c74fea4d5e07b9b9436e50ef95d`. Bundled copies:
+`dde8f3aa875040b8642a14fcef9c04bb910e0405`. Bundled copies:
 [LuaMacro/](source/SomethingNeedDoing/SomethingNeedDoing/LuaMacro/),
 [External/](source/SomethingNeedDoing/SomethingNeedDoing/External/).
 

@@ -1,66 +1,76 @@
 {
   "repository": "https://github.com/PunishXIV/Artisan",
-  "revision": "071c58f48c056d7ee4b22cd9bfc96d9e645ff8a2",
+  "revision": "516afcbaa5dd7434f029cf68791183c49da6e1aa",
   "files": [
     {
       "path": "references/source/Artisan/Artisan/IPC/IPC.cs",
       "upstream_path": "Artisan/IPC/IPC.cs",
-      "sha256": "0b12181e8151dcbf9a6aee28a6ebefe4327e8fe5002adeead479ba76a2a0522d"
+      "sha256": "f25ab8a71b93bda83470500d9dfe7e3a9ac1dc566d2f46a8b59892f3c2dfe5ef"
     },
     {
       "path": "references/source/Artisan/Artisan/Artisan.cs",
       "upstream_path": "Artisan/Artisan.cs",
-      "sha256": "15c382bc18ce70ac3d0ba080e020430ed3ba4bbe22ec067e3c3be68ba22d9e7d"
+      "sha256": "4ccfa129a7fc6c9b76e3a2269b367cd9b91d6fc78e4c63cd08e6f67f78fd8d7e"
     },
     {
       "path": "references/source/Artisan/Artisan/Autocraft/Endurance.cs",
       "upstream_path": "Artisan/Autocraft/Endurance.cs",
-      "sha256": "c8ce9c1e0eb52a97f7ab7e9ff2817f4803196bc0db4483275e51baa243ec8152"
+      "sha256": "78cc6db59e22d41c16a4f1212ce58dc484906f2e7c2a51a9f1836308ec3cd286"
     },
     {
       "path": "references/source/Artisan/Artisan/Autocraft/RepairManager.cs",
       "upstream_path": "Artisan/Autocraft/RepairManager.cs",
-      "sha256": "294329c6c945491907d3e5e2418d3f640fbf12128348293e5acf15eaabb23223"
+      "sha256": "b28c0529586beb9ad1a54787724207202f3ee6684a8ebfa4901b6bea9688fd3c"
     },
     {
       "path": "references/source/Artisan/Artisan/Autocraft/ConsumableChecker.cs",
       "upstream_path": "Artisan/Autocraft/ConsumableChecker.cs",
-      "sha256": "9158a25eed27be1ad5a27a4bb703b7ef71b1740ee5b15e1cd74c733151f50efc"
+      "sha256": "74b6ab8e2365e15b0f8bb12257fdc59e7f6ef291fe380fb2832e77894deeb8e7"
     },
     {
       "path": "references/source/Artisan/Artisan/CraftingList/CraftingList.cs",
       "upstream_path": "Artisan/CraftingList/CraftingList.cs",
-      "sha256": "1027a938c39b81f193000cf438779fc13e9bb5e0c96ded5642dcc2604d80b989"
+      "sha256": "59f266a46b6cd0a000e11c7db0c52cb7e3ff406b5a06ef4c0b9632df0e99a1cb"
     },
     {
       "path": "references/source/Artisan/Artisan/CraftingList/CraftingListUI.cs",
       "upstream_path": "Artisan/CraftingList/CraftingListUI.cs",
-      "sha256": "36f88cd0d522ad2f026c40983afbb23330b4bc7332eb2937dde278c91f9b43bb"
+      "sha256": "b21406221f4f4c1447926026e87f5c4d72074b8ec2c9336de53332efe77102fd"
     },
     {
       "path": "references/source/Artisan/Artisan/CraftingLogic/RecipeConfig.cs",
       "upstream_path": "Artisan/CraftingLogic/RecipeConfig.cs",
-      "sha256": "330f6de98ee667a52f4fc18703407d12f5ad2a30e189d703ea739477ff289720"
+      "sha256": "8db89153b5296fd24b846dfd7fef5621008b39273787226eb57fdd6af2e33f5a"
     },
     {
       "path": "references/source/Artisan/Artisan/GameInterop/PreCrafting.cs",
       "upstream_path": "Artisan/GameInterop/PreCrafting.cs",
-      "sha256": "5df0f082c47c7dc499b0d4d7fd69d1f983e26d78cf74250ac77ee5b80d13a6bb"
+      "sha256": "35b1387e666c6f7eb8ca441611ff21ff03547fc34abb3e2c354b78d0521ba007"
     },
     {
       "path": "references/source/Artisan/Artisan/Artisan.csproj",
       "upstream_path": "Artisan/Artisan.csproj",
-      "sha256": "1dae9f44d35daaf80d070c1db9abdd717c210d9989caf23fa93c75e399933d98"
+      "sha256": "7d5c51239bd3952270456b6f52449f87cbbe1e211c973b625367c403664414da"
     },
     {
       "path": "references/source/Artisan/Artisan/Artisan.json",
       "upstream_path": "Artisan/Artisan.json",
-      "sha256": "b7fb75572356587a7646603077ab2755d8f5aad439c757c11dbb3cefb10d878a"
+      "sha256": "1d644f87fe5f50c1ef0b94195c462d99fc703d1f18e1ff29fa53552a33abf463"
     },
     {
       "path": "references/source/Artisan/LICENCE.md",
       "upstream_path": "LICENCE.md",
       "sha256": "43fb9e63ee674c9299563637a5eb8c711f38954132390149b7c92a8625cb8c82"
+    },
+    {
+      "path": "references/source/Artisan/Artisan/IPC/Knightshopper.cs",
+      "upstream_path": "Artisan/IPC/Knightshopper.cs",
+      "sha256": "f36492a90d08a72bfdafdd86752b53bbe271246d39ae71e193c3ab54e68bbd3b"
+    },
+    {
+      "path": "references/source/Artisan/Artisan/IPC/VNavmesh.cs",
+      "upstream_path": "Artisan/IPC/VNavmesh.cs",
+      "sha256": "e27edac74ec092cb287a1be94bfc0286a64564391cf8412945d26c3df11706e1"
     }
   ]
 }

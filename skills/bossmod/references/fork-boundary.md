@@ -1,6 +1,6 @@
 # Provider identity and porting
 
-This skill covers [awgil/ffxiv_bossmod at c50e67f37aa22f86d064489913ec9887f116accf](https://github.com/awgil/ffxiv_bossmod/tree/c50e67f37aa22f86d064489913ec9887f116accf).
+This skill covers [awgil/ffxiv_bossmod at 9b2682e75e32faa1e7db22b41967c0a8aed8e6d2](https://github.com/awgil/ffxiv_bossmod/tree/9b2682e75e32faa1e7db22b41967c0a8aed8e6d2).
 Identify the installed plugin by its manifest, repository and build. A shared
 namespace or endpoint name does not establish compatibility with a fork.
 

@@ -291,6 +291,7 @@ public sealed class ReplayParserLog : IDisposable
             [new("UMRK"u8)] = ParseUserMarker,
             [new("RSV "u8)] = ParseRSVData,
             [new("ZONE"u8)] = ParseZoneChange,
+            [new("CFLG"u8)] = ParseContentFlagsChange,
             [new("PVP+"u8)] = () => new WorldState.OpPvPArea(true),
             [new("PVP-"u8)] = () => new WorldState.OpPvPArea(false),
             [new("DIRU"u8)] = ParseDirectorUpdate,
@@ -308,6 +309,8 @@ public sealed class ReplayParserLog : IDisposable
             [new("MOVE"u8)] = ParseActorMove,
             [new("ARO+"u8)] = () => ParseActorRotationRaw(true),
             [new("ARO-"u8)] = () => ParseActorRotationRaw(false),
+            [new("APO+"u8)] = () => ParseActorPositionRaw(true),
+            [new("APO-"u8)] = () => ParseActorPositionRaw(false),
             [new("ACSZ"u8)] = ParseActorSizeChange,
             [new("HP  "u8)] = ParseActorHPMP,
             [new("ATG+"u8)] = () => ParseActorTargetable(true),
@@ -341,9 +344,11 @@ public sealed class ReplayParserLog : IDisposable
             [new("EANM"u8)] = ParseActorEventObjectAnimation,
             [new("PATE"u8)] = ParseActorPlayActionTimelineEvent,
             [new("PATS"u8)] = ParseActorPlayActionTimelineSync,
+            [new("AMAF"u8)] = ParseActorModeAttributeFlags,
             [new("NYEL"u8)] = ParseActorEventNpcYell,
             [new("OPNT"u8)] = ParseActorEventOpenTreasure,
             [new("AVIS"u8)] = ParseActorVisibility,
+            [new("ARND"u8)] = ParseActorRenderFlags,
             [new("PAR "u8)] = ParsePartyModify,
             [new("PAR+"u8)] = ParsePartyModify, // legacy (up to v3)
             [new("PAR-"u8)] = ParsePartyLeave, // legacy (up to v3)
@@ -377,6 +382,7 @@ public sealed class ReplayParserLog : IDisposable
             [new("HATE"u8)] = ParseClientHateInfo,
             [new("CLPR"u8)] = ParseClientProcTimers,
             [new("INVT"u8)] = ParseClientInventory,
+            [new("BALL"u8)] = ParseClientBallista,
             [new("FLOS"u8)] = ParseClientFailedLoS,
             [new("DDPG"u8)] = ParseDeepDungeonProgress,
             [new("DDMP"u8)] = ParseDeepDungeonMap,
@@ -480,6 +486,7 @@ public sealed class ReplayParserLog : IDisposable
     private WorldState.OpUserMarker ParseUserMarker() => new(_input.ReadString());
     private WorldState.OpRSVData ParseRSVData() => new(_input.ReadString(), _input.ReadString());
     private WorldState.OpZoneChange ParseZoneChange() => new(_input.ReadUShort(false), _version >= 13 ? _input.ReadUShort(false) : (ushort)0);
+    private WorldState.OpContentFlagsChange ParseContentFlagsChange() => new((WorldState.ContentFinderFlags)_input.ReadUInt(true));
     private WorldState.OpDirectorUpdate ParseDirectorUpdate()
         => new(_input.ReadUInt(true), _input.ReadUInt(true), _input.ReadUInt(true), _input.ReadUInt(true), _input.ReadUInt(true), _input.ReadUInt(true));
 
@@ -518,6 +525,7 @@ public sealed class ReplayParserLog : IDisposable
     private ClientState.OpProcTimersChange ParseClientProcTimers() => new([_input.ReadFloat(), _input.ReadFloat(), _input.ReadFloat(), _input.ReadFloat()]);
 
     private ClientState.OpInventoryChange ParseClientInventory() => new(_input.ReadUInt(false), _input.ReadUInt(false));
+    private ClientState.OpBallistaModeChange ParseClientBallista() => new(_input.ReadBool());
     private ClientState.OpActionFailedLoS ParseClientFailedLoS() => new(_input.ReadUInt(false), _input.ReadActorID());
 
     private WaymarkState.OpWaymarkChange ParseWaymarkChange(bool set)
@@ -616,6 +624,16 @@ public sealed class ReplayParserLog : IDisposable
         }
     }
 
+    private ActorState.OpRawPosition ParseActorPositionRaw(bool present)
+    {
+        var id = _input.ReadActorID();
+        Vector3? pos = null;
+
+        if (present)
+            pos = new(_input.ReadFloat(), _input.ReadFloat(), _input.ReadFloat());
+
+        return new(id, pos);
+    }
     private ActorState.OpRawRotation ParseActorRotationRaw(bool present) => new(_input.ReadActorID(), present ? _input.ReadFloat() : null);
     private ActorState.OpSizeChange ParseActorSizeChange() => new(_input.ReadActorID(), _input.ReadFloat());
     private ActorState.OpHPMP ParseActorHPMP() => new(_input.ReadActorID(), ReadActorHPMP());
@@ -682,8 +700,8 @@ public sealed class ReplayParserLog : IDisposable
     private ActorState.OpIncomingEffect ParseActorIncomingEffect(bool add) => new(_input.ReadActorID(), _input.ReadInt(), add ? new(_input.ReadUInt(false), _input.ReadInt(), _input.ReadActorID(), _input.ReadAction(), _input.ReadActionEffects()) : default);
     private ActorState.OpIcon ParseActorIcon() => new(_input.ReadActorID(), _input.ReadUInt(false), _version >= 22 ? _input.ReadActorID() : 0);
     private ActorState.OpVFX ParseActorVFX() => new(_input.ReadActorID(), _input.ReadUInt(false), _input.ReadActorID());
-    private ActorState.OpEventObjectStateChange ParseActorEventObjectStateChange() => new(_input.ReadActorID(), _input.ReadUShort(true));
-    private ActorState.OpEventObjectAnimation ParseActorEventObjectAnimation() => new(_input.ReadActorID(), _input.ReadUShort(true), _input.ReadUShort(true));
+    private ActorState.OpTimelineStateChange ParseActorEventObjectStateChange() => new(_input.ReadActorID(), _input.ReadUShort(true), 0);
+    private ActorState.OpTimelineStateChange ParseActorEventObjectAnimation() => new(_input.ReadActorID(), _input.ReadUShort(true), _input.ReadUShort(true));
     private ActorState.OpPlayActionTimelineEvent ParseActorPlayActionTimelineEvent() => new(_input.ReadActorID(), _input.ReadUShort(true));
     private ActorState.OpPlayActionTimelineSync ParseActorPlayActionTimelineSync()
     {
@@ -694,23 +712,32 @@ public sealed class ReplayParserLog : IDisposable
             actions.Add((_input.ReadActorID(), _input.ReadUShort(true)));
         return new(owner, actions);
     }
+    private ActorState.OpModeAttributeFlags ParseActorModeAttributeFlags() => new(_input.ReadActorID(), _input.ReadUInt(true));
     private ActorState.OpEventNpcYell ParseActorEventNpcYell() => new(_input.ReadActorID(), _input.ReadUShort(false));
     private ActorState.OpEventOpenTreasure ParseActorEventOpenTreasure() => new(_input.ReadActorID());
 
     private ActorState.OpVisibility ParseActorVisibility() => new(_input.ReadActorID(), Visibility.Decode((char)_input.ReadUShort(false)));
+    private ActorState.OpRenderFlags ParseActorRenderFlags() => new(_input.ReadActorID(), _input.ReadULong(true));
     private PartyState.OpModify ParsePartyModify()
     {
         var slot = _input.ReadInt();
         var cid = _input.ReadULong(true);
         var iid = _input.ReadULong(true);
         var cs = _version >= 15 && _input.ReadBool();
+        sbyte allianceLetter = -1;
         if (_version is >= 15 and < 31)
             _input.ReadString(); // member name, not stored here anymore (just look them up in worldstate)
-        return new(slot, new(cid, iid, cs));
+        if (_version >= 32)
+            allianceLetter = _input.ReadSByte();
+        return new(slot, new(cid, iid, cs, (AllianceLetter)allianceLetter));
     }
-    private PartyState.OpModify ParsePartyLeave() => new(_input.ReadInt(), new(0, 0, false));
+    private PartyState.OpModify ParsePartyLeave() => new(_input.ReadInt(), PartyState.EmptySlot);
     private PartyState.OpLimitBreakChange ParsePartyLimitBreak() => new(_input.ReadInt(), _input.ReadInt());
-    private PartyState.OpAllianceChange ParsePartyAlliance() => new((AllianceLetter)_input.ReadInt());
+    private WorldState.Operation? ParsePartyAlliance()
+    {
+        _input.ReadInt(); // alliance letter was previously a global property that was determined by replay pov
+        return null;
+    }
 
     private ClientState.OpActionRequest ParseClientActionRequest()
     {

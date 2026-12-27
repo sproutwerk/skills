@@ -3,7 +3,7 @@
 Covers: the ready-made hooks in `ECommons.Hooks` (`ActionEffect`, `DirectorUpdate`, `MapEffect`,
 `SendAction`, `ActorVfx`, `StaticVfx`, `GameObjectCtor`), `Svc.GameNetwork` and the other
 `Legacy` shims, `OpcodeUpdater`, `VfxManager` and `ObjectLife`. Verified against ECommons
-`bc38dc7` (2026-11-08, v3.2.1.26, Dalamud API 15); nothing here was compiled. Paths are relative
+`534c249` (2026-12-26, v3.2.1.31, Dalamud API 15); nothing here was compiled. Paths are relative
 to the skill root.
 
 ```csharp

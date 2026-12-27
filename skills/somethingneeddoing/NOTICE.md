@@ -6,8 +6,8 @@ That license does not relicense upstream source.
 
 Selected files under `references/source/SomethingNeedDoing/` are unchanged
 Git objects from
-[Jaksuhn/SomethingNeedDoing](https://github.com/Jaksuhn/SomethingNeedDoing/tree/527ca83892506c74fea4d5e07b9b9436e50ef95d),
-commit `527ca83892506c74fea4d5e07b9b9436e50ef95d` (tag `v15.13`). The
+[Jaksuhn/SomethingNeedDoing](https://github.com/Jaksuhn/SomethingNeedDoing/tree/dde8f3aa875040b8642a14fcef9c04bb910e0405),
+commit `dde8f3aa875040b8642a14fcef9c04bb910e0405` (tag `v15.20`). The
 project file credits `croizat` as author. Preserve upstream authorship and
 any file-level notices.
 
@@ -23,7 +23,7 @@ dependencies do not establish a grant for this source.
 
 The seven files under `references/source/SomethingNeedDoing.wiki/` are
 unchanged copies of the pages of that repository's wiki at commit
-`129eccefa9f1f1979569c6835aeee9b4a6700089`. The wiki carries no license
+`92845ff05ea0e4825c58a195521f10da7c739edb`. The wiki carries no license
 statement either, and the same unresolved terms apply.
 
 Not bundled: the `DalamudCodeEditor` directory vendored in the upstream

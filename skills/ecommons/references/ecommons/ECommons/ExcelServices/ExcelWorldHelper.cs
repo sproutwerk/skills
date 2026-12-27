@@ -32,7 +32,8 @@ public static class ExcelWorldHelper
                 var internalName = w.InternalName.ToString();
                 return internalName.StartsWith("Kr") && !internalName.Equals("KrOmega");
             }
-            if(w.RowId > 1000 && w.UserType.Equals(101)) return true;
+            // RowId 1200 (Amaurot / 亚马乌罗提) is an unused reserved CN world row that was never opened
+            if(w.RowId > 1000 && w.RowId != 1200 && w.UserType.Equals(101)) return true;
             //.EqualsAny<uint>(1180, 1183, 1186, 1192, 1200, 1201)
 #pragma warning restore RS0030
         }
@@ -82,6 +83,10 @@ public static class ExcelWorldHelper
     {
         return Svc.Data.GetExcelSheet<World>().Where(x => x.IsPublic() && (region == null || x.GetRegion() == region.Value)).ToArray();
     }
+    public static World[] GetVisualPublicWorlds(Region? region = null)
+    {
+        return GetPublicWorlds(region);
+    }
 
     /// <summary>
     /// 
@@ -93,9 +98,19 @@ public static class ExcelWorldHelper
         return Svc.Data.GetExcelSheet<World>().Where(x => x.IsPublic() && (dataCenter == 0 || x.DataCenter.RowId == dataCenter)).ToArray();
     }
 
+    public static World[] GetVisualPublicWorlds(uint dataCenter)
+    {
+        return Svc.Data.GetExcelSheet<World>().Where(x => x.IsPublic() && (dataCenter == 0 || x.Unknown0 == dataCenter)).ToArray();
+    }
+
     public static WorldDCGroupType[] GetDataCenters(Region? region = null, bool checkForPublicWorlds = false)
     {
         return Svc.Data.GetExcelSheet<WorldDCGroupType>().Where(x => (region == null || (Region)x.Region.RowId == region.Value) && (!checkForPublicWorlds || GetPublicWorlds(x.RowId).Length > 0)).ToArray();
+    }
+
+    public static WorldDCGroupType[] GetVisualDataCenters(Region? region = null, bool checkForPublicWorlds = false)
+    {
+        return Svc.Data.GetExcelSheet<WorldDCGroupType>().Where(x => (region == null || (Region)x.Region.RowId == region.Value) && (!checkForPublicWorlds || GetVisualPublicWorlds(x.RowId).Length > 0)).ToArray();
     }
 
     public static WorldDCGroupType[] GetDataCenters(System.Collections.Generic.IEnumerable<Region> regions, bool checkForPublicWorlds = false)

@@ -55,11 +55,12 @@ or signed distance contract. `GenericAOEs` already handles inversion and
 risk filtering, so use it when the mechanic fits.
 
 Both function kinds are SIMD-vectorized at this pin.
-[Vector.cs](source/BossMod/Util/Vector.cs) aliases `DistFn` and `GoalFn` to
-`Func<WVec, Vector<float>>` and `PointTest` to `Func<WVec, Vector<int>>`, where
+[Vector.cs](source/BossMod/Util/Vector.cs) defines `DistFn`, `GoalFn` and `PointTest` as readonly record structs.
+Invoke the wrapped delegate with `.Call(points)`. Distances and scores return
+`Vector<float>`, tests return `Vector<int>`, and
 a `WVec` carries a batch of X/Z sample points. `AddForbiddenZone` takes a
 `DistFn`, an [Sdf](source/BossMod/Util/Sdf.cs), or an `AOEShape` with origin
-and rotation. `GoalZones` is a `GoalList` of `GoalFn`; `AddSimple(test, value)`
+and rotation. `GoalZones` is a `GoalList` of `(GoalFn, string[])` entries; `AddSimple(test, value)`
 wraps a `PointTest` that should score a constant. The `Goal*` helpers on
 `AIHints` return `GoalFn`. The `GoalZonesEnabled` flag from earlier revisions
 is gone. Code written against `Func<WPos, float>` needs porting, not a cast.

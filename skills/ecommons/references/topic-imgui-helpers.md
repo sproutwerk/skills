@@ -4,7 +4,7 @@ Covers: everything in `ECommons/ImGuiMethods/` except `ImGuiEx/` and `ImGuiDragD
 notifications, colour types, BBCode text, per-call-site state (`Ref<T>`), async image loading,
 ready-made overlay,
 changelog and selector windows, plus `ECommons.Funding.PatreonBanner`. Verified against ECommons
-`bc38dc7` (2026-11-08, v3.2.1.26, Dalamud
+`534c249` (2026-12-26, v3.2.1.31, Dalamud
 API 15); nothing here was compiled. Paths are relative to the skill root.
 
 `ImGuiEx` and `ImGuiDragDrop` are in `references/topic-imguiex-core.md` and `references/topic-imguiex-widgets.md`.

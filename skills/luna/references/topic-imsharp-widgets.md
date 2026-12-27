@@ -2,7 +2,7 @@
 
 Covers the member catalog of the `Im` nested classes (text, buttons, sliders, input, combo, window,
 child, popup, tab bar, tree, menu, tooltip, layout, item, ID, input state, drag-drop, color, style,
-font, image, list clipper) and the `ImEx` extras. Verified against Luna `52eb0fe` and ImSharp
+font, image, list clipper) and the `ImEx` extras. Verified against Luna `9fc2bfe` and ImSharp
 `4d09327` (branch `gc1.88`, ImGui 1.88). Paths are relative to the skill root. Grep
 `references/api-index.txt` before using a member that is not shown here.
 

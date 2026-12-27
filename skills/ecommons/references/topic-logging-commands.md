@@ -3,7 +3,7 @@
 Covers: `ECommons.Logging` (`PluginLog`, `DuoLog`, `InternalLog`), exception logging extensions,
 `SimpleLogger`, the `[Cmd]` / `[SubCmd]` command attributes and `EzCmd`, `ECommons.ChatMethods`
 (`ChatPrinter`, `Sender`, `UIColor`), `EzDtr` and `ContextMenuPrefixRemover`. Verified against
-ECommons `bc38dc7` (2026-11-08, v3.2.1.26, Dalamud
+ECommons `534c249` (2026-12-26, v3.2.1.31, Dalamud
 API 15); nothing here was compiled. Paths are relative to the skill root.
 
 Stock `IPluginLog`, `ICommandManager`, `IChatGui`, `IDtrBar`, `IContextMenu` semantics are in the

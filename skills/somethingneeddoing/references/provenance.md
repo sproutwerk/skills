@@ -1,15 +1,15 @@
 # Source pins and navigation
 
-Reviewed on 2026-11-13. These pins identify the evidence inspected; they do
+Reviewed on 2026-12-26. These pins identify the evidence inspected; they do
 not establish parity with a user's installed build. Use the guidance to
 locate a behavior, then recheck the target revision, or the plugin's own
 Help window, before depending on a command, modifier or Lua member.
 
 | Source | Revision | Role |
 | --- | --- | --- |
-| [Jaksuhn/SomethingNeedDoing](https://github.com/Jaksuhn/SomethingNeedDoing/tree/527ca83892506c74fea4d5e07b9b9436e50ef95d) | `527ca83892506c74fea4d5e07b9b9436e50ef95d` | Head of `main` on 2026-11-13 (commit dated 2026-10-31); tag `v15.13`; main source snapshot |
-| [Jaksuhn/SomethingNeedDoing wiki](https://github.com/Jaksuhn/SomethingNeedDoing/wiki) | `129eccefa9f1f1979569c6835aeee9b4a6700089` | Head of the wiki repository (2026-01-18); all seven pages copied as secondary evidence |
-| [PunishXIV/AutoRetainerAPI](https://github.com/PunishXIV/AutoRetainerAPI/tree/b08122fd908fbaf4fa888c042066d219ee9ddbfa) | `b08122fd908fbaf4fa888c042066d219ee9ddbfa` | The plugin's submodule gitlink; noted, no source copied |
+| [Jaksuhn/SomethingNeedDoing](https://github.com/Jaksuhn/SomethingNeedDoing/tree/dde8f3aa875040b8642a14fcef9c04bb910e0405) | `dde8f3aa875040b8642a14fcef9c04bb910e0405` | Head of `main` on 2026-12-26 (commit dated 2026-12-03); tag `v15.20`; main source snapshot |
+| [Jaksuhn/SomethingNeedDoing wiki](https://github.com/Jaksuhn/SomethingNeedDoing/wiki) | `92845ff05ea0e4825c58a195521f10da7c739edb` | Head of the wiki repository (2026-12-16); all seven pages copied as secondary evidence |
+| [PunishXIV/AutoRetainerAPI](https://github.com/PunishXIV/AutoRetainerAPI/tree/7935af4cc26f7442323c22c9650f5be9a78b16ef) | `7935af4cc26f7442323c22c9650f5be9a78b16ef` | The plugin's submodule gitlink; noted, no source copied |
 | Jaksuhn/SomethingNeedDoing `7a44a440f5927bee304dae6b685a8eb9b8854566` | 2025-04-20 | Last commit inspected that still held the pre-rewrite Lua functions under `SomethingNeedDoing/Old/Macros/LuaFunctions/`; names compared, no source copied |
 | Jaksuhn/SomethingNeedDoing `cfb0425` | 2025-04-23 | Commit that deleted that directory, before the first rewrite tag `v12.2` |
 | [daemitus/SomethingNeedDoing](https://github.com/daemitus/SomethingNeedDoing/tree/3cd36cc5d893473269f06dae6c973f133b695414) | `3cd36cc5d893473269f06dae6c973f133b695414` | The original plugin's last commit (2024-01-26); native command syntax compared, no source copied |
@@ -17,11 +17,11 @@ Help window, before depending on a command, modifier or Lua member.
 ## Which repository
 
 Several repositories carry this plugin's name. The one documented here was
-chosen on these observations, all made on 2026-11-13:
+chosen on these observations, all made on 2026-12-26:
 
 - `Jaksuhn/SomethingNeedDoing` is not marked as a fork by the GitHub API,
-  has `main` as its default branch and was last pushed on 2026-10-31. Its
-  history has 2257 commits and 128 tags and contains both the pre-rewrite
+  has `main` as its default branch and was last pushed on 2026-12-03. Its
+  history contains both the pre-rewrite
   code and the rewrite.
 - Its project file names it as its own home (`RepoUrl`), names `croizat` as
   author, and its README gives the Puni.sh plugin repository
@@ -42,7 +42,7 @@ during the review.
 project file does not identify a release. Versions come from Git tags:
 `DalamudPackager.targets` sets `VersionComponents="2"` and the release
 workflow stamps the tag into the build. The pin is the commit tagged
-`v15.13`, and it was also the head of `main`, so there is no gap between the
+`v15.20`, and it was also the head of `main`, so there is no gap between the
 newest tag and the public source at the review date. No release binary was
 downloaded or inspected.
 
@@ -140,6 +140,6 @@ modifier, module member or trigger into the references. Re-copy changed
 files from Git objects, regenerate the manifest hashes, and recheck local
 links and frontmatter. The wiki has its own repository and revision.
 
-On 2026-11-13 every bundled file was hashed from its pinned Git object when
+On 2026-12-26 every bundled file was hashed from its pinned Git object when
 the manifest was written. See [NOTICE.md](../NOTICE.md) for the unresolved
 source grant.

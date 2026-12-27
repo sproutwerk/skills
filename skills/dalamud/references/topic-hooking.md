@@ -1,4 +1,4 @@
-Dalamud topic: `Hook<T>` members, `AsmHook`, the `[Signature]` attribute property table and signature-scan behaviour. Verified against `goatcorp/Dalamud` `43b3411` (2026-11-10, `DalamudVersion 15.0.3.9`, API 15), `goatcorp/dalamud-docs` `3c7597d` (2026-11-13), `goatcorp/SamplePlugin` `b8477da` (2026-08-15) and `aers/FFXIVClientStructs` `80cb4a7` (2026-11-10). Reviewed 2026-11-13.
+Dalamud topic: `Hook<T>` members, `AsmHook`, the `[Signature]` attribute property table and signature-scan behaviour. Verified against `goatcorp/Dalamud` `c55be22` (2026-12-27, `DalamudVersion 15.0.5.0`, API 15), `goatcorp/dalamud-docs` `d0367d6` (2026-12-05), `goatcorp/SamplePlugin` `b8477da` (2026-08-15) and `aers/FFXIVClientStructs` `1f97c64` (2026-12-23). Reviewed 2026-12-26.
 
 Paths such as `references/...` and `references/topic-*.md` are relative to the skill root (the directory that holds `SKILL.md`), not to this file. Part of the `dalamud` skill; items marked *(unverified)* are not confirmed from the pinned checkouts.
 

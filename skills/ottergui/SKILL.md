@@ -1,10 +1,12 @@
 ---
 name: ottergui
-description: "Build, debug, and extend FFXIV Dalamud plugins using OtterGui, including code used by Puni.sh plugins such as AutoRetainer and Artisan. Use to set up OtterGui and its nested OtterGuiInternal submodule, fix a plugin not compiling because of OtterGui or SDK mismatches, adapt code between Limiana, upstream, and Artisan pins, or implement tables, selectors, combo controls, clipping, buttons, and color pickers with ImUtf8, ImRaii, ItemSelector, Table and Column, FileSystemSelector, FilterComboCache, and ImGuiClip. Luna and ImSharp are separate successor APIs."
+description: "Build, debug, and extend FFXIV Dalamud plugins using OtterGui, including code used by Puni.sh plugins such as AutoRetainer and older Artisan builds. Use to set up OtterGui and its nested OtterGuiInternal submodule, fix a plugin not compiling because of OtterGui or SDK mismatches, adapt code between Limiana, upstream, and Artisan pins, or implement tables, selectors, combo controls, clipping, buttons, and color pickers with ImUtf8, ImRaii, ItemSelector, Table and Column, FileSystemSelector, FilterComboCache, and ImGuiClip. Luna and ImSharp are separate successor APIs."
 license: "MIT; bundled upstream files retain their own licenses, listed in references/NOTICE.md."
 ---
 
 # OtterGui
+
+Artisan 5.0.3.0 no longer includes an OtterGui gitlink. The Artisan examples describe the earlier `c8ee6e0` checkout.
 
 This reference covers the Limiana OtterGui fork and its nested OtterGuiInternal dependency, with comparisons to upstream and Artisan. These snapshots have different APIs and SDK requirements. Compare the consumer's gitlink with the [exact reference revisions](references/VERSIONS.txt) before applying an example from another plugin.
 

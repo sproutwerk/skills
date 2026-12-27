@@ -48,5 +48,5 @@
 - **Scoped services end with their scope.** Without `EnterScope()` they resolve from the
   root provider and are disposed with the manager. After `ExitScope()` they are disposed, so do not
   keep a reference to one in a singleton.
-- **`EnsureRequiredServices` takes a `CancellationToken`** from Luna `52eb0fe` on; code copied from a
+- **`EnsureRequiredServices` takes a `CancellationToken`** from Luna `9fc2bfe` on; code copied from a
   consumer on an older pin calls it without one.

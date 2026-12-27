@@ -4,7 +4,7 @@ Derived from `Core/MetadataParser.cs`, `Core/MacroMetadata.cs`,
 `Core/MacroConfigItem.cs`, `Core/MacroFunctions.cs`,
 `LuaMacro/Modules/ConfigModule.cs`, `Managers/TriggerEventManager.cs`,
 `Managers/TriggerEventSources.cs` and `Core/Macros/Dependencies/` at commit
-`527ca83892506c74fea4d5e07b9b9436e50ef95d` (`v15.13`), with the upstream
+`dde8f3aa875040b8642a14fcef9c04bb910e0405` (`v15.20`), with the upstream
 wiki pages under [source/SomethingNeedDoing.wiki/](source/SomethingNeedDoing.wiki/)
 as secondary evidence. Where the wiki and the code disagree, this file
 follows the code and says so.

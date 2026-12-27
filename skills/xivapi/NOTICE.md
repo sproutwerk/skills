@@ -10,7 +10,7 @@ MIT does not apply to the material below. Its redistribution terms are not settl
 
 | Files | Source | What is known |
 | --- | --- | --- |
-| `references/schemas/*.yml` | [xivdev/EXDSchema](https://github.com/xivdev/EXDSchema), `latest` branch. Every file is identical to commit `a1e24a0c72058353f30f23beb996792cdb926868`, the branch head on 2026-11-13. | The upstream repository has no license file and GitHub reports no license for it. |
+| `references/schemas/*.yml` | [xivdev/EXDSchema](https://github.com/xivdev/EXDSchema), `latest` branch. Every file is identical to commit `00ed5ae355524b92a2e05a7ccfc3b5b7b5b9f195`, the branch head on 2026-12-26. | The upstream repository has no license file and GitHub reports no license for it. |
 | `references/openapi.json` | Saved from `https://v2.xivapi.com/api/openapi.json` on 2026-11-13, server version `1-48c1413`, which matches [ackwell/boilmaster](https://github.com/ackwell/boilmaster) commit `48c1413b1eb8e333799e8b467822a50a2c55a59d`. | boilmaster is AGPL-3.0-or-later. The description itself carries no license field, and whether the server's license extends to its generated API description is not established. |
 | API response output quoted in `references/cookbook.md`, `references/lookup-recipes.md` and the examples in `SKILL.md` | FINAL FANTASY XIV game data returned by the XIVAPI v2 service. | Sheet names, row values and in-game text belong to Square Enix. No grant covering them is recorded here. |
 

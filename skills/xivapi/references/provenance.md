@@ -8,6 +8,15 @@ not assume the bundled copies match what a response was decoded with; compare
 against the `schema` value in the response and refresh against that revision
 when exact reproducibility matters.
 
+## Review on 2026-12-26
+
+The [version endpoint](https://v2.xivapi.com/api/version) returned `a6763f1ad063eb10`
+(`7.58x1`) for `latest`. The default Item response used schema `e773c41a`.
+Requesting `schema=exdschema@2:latest` returned
+[`00ed5ae3`](https://github.com/xivdev/EXDSchema/tree/00ed5ae355524b92a2e05a7ccfc3b5b7b5b9f195).
+The bundled schemas follow that revision. Only comments in `TerritoryType.yml`
+changed. The live OpenAPI document still matches the bundled copy.
+
 ## Review on 2026-11-13
 
 The [version endpoint](https://v2.xivapi.com/api/version) maps `latest` to

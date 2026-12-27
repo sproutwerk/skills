@@ -2,8 +2,8 @@
 
 Covers: the static `Player` class (and the obsolete `LegacyPlayer.Player`), `Content`, `Map`,
 `TradeDetectionManager`, everything in `GameFunctions/`, `PartyFunctions/`, `CSExtensions/`,
-`Gamepad/GamePad.cs`, and the project's `BannedSymbols.txt`. Verified against ECommons `bc38dc7`
-(2026-11-08, v3.2.1.26, Dalamud API 15); nothing here was compiled. Paths are relative to the skill
+`Gamepad/GamePad.cs`, and the project's `BannedSymbols.txt`. Verified against ECommons `534c249`
+(2026-12-26, v3.2.1.31, Dalamud API 15); nothing here was compiled. Paths are relative to the skill
 root.
 
 Not here: `GameHelpers/VfxManager.cs` -> `references/topic-game-hooks.md`. Sheet/ID helpers and the `Job` enum
@@ -335,8 +335,8 @@ On `ICharacter chr`:
 | `chr.MissingHp` | `uint` | |
 | `chr.StatusLoop` | `uint` | `StatusLoopVfxId` |
 | `chr.ModelId` | `int` | `ModelContainer.ModelCharaId` |
-| `chr.Struct()` | `Character*` | null-safe on `master` only, as above |
-| `chr.IGameObject()` | `GameObject*` | method named `IGameObject`; null-safe on `master` only |
+| `chr.Struct()` | `Character*` | null-safe in 3.2.1.31, as above |
+| `chr.IGameObject()` | `GameObject*` | method named `IGameObject`; null-safe in 3.2.1.31 |
 | `chr.IsCharacterVisible()` | `bool` | bit 0 of `DrawObject + 136`; false when no draw object |
 | `chr.GetTransformationID()` | `byte` | `Timeline.ModelState` |
 | `chr.IsInWater()` | `bool` | raw offset `Address + 1452` (patch-sensitive) |

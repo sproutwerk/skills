@@ -1,13 +1,13 @@
 ---
 name: questionable
-description: "Integrate and debug Puni.sh Questionable for FFXIV: Dalamud IPC, quest selection and priority queues, completion checks, quest-path JSON, sequence and step conditions, and path-data loading. Use for Questionable consumer plugins, Splatoon integrations, or quest-path development. General navigation and combat rotation APIs have separate contracts."
+description: "Integrate and debug Puni.sh Questionable for FFXIV: Dalamud IPC, quest selection and priority queues, completion checks, quest-v2 JSON, sequence and step conditions, and path-data loading. Use for Questionable consumer plugins, Splatoon integrations, or quest-path development. General navigation and combat rotation APIs have separate contracts."
 license: "MIT for authored guidance; bundled Questionable source is AGPL-3.0. See NOTICE.md."
 ---
 
 # Questionable
 
-This skill covers Puni.sh Questionable `15.756.3.60` at
-`0a1510bd7be42f3e5063a8bccf398312d2d2f7e9`, reviewed on 2026-11-13.
+This skill covers Puni.sh Questionable `16.1.0.3` at
+`70bd27e2fd0b708952af5dda0c800e7731b42f59`, reviewed on 2026-12-26.
 The plugin uses Dalamud SDK `15.0.0`. Check the target fork and revision before
 using these contracts; an installed version number alone does not identify
 its exact source or downloaded quest-path bundle.
@@ -32,13 +32,16 @@ Run game-state queries and mutations on the host's framework thread. Handle
 provider unload separately from an idle result. Bind against the provider's
 types, then inspect the controller to understand the side effects: a `true`
 start result means the quest was found and start was invoked, while some
-priority mutations return `true` even when nothing changes.
+priority imports return `true` even when nothing changes.
 
 For one quest, prefer `StartSingleQuest`. `StartQuest` enables automatic
 questing, which can continue beyond the requested quest. Check completion for
 the requested ID, keep waits bounded, and coordinate with other automation
 before calling the global `Stop`. Read the lifecycle reference before adding
 timeout recovery or editing the user's priority list.
+
+Questionable 16.1 uses MappingTheRealm for navigation. Check the MTR
+provider and its current route owner before diagnosing a stalled quest.
 
 For quest-path work, match the pinned schema, model converters, and task
 implementation. Preserve authors and existing `LastChecked` evidence; an

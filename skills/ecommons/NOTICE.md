@@ -6,7 +6,7 @@ Everything under `references/ecommons/` is an unmodified copy of upstream ECommo
 
 | Files | Source | License | License text |
 | --- | --- | --- | --- |
-| `references/ecommons/` (except the rows below and the files in the next section) | [NightmareXIV/ECommons](https://github.com/NightmareXIV/ECommons) at `bc38dc71340fa3b266de58e3d6d876a73313b61e` | MIT | `references/ecommons/LICENSE.md` |
+| `references/ecommons/` (except the rows below and the files in the next section) | [NightmareXIV/ECommons](https://github.com/NightmareXIV/ECommons) at `534c249d04c91e868351115afa7758184c8c3fdf` | MIT | `references/ecommons/LICENSE.md` |
 | `references/ecommons/ECommons/Hooks/ActionEffectTypes/ActionEffectType.cs`, `references/ecommons/ECommons/Hooks/ActionEffectTypes/AttackType.cs` | Header: "authored by lmcintyre and distributed under GNU GPL v3 license" (<https://github.com/lmcintyre/>); copied here as part of ECommons | GPL-3.0-only | `LICENSES/GPL-3.0-only.txt` |
 | `references/ecommons/ECommons/MathHelpers/BitHelper.cs` | Header: licensed by the .NET Foundation ([dotnet/runtime](https://github.com/dotnet/runtime)); copied here as part of ECommons | MIT | `LICENSES/MIT-runtime.txt` |
 | Parts of `references/ecommons/ECommons/GameHelpers/VfxManager.cs` marked "From VFXEditor" | [0ceal0t/Dalamud-VFXEditor](https://github.com/0ceal0t/Dalamud-VFXEditor) at `c320f08c981f3bf7353157c3d2faebcb00cba511`; copied here as part of ECommons | MIT | `LICENSES/MIT-Dalamud-VFXEditor.txt` |

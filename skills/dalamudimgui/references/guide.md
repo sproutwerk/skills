@@ -5,14 +5,14 @@ API 13 it ships its own bindings (`Dalamud.Bindings.ImGui`, `.ImPlot`,
 `.ImGuizmo`) plus a helper layer in `Dalamud.Interface`. dalamud.dev has
 almost no documentation for either; the source is the documentation.
 
-This skill tracks goatcorp/Dalamud `master` at commit `43b3411` (2026-11-10).
-Its csproj still reads `DalamudVersion 15.0.3.9`; tag `15.0.4.0` is this commit
-plus the version bump. That is **API level 15** (.NET 10, C# 14). Native library:
+This skill tracks goatcorp/Dalamud `master` at commit `c55be22` (2026-12-27).
+The project declares `DalamudVersion 15.0.5.0`. The latest release tag checked
+was `15.0.4.3`. That is **API level 15** (.NET 10, C# 14). Native library:
 **Dear ImGui 1.88, docking branch** (`IMGUI_VERSION_NUM 18800`, with
 `IMGUI_HAS_DOCK` / `IMGUI_HAS_VIEWPORT`), ImPlot 0.14, via goatcorp's cimgui
 forks. Bindings are generated with **HexaGen** from goatcorp's fork of
 Hexa.NET.ImGui (`HexaGen.Runtime 1.1.20`). Migration notes come from
-goatcorp/dalamud-docs @ `3c7597d` (2026-11-13).
+goatcorp/dalamud-docs @ `d0367d6` (2026-12-05).
 
 Everything named below was checked against that checkout unless marked
 *(unverified)*. This skill assumes you know Dear ImGui itself (immediate mode,
@@ -29,7 +29,7 @@ Reference material, all under `references/`:
 | `index/imgui-struct-methods.txt` | Methods on `ImDrawListPtr`, `ImFontPtr`, `ImGuiIOPtr`, `ImU8String` ... |
 | `index/implot-methods.txt`, `imguizmo-methods.txt` | ImPlot (pointer overloads dropped) / ImGuizmo |
 | `index/enums.txt` | Every binding enum with members and values |
-| `index/interface-methods.txt`, `interface-files.txt` | Signatures in the copied `Dalamud/Interface` files, plus `ImVectorWrapper` and `FluentGlyphRangeBuilder`, which are indexed but not copied; all 449 files there |
+| `index/interface-methods.txt`, `interface-files.txt` | Signatures in the copied `Dalamud/Interface` files, plus `ImVectorWrapper` and `FluentGlyphRangeBuilder`, which are indexed but not copied; all 454 files there |
 | `index/fontawesome-icons.txt` | 1381 `FontAwesomeIcon` members (Font Awesome 7.1.0) |
 | `upstream-docs/v13.md`, `v14.md`, `v15.md`, `v16/index.md` | API migration notes |
 | `upstream-docs/v16/sestring.md` | API 16 guide to replacing `SeString` with `ReadOnlySeString` |

@@ -1,7 +1,7 @@
 # Debugging SND scripts
 
 Behavior described here is read from the source at commit
-`527ca83892506c74fea4d5e07b9b9436e50ef95d` (`v15.13`). Messages are quoted
+`dde8f3aa875040b8642a14fcef9c04bb910e0405` (`v15.20`). Messages are quoted
 from that source; none was reproduced in a running game.
 
 ## Where to look

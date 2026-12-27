@@ -1,6 +1,7 @@
 .github/workflows/build.yml
 .gitmodules
 LICENSE
+Luna.Generators/Analyzers/CreatableServiceRule.cs
 Luna.Generators/Analyzers/EnumValuesRule.cs
 Luna.Generators/Analyzers/StringU8LiteralRule.cs
 Luna.Generators/Analyzers/Utf8LiteralRule.cs
@@ -21,6 +22,9 @@ Luna.Generators/IpcGenerator.cs
 Luna.Generators/Luna.Generators.csproj
 Luna.Generators/LunaGenerator.cs
 Luna.Generators/NamedEnumGenerator.cs
+Luna.Generators/SharedHook/SharedHookAttribute.cs
+Luna.Generators/SharedHook/SharedHookEmitter.cs
+Luna.Generators/SharedHook/SharedHookGenerator.cs
 Luna.Generators/StrongTypeGenerator.cs
 Luna.Generators/TooltipEnumGenerator.cs
 Luna.Generators/Utility/FormattingRewriter.cs
@@ -57,11 +61,13 @@ Luna.Tests/.verified/StrongTypeTests.GenerateStrongType#StrongTypeAttribute.g.ve
 Luna.Tests/AssociatedEnumTests.cs
 Luna.Tests/AutoUtf8TranscodeTests.cs
 Luna.Tests/ConfigTests.cs
+Luna.Tests/CreatableServiceTests.cs
 Luna.Tests/Initializer.cs
 Luna.Tests/IpcTests.cs
 Luna.Tests/JsonRecoveryTests.cs
 Luna.Tests/Luna.Tests.csproj
 Luna.Tests/NamedEnumTests.cs
+Luna.Tests/SharedHookTests.cs
 Luna.Tests/StrongTypeTest.cs
 Luna.slnx
 Luna/Colors/ColorCache.cs
@@ -113,6 +119,7 @@ Luna/Diagnostics/Base64Tester.cs
 Luna/Diagnostics/InMethodChecker.cs
 Luna/Diagnostics/StartTimeTracker.cs
 Luna/ErrorWindow.cs
+Luna/Events/ActionEvent.cs
 Luna/Events/EventBase.cs
 Luna/Extensions/ArrayExtensions.cs
 Luna/Extensions/AwesomeIconExtensions.cs
@@ -210,8 +217,11 @@ Luna/GameInterop/FastHook.cs
 Luna/GameInterop/HookData.cs
 Luna/GameInterop/HookManager.cs
 Luna/GameInterop/HookManagerDrawer.cs
+Luna/GameInterop/HookResolveData.cs
 Luna/GameInterop/SafeResourceHandle.cs
 Luna/GameInterop/SafeTextureHandle.cs
+Luna/GameInterop/SharedHookBase.cs
+Luna/GameInterop/SharedHookDataShare.cs
 Luna/GlobalUsings.cs
 Luna/Ipc/ActionProvider.cs
 Luna/Ipc/ActionSubscriber.cs
@@ -227,6 +237,7 @@ Luna/Ipc/FuncSubscriber.cs
 Luna/Ipc/IAdapterFactory.cs
 Luna/Ipc/IpcObjectManager.cs
 Luna/Ipc/PluginSubscriber.cs
+Luna/Ipc/SharedLifetimeHacks.cs
 Luna/Json/JsonElementExtensions.cs
 Luna/Json/JsonFunctions.cs
 Luna/Json/JsonObjectConversion.cs
@@ -324,6 +335,7 @@ Luna/Utility/LunaHelpers.cs
 Luna/Utility/ModifierHelper.cs
 Luna/Utility/NullValue.cs
 Luna/Utility/OptionalBool.cs
+Luna/Utility/OptionalPointer.cs
 Luna/Utility/QuadBool.cs
 Luna/Utility/ValueCollection.cs
 Luna/Utility/WindowsFunctions.cs

@@ -3,7 +3,7 @@ name: artisan
 description: Operate, integrate, and debug the FFXIV Dalamud Artisan crafting plugin. Use for crafting lists, Endurance, HQ solvers, consumables, repair stalls, crafting-level progression, or IPC consumers coordinating Artisan with ICE and GatherBuddy Reborn.
 license: "MIT for authored guidance; bundled Artisan source is BSD-3-Clause. See NOTICE.md."
 metadata:
-  compatibility: "Artisan 4.0.5.27, Dalamud API 15; source 071c58f48c056d7ee4b22cd9bfc96d9e645ff8a2, reviewed 2026-11-29."
+  compatibility: "Artisan 5.0.3.0, Dalamud API 15; source 516afcbaa5dd7434f029cf68791183c49da6e1aa, reviewed 2026-12-26."
 ---
 
 # Artisan
@@ -51,7 +51,7 @@ outputs were produced, or another worker is free to receive them.
 
 ## Important boundaries
 
-- `SetListPause(true)` cannot pause an active, unpaused list in this pin. Use
+- `SetListPause(true)` can pause a processing list in 5.0.3.0. For an external handoff use
   `SetStopRequest(true)` and verify settlement; see [IPC](references/ipc.md).
 - Prefer supported UI/import or IPC for configuration. If an authorized local
   workflow must edit JSON, wait until no list or Endurance run is processing,

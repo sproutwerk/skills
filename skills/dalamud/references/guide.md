@@ -10,24 +10,24 @@ This skill tracks:
 
 | What | Pin |
 |---|---|
-| `goatcorp/Dalamud` branch `master` | commit `43b3411` (2026-11-10), `Dalamud.csproj` `DalamudVersion 15.0.3.9`, `TargetFramework net10.0-windows`, Lumina 7.7.0. Tag `15.0.4.0` on branch `rc` is this commit plus the version bump. |
-| `goatcorp/dalamud-docs` | commit `3c7597d` (2026-11-13) |
+| `goatcorp/Dalamud` branch `master` | commit `c55be22` (2026-12-27), `Dalamud.csproj` `DalamudVersion 15.0.5.0`, `TargetFramework net10.0-windows`, Lumina 7.7.0. The latest release tag checked was `15.0.4.3`. |
+| `goatcorp/dalamud-docs` | commit `d0367d6` (2026-12-05) |
 | `goatcorp/SamplePlugin` `master` | commit `b8477da` (2026-08-15), `Dalamud.NET.Sdk/15.0.0` |
-| `lib/FFXIVClientStructs` submodule of that Dalamud commit | `aers/FFXIVClientStructs` `80cb4a7` (2026-11-10); compare it with the pin the `clientstructs` skill states |
+| `lib/FFXIVClientStructs` submodule of that Dalamud commit | `aers/FFXIVClientStructs` `1f97c64` (2026-12-23); compare it with the pin the `clientstructs` skill states |
 
 **API level: 15 is current stable** (released 2026-04-29 with patch 7.5, .NET 10). **API 16 is
 upcoming** (branch `api16`, "Not finalized", ships with patch 8.0, release date TBA). How this was
-determined: `docs/versions/index.md` lists Release = 15; `master` builds assembly version 15.0.3.9 and `PluginManager.DalamudApiLevel =
+determined: `docs/versions/index.md` lists Release = 15; `master` builds assembly version 15.0.5.0 and `PluginManager.DalamudApiLevel =
 Assembly.Version.Major`; newest `Dalamud.NET.Sdk` on NuGet is 15.0.0; `docs/versions/v16/index.md` is
 marked not finalized and the checkout carries `[Api16ToDo]` markers. Everything below describes
 **API 15** unless it says otherwise.
 
 Everything named here is verified from those checkouts unless marked *(unverified)*. Verbatim
-copies: `references/dalamud/<upstream path>` (214 files, list in `references/source-files.txt`),
+copies: `references/dalamud/<upstream path>` (234 files, list in `references/source-files.txt`),
 `references/docs/<upstream path>` (51 files, `references/docs-files.txt`). To find a type that is not
-covered: `grep -n 'TypeName' references/all-public-types.txt` (765 public type declarations as
-`path:line: declaration`) or `references/all-files.txt` (965 files), then read it from a checkout
-pinned to `43b3411`. Never invent a member; if it is not in the reference, say so.
+covered: `grep -n 'TypeName' references/all-public-types.txt` (775 public type declarations as
+`path:line: declaration`) or `references/all-files.txt` (1064 files), then read it from a checkout
+pinned to `c55be22`. Never invent a member; if it is not in the reference, say so.
 
 Out of scope, one pointer each:
 
@@ -66,8 +66,8 @@ Paths written as `references/...` are relative to the skill directory. Read only
 
 ## Changes within API 15 since the previous pin
 
-Reviewed 2026-11-13 by reading the
-[source comparison](https://github.com/goatcorp/Dalamud/compare/985a56f22bb45f42715f13ee62c0acc84b825085...43b34118bcf7213e575ec39517d033191b1acf17)
+Reviewed 2026-12-26 by reading the
+[source comparison](https://github.com/goatcorp/Dalamud/compare/985a56f22bb45f42715f13ee62c0acc84b825085...c55be22c6a93166b6b234d20a465e26eb595ddf6)
 from the previous pin `985a56f` (15.0.3.5). Nothing was built or run. A runtime older than the
 version named beside an item lacks it, so check `IDalamudPluginInterface.GetDalamudVersion()` or the
 target SDK before relying on one.
@@ -77,7 +77,7 @@ target SDK before relying on one.
   is set when the args are created, and `InvalidAddonName` / `InvalidAddonNameSpan` are `[Obsolete]`.
 - `IGamepadState.EnableGamepadNav` ignores `true` while plugin gamepad input is disabled in the
   Dalamud settings.
-- After 15.0.3.9 (in tag `15.0.4.0`): `Dalamud.Utility` gains the API 16 read-only SeString helpers
+- From tag `15.0.4.0`, `Dalamud.Utility` gains the API 16 read-only SeString helpers
   `ReadOnlySePayload(Span)Extensions` (`IsMacro`, `IsLink`, `IsLinkTerminator`, `TryReadLink`,
   `TryReadDalamudLink`), `ReadOnlySeString(Span)Extensions` (`ContainsText(ReadOnlySpan<char>)`,
   `ReplaceText`) and `SeStringBuilderExtensions` for `Lumina.Text.SeStringBuilder` (`PushDalamudLink`,

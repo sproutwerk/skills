@@ -1,16 +1,16 @@
 # Source pins and navigation
 
-Reviewed on 2026-11-13. The technical notes describe these source revisions:
+Reviewed on 2026-12-26. The technical notes describe these source revisions:
 
 | Project | Revision | Version metadata |
 | --- | --- | --- |
-| [AutoRetainer](https://github.com/PunishXIV/AutoRetainer/tree/cc020df0efee3ea65a45117e2b89999108c702e8) | `cc020df0efee3ea65a45117e2b89999108c702e8` | Plugin `4.6.1.26`, Dalamud API 15 |
-| [AutoRetainerAPI](https://github.com/PunishXIV/AutoRetainerAPI/tree/7ccf0f6b4c7923821a43ed1e92456c9d5d7132f2) | `7ccf0f6b4c7923821a43ed1e92456c9d5d7132f2` | Assembly `1.0.0.4` |
+| [AutoRetainer](https://github.com/PunishXIV/AutoRetainer/tree/a1665775f607b886a282d39df9b8663f0e508b4b) | `a1665775f607b886a282d39df9b8663f0e508b4b` | Plugin `4.6.2.30`, Dalamud API 15 |
+| [AutoRetainerAPI](https://github.com/PunishXIV/AutoRetainerAPI/tree/7935af4cc26f7442323c22c9650f5be9a78b16ef) | `7935af4cc26f7442323c22c9650f5be9a78b16ef` | Assembly `1.0.0.4` |
 
 On the review date AutoRetainer's master branch still resolved to the recorded
 revision, and AutoRetainerAPI's main branch matched the plugin's gitlink. The
 newest upstream release tag, `4.5.2.6`, is older than this snapshot; version
-`4.6.1.26` comes from the project file. The plugin commit date is 2026-08-28. That date and the review date
+`4.6.2.30` comes from the project file. The plugin commit date is 2026-12-25. That date and the review date
 do not establish compatibility with the user's installed game build.
 
 ## Dependency context
@@ -30,10 +30,10 @@ AutoRetainer records these submodule pins:
 
 | Submodule | Revision |
 | --- | --- |
-| `AutoRetainerAPI` | `7ccf0f6b4c7923821a43ed1e92456c9d5d7132f2` |
-| `ECommons` | `e6be8f0fd7786a9e1781db2e71cb5b9146f04980` |
+| `AutoRetainerAPI` | `7935af4cc26f7442323c22c9650f5be9a78b16ef` |
+| `ECommons` | `bd8644afaf4d7d6442a7bddda9ae757a5d1eb9ba` |
 | `ECommons.FileWriter` | `3509b662f4effb21cbad4166cfebf8ce98b1ebb5` |
-| `ECommons.IPC` | `90986f272fbc45b2d7db0771a9b884d5e69ae654` |
+| `ECommons.IPC` | `9dd0e45d641e1cb10358f28b7f3de17f64177a8f` |
 | `FFXIVClientStructs` | `0769d1f180f859688f47a7a99610e9ce10da946c` |
 | `NightmareUI` | `aae510d183a6114baece32394a9359f002a33a5d` |
 | `NightmareUI.OtterGuiWrapper` | `371b1f90633394805244b50f1c135e145c6aa98d` |
@@ -42,7 +42,7 @@ AutoRetainer records these submodule pins:
 
 Only AutoRetainerAPI source is bundled from those submodules. ECommons at the
 recorded pin was inspected to verify EzIPC's `prefix.methodName` registration:
-[EzIPC.cs](https://github.com/NightmareXIV/ECommons/blob/e6be8f0fd7786a9e1781db2e71cb5b9146f04980/ECommons/EzIpcManager/EzIPC.cs).
+[EzIPC.cs](https://github.com/NightmareXIV/ECommons/blob/bd8644afaf4d7d6442a7bddda9ae757a5d1eb9ba/ECommons/EzIpcManager/EzIPC.cs).
 That dependency source is not copied into this skill.
 
 ## Source map

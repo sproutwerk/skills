@@ -1,16 +1,19 @@
 ---
 name: gatherbuddy-reborn
-description: "Operate, integrate, and debug FFXIV GatherBuddy Reborn (GBR): bounded mining and botany lists, gathering during downtime, gatherer leveling, fishing dependencies, and AutoGather IPC. Use for gathering supply plans or stalled GBR automation; use Artisan for crafting and ICE for Cosmic Exploration leveling."
+description: "Operate, integrate, and debug FFXIV GatherBuddy Reborn (GBR): bounded mining and botany lists, gathering during downtime, gatherer leveling, fishing dependencies, AutoGather, vendor and Vulcan IPC. Use for gathering supply plans or stalled GBR automation; use Artisan for crafting and ICE for Cosmic Exploration leveling."
 license: MIT for authored guidance; bundled upstream files retain Apache-2.0. See NOTICE.md.
 ---
 
 # GatherBuddy Reborn
 
-This skill describes **GatherBuddy Reborn 7.5.8.9**, Dalamud API 15, at commit
-`24f24fd5e91035a4c61230f6681e2ef11f085fea`. It is the CombatReborn fork,
+This skill describes **GatherBuddy Reborn 7.5.8.33**, Dalamud API 15, at commit
+`3f1feee2da159b7014497d87a41cdbe0710f3029`. It is the CombatReborn fork,
 internal name `GatherBuddyReborn`, not upstream GatherBuddy. Its public IPC
-version is **2**. Match the loaded build before applying the reference;
+version is **2**. The separate automation API reports **1**. Match the loaded build before applying the reference;
 installed folders can contain older versions.
+
+For MTR travel, choose **MappingTheRealm** under **Navigation plugin**.
+Auto prefers NavReborn when both are loaded.
 
 ## Choose the task
 
@@ -47,6 +50,6 @@ After stopping, verify navigation and gathering/fishing have settled before
 another plugin takes control of the character.
 
 This skill supplies reference guidance, not a running scheduler. A finite
-MIN/BTN resource run and explicit stop were verified on this build; see
+MIN/BTN resource run and explicit stop were verified on 7.5.8.9; see
 [validation limits](references/provenance.md). That ten-minute run does not
 establish an unattended 8–16 hour duration, leveling, or fishing readiness.

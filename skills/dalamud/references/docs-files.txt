@@ -1,3 +1,5 @@
+LICENSE
+README.md
 docs/building/index.md
 docs/code-of-conduct.md
 docs/faq/adoption.mdx
@@ -40,7 +42,6 @@ docs/versions/v15.md
 docs/versions/v16/index.md
 docs/versions/v16/sestring.md
 docs/versions/v9.md
-LICENSE
 news/2023-04-04-dalamud-march-updates.md
 news/2023-05-26-removing-legacy-devplugins.md
 news/2023-06-25-introducing-dalamud.dev.md
@@ -48,4 +49,3 @@ news/2023-09-21-dalamud-v9-stabilization.md
 news/2024-03-11-net8-upgrade.md
 news/2025-01-10-account-ids-and-plugins.md
 news/2026-07-13-an-update-on-account-ids.md
-README.md

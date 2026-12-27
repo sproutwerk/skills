@@ -1,7 +1,7 @@
 # Luna folders
 
 Covers the per-folder catalog of `Luna/`: UI (LunaStyle, Layout, Widgets, Text, Colors, Keyboard,
-Conditions), the file system tree, and services and infrastructure. Verified against Luna `52eb0fe`
+Conditions), the file system tree, and services and infrastructure. Verified against Luna `9fc2bfe`
 and ImSharp `4d09327` (branch `gc1.88`, ImGui 1.88). Paths are relative to the skill root. Grep
 `references/api-index.txt` before using a member that is not shown here.
 

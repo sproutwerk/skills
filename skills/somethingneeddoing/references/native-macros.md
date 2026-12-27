@@ -1,8 +1,12 @@
 # Native macro reference
 
+In v15.20 the item command polls usability every 100 ms before use.
+A positive max-wait modifier overrides the 5,000 ms default. A timeout
+raises a macro error. Verify inventory or the expected effect after use.
+
 Derived from `NativeMacro/MacroParser.cs`, `NativeMacro/ModifierDefinition.cs`,
 `NativeMacro/Modifiers/Modifiers.cs` and `NativeMacro/Commands/*.cs` at
-commit `527ca83892506c74fea4d5e07b9b9436e50ef95d` (`v15.13`). The bundled
+commit `dde8f3aa875040b8642a14fcef9c04bb910e0405` (`v15.20`). The bundled
 copies are under
 [source/SomethingNeedDoing/SomethingNeedDoing/NativeMacro/](source/SomethingNeedDoing/SomethingNeedDoing/NativeMacro/).
 The same parser runs every string a Lua script yields.

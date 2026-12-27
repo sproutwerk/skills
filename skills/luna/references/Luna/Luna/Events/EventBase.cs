@@ -51,9 +51,8 @@ public class EventBase(string name, ILogger log)
         }
     }
 
-    private protected static (T Subscriber, TPriority Priority)[] InsertSorted<T, TPriority>((T Subscriber, TPriority Priority)[] old,
-        T subscriber,
-        TPriority priority, IComparer<TPriority> comparer) where T : Delegate
+    private static (T Subscriber, TPriority Priority)[] InsertSorted<T, TPriority>((T Subscriber, TPriority Priority)[] old,
+        T subscriber, TPriority priority, IComparer<TPriority> comparer) where T : Delegate
     {
         // Find an existing subscription.
         var existing = old.IndexOf(subscriber, static (v, in s) => v.Subscriber == s);
@@ -100,66 +99,6 @@ public class EventBase(string name, ILogger log)
 
         updated[insert] = (subscriber, priority);
         return updated;
-    }
-}
-
-/// <summary> The base class for a parameterless custom event type that supports subscriber priorities and per-delegate exception checking. </summary>
-/// <typeparam name="TPriority"> The type of the priority to assign the event subscribers. </typeparam>
-/// <param name="name"> The name of the event for logging. </param>
-/// <param name="log"> The logger to use. </param>
-/// <param name="comparer"> An optional comparer to compare priorities. Set to <see cref="Comparer{TPriority}"/> if null. </param>
-public abstract class EventBase<TPriority>(string name, ILogger log, IComparer<TPriority>? comparer = null)
-    : EventBase(name, log), IDisposable, IScopedService
-{
-    /// <summary> The comparer to use for the priority values. </summary>
-    protected readonly IComparer<TPriority> Comparer = comparer ?? Comparer<TPriority>.Default;
-
-    /// <summary> The list containing the delegates to invoke, ordered by their priority. </summary>
-    private (Action Subscriber, TPriority Priority)[] _subscribers = [];
-
-    /// <summary> Whether the event has any subscribers. </summary>
-    public bool HasSubscribers
-        => Volatile.Read(ref _subscribers).Length > 0;
-
-    /// <inheritdoc/>
-    public void Dispose()
-    {
-        Dispose(true);
-        GC.SuppressFinalize(this);
-    }
-
-    /// <summary> Custom disposal function if necessary. </summary>
-    /// <param name="disposing"> Whether the disposal is invoked by finalizer or manual call of Dispose. </param>
-    protected virtual void Dispose(bool disposing)
-        => Clear(ref _subscribers);
-
-    /// <summary> Add a new subscriber to the event. </summary>
-    /// <param name="subscriber"> The subscriber to add. If a delegate comparing equal to this is already subscribed to the event, it will be moved according to the new priority, but not added in duplicate. </param>
-    /// <param name="priority"> The priority used to order the subscribers of this event. </param>
-    public virtual void Subscribe(Action subscriber, TPriority priority)
-        => Subscribe(ref _subscribers, subscriber, priority, Comparer);
-
-    /// <summary> Remove an existing subscriber from the event. </summary>
-    /// <param name="subscriber"> The subscriber to remove. The first delegate found that compares equal to this is removed. If none is found, nothing is done. </param>
-    public virtual void Unsubscribe(Action subscriber)
-        => Unsubscribe(ref _subscribers, subscriber);
-
-    /// <summary> Invoke the event for all subscribers in order of priority. </summary>
-    /// <remarks> Exceptions thrown by subscribers are logged and do not prevent subsequent subscribers from being invoked. </remarks>
-    public virtual void Invoke()
-    {
-        var delegates = Volatile.Read(ref _subscribers);
-        foreach (var (subscriber, _) in delegates)
-        {
-            try
-            {
-                subscriber.Invoke();
-            }
-            catch (Exception ex)
-            {
-                Log.LogError(ex, "[{Event:l}] Exception thrown during invocation.", Name);
-            }
-        }
     }
 }
 

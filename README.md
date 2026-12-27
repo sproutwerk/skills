@@ -108,18 +108,18 @@ Pinned revisions are in [sources.json](sources.json), and licenses are in
 
 | Skill | Use it for | Good to know |
 | --- | --- | --- |
-| **[dalamud](skills/dalamud/SKILL.md)** | SDK setup, plugin lifecycle, services, threading, hooks, IPC, SeString, Lumina sheets, addon events, publishing rules, and API migrations (9 to 16) | Dalamud 15.0.3.9, API 15. API 16 notes are provisional. Bundles the plugin API source, official docs, and sample plugin. |
-| **[clientstructs](skills/clientstructs/SKILL.md)** | Explicit-layout structs, vtables, generator attributes, singleton pointers, `AtkUnitBase` and `AtkValue` callbacks, and `data.yml` | Game build 2026.11.03. Layouts change with every patch, so match the runtime's ClientStructs commit before trusting an offset. |
-| **[ecommons](skills/ecommons/SKILL.md)** | `Svc`, `ImGuiEx`, TaskManager, AddonMaster and callbacks, EzIPC, EzHook, EzConfig, throttlers, and game and Excel helpers | `master` at 3.2.1.26. The NuGet package of the same version lacks a few members, and the skill marks them. |
+| **[dalamud](skills/dalamud/SKILL.md)** | SDK setup, plugin lifecycle, services, threading, hooks, IPC, SeString, Lumina sheets, addon events, publishing rules, and API migrations (9 to 16) | Dalamud 15.0.5.0, API 15. API 16 notes are provisional. Bundles the plugin API source, official docs, and sample plugin. |
+| **[clientstructs](skills/clientstructs/SKILL.md)** | Explicit-layout structs, vtables, generator attributes, singleton pointers, `AtkUnitBase` and `AtkValue` callbacks, and `data.yml` | Game build 2026.11.25. Layouts change with every patch, so match the runtime's ClientStructs commit before trusting an offset. |
+| **[ecommons](skills/ecommons/SKILL.md)** | `Svc`, `ImGuiEx`, TaskManager, AddonMaster and callbacks, EzIPC, EzHook, EzConfig, throttlers, and game and Excel helpers | `master` at 3.2.1.31. NuGet 3.2.1.31 lacks the dictionary `AddOrUpdate` extension. |
 | **[punishlib](skills/punishlib/SKILL.md)** | `PunishLibMain.Init/Dispose`, `AboutTab.Draw`, `IconTextButton`, `InfoBox`, and ECommons init-order problems | 2.0.0.1. The About tab hard-codes Puni.sh branding. |
 
 ### Plugin UI
 
 | Skill | Use it for | Good to know |
 | --- | --- | --- |
-| **[dalamudimgui](skills/dalamudimgui/SKILL.md)** | Plugin windows, `ImRaii` scopes, tables, fonts, textures, SeString rendering, notifications, file dialogs, and porting `ImGuiNET` code | Dalamud 15.0.3.9, Dear ImGui 1.88. A few helpers need 15.0.3.8 or later. |
-| **[ottergui](skills/ottergui/SKILL.md)** | Item selectors, filterable tables, the folder-tree selector, filtered combos, and submodule or fork mismatches | Pinned by commit; there are no releases. The Limiana fork, upstream, and Artisan's pin differ in API. |
-| **[luna](skills/luna/SKILL.md)** | Luna services and the plugin loader, ImSharp strings, scopes, widgets, tables, and moving from OtterGui | Luna `main` on the day its service rework merged; older pins have different service signatures. Adopting Luna makes a plugin AGPL. |
+| **[dalamudimgui](skills/dalamudimgui/SKILL.md)** | Plugin windows, `ImRaii` scopes, tables, fonts, textures, SeString rendering, notifications, file dialogs, and porting `ImGuiNET` code | Dalamud 15.0.5.0, Dear ImGui 1.88. A few helpers need 15.0.3.8 or later. |
+| **[ottergui](skills/ottergui/SKILL.md)** | Item selectors, filterable tables, the folder-tree selector, filtered combos, and submodule or fork mismatches | Pinned by commit; there are no releases. The Limiana fork, upstream, and the older Artisan pin differ in API. |
+| **[luna](skills/luna/SKILL.md)** | Luna services and the plugin loader, ImSharp strings, scopes, widgets, tables, and moving from OtterGui | Luna `main` at `9fc2bfe`; older pins have different service signatures. Adopting Luna makes a plugin AGPL. |
 | **[nightmareui](skills/nightmareui/SKILL.md)** | `NuiBuilder` settings pages, button tabs, `WorldSelector`, `Censor`, and the file-system selector wrapper | Upstream marks both libraries as internal-use. Add them only to a plugin that already uses ECommons. |
 
 ### Game data
@@ -133,24 +133,24 @@ Pinned revisions are in [sources.json](sources.json), and licenses are in
 
 | Skill | Use it for | Good to know |
 | --- | --- | --- |
-| **[splatoonpresets](skills/splatoonpresets/SKILL.md)** | Raid presets, duty overlays, arena and safespot markers, triggers, phases, and presets that fail to import | Splatoon 3.9.2.32. Bundled examples are untested format demonstrations. |
+| **[splatoonpresets](skills/splatoonpresets/SKILL.md)** | Raid presets, duty overlays, arena and safespot markers, triggers, phases, and presets that fail to import | Splatoon 3.9.2.34. Bundled examples are untested format demonstrations. |
 | **[splatoonscripts](skills/splatoonscripts/SKILL.md)** | Duty scripts, vendor runs, auto-teleports, reminders, and plugin integrations written as `SplatoonScript` classes | Scripts compile against the ECommons that the installed Splatoon ships. |
 
 ### Automation
 
 | Skill | Use it for | Good to know |
 | --- | --- | --- |
-| **[artisan](skills/artisan/SKILL.md)** | Crafting lists, Endurance, HQ solvers, consumables, repairs, and IPC handoffs | Artisan 4.0.5.27, API 15. A paused list remains busy; verify output quantities and settled crafts. |
+| **[artisan](skills/artisan/SKILL.md)** | Crafting lists, Endurance, HQ solvers, consumables, repairs, and IPC handoffs | Artisan 5.0.3.0, API 15. A paused list remains busy; verify output quantities and settled crafts. |
 | **[ice](skills/ice/SKILL.md)** | Cosmic mission leveling, agendas, repair readiness, and bounded IPC control | ICE 1.0.0.7, API 15. Requires unlocked jobs and missions; stopping ICE does not prove its dependent plugins stopped. |
-| **[gatherbuddy-reborn](skills/gatherbuddy-reborn/SKILL.md)** | Resource batches, downtime supplies, gatherer leveling, and AutoGather IPC | GBR 7.5.8.9, API 15, IPC 2. List quantities are stock targets; fallback lists do not schedule independent downtime routes. |
-| **[somethingneeddoing](skills/somethingneeddoing/SKILL.md)** | Writing and reviewing SND Lua scripts and native macros, porting pre-rewrite scripts, and debugging frozen or silent scripts | SND v15.13. Lua scripts can reach `os`, `io`, and .NET, so read third-party scripts before running them. |
-| **[autoretainer](skills/autoretainer/SKILL.md)** | AutoRetainerAPI and `PluginState` IPC, venture overrides, postprocessing, venture plans, MultiMode, and stalled automation | AutoRetainer 4.6.1.26. Upstream publishes non-commercial usage guidelines beside its license. |
-| **[questionable](skills/questionable/SKILL.md)** | Quest start and stop, state and completion queries, the priority list, and quest-path JSON | Questionable 15.756.3.60. Forks and downloaded path bundles can differ. |
+| **[gatherbuddy-reborn](skills/gatherbuddy-reborn/SKILL.md)** | Resource batches, downtime supplies, gatherer leveling, and AutoGather IPC | GBR 7.5.8.33, IPC 2, automation API 1. Select MappingTheRealm explicitly for MTR travel. List quantities are stock targets; fallback lists do not schedule independent downtime routes. |
+| **[somethingneeddoing](skills/somethingneeddoing/SKILL.md)** | Writing and reviewing SND Lua scripts and native macros, porting pre-rewrite scripts, and debugging frozen or silent scripts | SND v15.20. Lua scripts can reach `os`, `io`, and .NET, so read third-party scripts before running them. |
+| **[autoretainer](skills/autoretainer/SKILL.md)** | AutoRetainerAPI and `PluginState` IPC, venture overrides, postprocessing, venture plans, MultiMode, and stalled automation | AutoRetainer 4.6.2.30. Upstream publishes non-commercial usage guidelines beside its license. |
+| **[questionable](skills/questionable/SKILL.md)** | Quest start and stop, state and completion queries, the priority list, and quest-path JSON | Questionable 16.1.0.3 uses MappingTheRealm, quest schema v2 and bundle format 3. |
 | **[lifestream](skills/lifestream/SKILL.md)** | Teleports, world and data-center visits, housing, inns, instances, login, and the `/li` grammar | Covers the public source; releases after 2.6.0.8 include unpublished changes, so probe IPC at runtime. |
 | **[mappingtherealm](skills/mappingtherealm/SKILL.md)** | Local paths, flight, travel across territories, route ownership and migration from vnavmesh | Puni.sh 2.0.0.4 reports IPC version 1. Its legacy bridge implements only some vnavmesh gates. |
 | **[vnavmesh](skills/vnavmesh/SKILL.md)** | Mesh readiness, path queries, path following, flight, cancellation, and stuck navigation | vnavmesh 1.2.3.15. There is no IPC version handshake. |
-| **[bossmod](skills/bossmod/SKILL.md)** | VBM IPC, encounter modules and components, state machines, AI hints, rotation presets, and replay debugging | BossMod 7.5.8.2, awgil's repository. Forks share the `BossMod.*` IPC prefix with different channels. |
-| **[wrathcombo](skills/wrathcombo/SKILL.md)** | Revocable leases, PvE combo and option overrides, auto-rotation control, action requests, and positional hints | WrathCombo 1.0.4.27 with API 0.5.8. The lease API covers PvE only. |
+| **[bossmod](skills/bossmod/SKILL.md)** | VBM IPC, encounter modules and components, state machines, AI hints, rotation presets, and replay debugging | BossMod 7.5.8.29, awgil's repository. Forks share the `BossMod.*` IPC prefix with different channels. |
+| **[wrathcombo](skills/wrathcombo/SKILL.md)** | Revocable leases, PvE combo and option overrides, auto-rotation control, action requests, and positional hints | WrathCombo 1.0.4.29 with API 0.5.8. The lease API covers PvE only. |
 
 ### Doman Mahjong
 

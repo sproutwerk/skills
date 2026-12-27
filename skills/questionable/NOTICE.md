@@ -4,7 +4,7 @@ Original skill prose and authored examples use the [MIT license](LICENSE),
 copyright (c) 2026 sproutwerk.
 
 Files under `references/source/Questionable/` come unchanged from
-[PunishXIV/Questionable](https://github.com/PunishXIV/Questionable/tree/0a1510bd7be42f3e5063a8bccf398312d2d2f7e9).
+[PunishXIV/Questionable](https://github.com/PunishXIV/Questionable/tree/70bd27e2fd0b708952af5dda0c800e7731b42f59).
 The project originated with Liza Carvelli and is maintained by Puni.sh. Its
 README credits individual maintainers; quest files retain their author lists
 and verification records. Upstream's GNU Affero General Public License,

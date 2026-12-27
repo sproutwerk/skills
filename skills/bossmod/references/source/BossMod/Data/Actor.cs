@@ -100,6 +100,7 @@ public sealed class Actor(ulong instanceID, uint oid, int spawnIndex, uint layou
     public int Level = level;
     public Vector4 PosRot = posRot; // W = rotation: 0 = pointing S, pi/2 = pointing E, pi = pointing N, -pi/2 = pointing W
     public Vector4 PrevPosRot = posRot; // during previous frame; can be used to calculate speed etc
+    public Vector3? RawPosition; // obj->Position; null if it matches obj->GetPosition() (which it does 99% of the time)
     public float? RawRotation; // non-interpolated
     public float HitboxRadius = hitboxRadius;
     public ActorHPMP HPMP = hpmp;
@@ -114,8 +115,10 @@ public sealed class Actor(ulong instanceID, uint oid, int spawnIndex, uint layou
     public ActorModelState ModelState;
     public ActorForayInfo ForayInfo;
     public byte EventState; // not sure about the field meaning...
+    public ushort TimelineState; // determines animation state for event objects
     public ulong OwnerID = ownerID; // uuid of owner, for pets and similar
     public ulong TargetID;
+    public ulong RenderFlags;
     public uint MountId; // ID of current mount, 0 if not mounted
     public ActorCastInfo? CastInfo;
     public ActorTetherInfo Tether;
@@ -136,6 +139,7 @@ public sealed class Actor(ulong instanceID, uint oid, int spawnIndex, uint layou
     public WDir LastFrameMovement => Position - PrevPosition;
     public Angle Rotation => PosRot.W.Radians();
     public Angle ActualRotation => (RawRotation ?? PosRot.W).Radians();
+    public WPos ActualPosition => RawPosition is { } pos ? new(pos.XZ()) : Position;
     public bool Omnidirectional
     {
         get;

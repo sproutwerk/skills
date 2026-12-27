@@ -2,7 +2,7 @@
 
 Covers: the core half of `ECommons.ImGuiMethods.ImGuiEx` (files `ImGuiEx.cs`, `Text.cs`,
 `Alignment.cs`, `EzTable.cs`, `Extensions.cs`, plus the two-member `ObsoleteOverloads.cs`). Verified
-against ECommons `bc38dc7` (2026-11-08, v3.2.1.26, Dalamud API 15); nothing here was compiled. Paths
+against ECommons `534c249` (2026-12-26, v3.2.1.31, Dalamud API 15); nothing here was compiled. Paths
 are relative to the skill root.
 
 Not covered here: buttons, checkboxes, collection checkboxes, inputs/sliders, `EnumCombo`, `Combo`,

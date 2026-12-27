@@ -1,5 +1,7 @@
 using Autofac;
 using Autofac.Features.AttributeFilters;
+using BossMod.ActionTweaks;
+using BossMod.ActionTweaks.CustomCombos;
 using BossMod.Autorotation;
 using BossMod.Interfaces;
 using BossMod.Pathfinding;
@@ -24,7 +26,8 @@ public enum Keys
     PlanDatabase,
     PlanManifest,
     ConfigDirectory,
-    ReplayDirectory
+    ReplayDirectory,
+    BitmapDirectory
 }
 
 public class Plugin(IDalamudPluginInterface dalamud) : HostedPlugin(dalamud)
@@ -49,6 +52,8 @@ public class Plugin(IDalamudPluginInterface dalamud) : HostedPlugin(dalamud)
             .Keyed<FileInfo>(Keys.PlanManifest);
         containerBuilder.Register(ctx => new DirectoryInfo(Path.Join(ctx.ResolveKeyed<DirectoryInfo>(Keys.ConfigDirectory).FullName, "replays")))
             .Keyed<DirectoryInfo>(Keys.ReplayDirectory);
+        containerBuilder.Register(ctx => new DirectoryInfo(Path.Join(ctx.ResolveKeyed<DirectoryInfo>(Keys.ConfigDirectory).FullName, "obstacles")))
+            .Keyed<DirectoryInfo>(Keys.BitmapDirectory);
 
         // lower level stuff
         containerBuilder.Register(ctx => new ReplayVisualization.GaugeVisualizer(ctx.Resolve<IUiBuilder>().FontAtlas)).SingleInstance();
@@ -77,11 +82,12 @@ public class Plugin(IDalamudPluginInterface dalamud) : HostedPlugin(dalamud)
         containerBuilder.RegisterType<ZoneModuleManager>().InstancePerLifetimeScope();
         containerBuilder.RegisterType<AIHintsBuilder>().InstancePerLifetimeScope();
         containerBuilder.RegisterType<AIHints>().InstancePerLifetimeScope();
+        containerBuilder.RegisterType<ConfigUI>().InstancePerLifetimeScope().WithAttributeFiltering();
 
-        // framework update stuff
         containerBuilder.RegisterSingletonSelfAndInterfaces<DtrService>();
         containerBuilder.RegisterSingletonSelfAndInterfaces<IpcService>();
         containerBuilder.RegisterSingletonSelfAndInterfaces<TickService>().WithAttributeFiltering();
+        containerBuilder.RegisterSingletonSelfAndInterfaces<UploadService>();
 
         containerBuilder.RegisterBuildCallback(scope =>
         {
@@ -103,6 +109,7 @@ public class Plugin(IDalamudPluginInterface dalamud) : HostedPlugin(dalamud)
 
             Service.Camera = scope.Resolve<ICamera>();
             Service.Shadowcast = scope.Resolve<IShadowcast>();
+            Service.BitmapDirectory = scope.ResolveKeyed<DirectoryInfo>(Keys.BitmapDirectory);
 
             Service.WindowSystem = scope.Resolve<IWindowSystemFactory>().Create("vbm");
         });
@@ -116,6 +123,10 @@ public class Plugin(IDalamudPluginInterface dalamud) : HostedPlugin(dalamud)
         containerBuilder.Register(ctx => ctx.Resolve<IDalamudPluginInterface>().ConfigDirectory).Keyed<DirectoryInfo>(Keys.ConfigDirectory);
 
         containerBuilder.RegisterSingletonSelfAndInterfaces<ActionManagerEx>();
+        containerBuilder.RegisterSingletonSelfAndInterfaces<AutorotationSuggestions>();
+        containerBuilder.RegisterSingletonSelfAndInterfaces<SlotComboService>();
+        containerBuilder.RegisterSingletonSelfAndInterfaces<ComboHotbarService>();
+        containerBuilder.RegisterSingletonSelfAndInterfaces<TurboHotbars>();
         containerBuilder.RegisterSingletonSelfAndInterfaces<MovementOverride>();
         containerBuilder.RegisterSingletonSelfAndInterfaces<WorldStateGameSync>();
         containerBuilder.RegisterSingletonSelfAndInterfaces<HintExecutor>();
@@ -128,6 +139,7 @@ public class Plugin(IDalamudPluginInterface dalamud) : HostedPlugin(dalamud)
         containerBuilder.RegisterSingletonSelfAndInterfaces<SlashCommandService>();
         containerBuilder.RegisterSingletonSelfAndInterfaces<OverlayService>();
 
+        containerBuilder.RegisterSingletonSelf<CustomComboTab>();
         containerBuilder.RegisterSingletonSelf<MainDebugWindow>();
 
         // global worldstate

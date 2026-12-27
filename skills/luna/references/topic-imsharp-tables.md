@@ -1,7 +1,7 @@
 # ImSharp tables and table classes
 
 Covers `Im.Table` / `Im.TableDisposable`, `ImEx.Table.Draw`, and the class-based filterable,
-sortable table (`DefaultTable<T>`, column types, table cache). Verified against Luna `52eb0fe` and
+sortable table (`DefaultTable<T>`, column types, table cache). Verified against Luna `9fc2bfe` and
 ImSharp `4d09327` (branch `gc1.88`, ImGui 1.88). Paths are relative to the skill root. Grep
 `references/api-index.txt` before using a member that is not shown here.
 

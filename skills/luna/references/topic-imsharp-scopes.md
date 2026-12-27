@@ -1,7 +1,7 @@
 # ImSharp scope objects and style/color/ID stacks
 
 Covers the Begin/End `ref struct` disposables, the chainable stack disposables, the `ImStyleSingle`
-/ `ImStyleDouble` / `ImStyleBorder` enums and `IdDisposable`. Verified against Luna `52eb0fe` and
+/ `ImStyleDouble` / `ImStyleBorder` enums and `IdDisposable`. Verified against Luna `9fc2bfe` and
 ImSharp `4d09327` (branch `gc1.88`, ImGui 1.88). Paths are relative to the skill root. Grep
 `references/api-index.txt` before using a member that is not shown here.
 

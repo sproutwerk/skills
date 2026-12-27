@@ -3,7 +3,7 @@
 Covers: everything in `ECommons/Automation/` except the task managers: `Chat`, `Callback`,
 `UIInput` (`ClickHelper`, `ClickHelperExtensions`, `EventData`, `InputData`, `EventType`),
 `MacroManager`, the obsolete `Macro`/`UTF8String` structs, `WindowsKeypress` and
-`AutoCutsceneSkipper`. Verified against ECommons `bc38dc7` (2026-11-08, v3.2.1.26, Dalamud
+`AutoCutsceneSkipper`. Verified against ECommons `534c249` (2026-12-26, v3.2.1.31, Dalamud
 API 15); nothing here was compiled. Paths are relative to the skill root.
 
 Task queues are in `references/topic-taskmanager.md`; typed addon wrappers in `references/topic-addonmaster.md`.

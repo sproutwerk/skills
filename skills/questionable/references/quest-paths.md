@@ -1,7 +1,7 @@
 # Quest paths and diagnostics
 
 Start with the target quest's existing JSON and the pinned
-[quest schema](source/Questionable/QuestPaths/quest-v1.json). Its common schemas
+[quest schema](source/Questionable/QuestPaths/quest-v2.json). Its common schemas
 are in [Questionable.Model](source/Questionable/Questionable.Model/). Register
 those local schemas under their `$id` URIs when validating offline; fetching
 the current hosted schema can mix versions. Upstream's
@@ -44,8 +44,8 @@ a C# enum name alone is not enough to author a valid step.
 | `InteractionType` | The task that must complete at this step, plus its required fields |
 | `TargetTerritoryId` | Whether the step must wait for a zone transition |
 | `StopDistance`, `NpcWaitDistance` | The relevant task's distance check; a larger value can leave interaction out of range |
-| `Fly`, `Mount`, `DisableNavmesh` | Movement behavior supported by the route and character; direct movement can cross obstacles |
-| `AetheryteShortcut`, `AethernetShortcut` | Serialized names from the bundled common schemas and converters |
+| `Mount` | Nullable mount preference. MTR plans movement. Omit the old `Fly`, `DisableNavmesh`, `AetheryteShortcut` and `AethernetShortcut` fields. |
+| `Aetheryte`, `AethernetShard` | Check the interaction type and the corresponding common schema. |
 | `SkipConditions`, `CompletionQuestVariablesFlags` | The exact predicate and quest variables that allow the step to be skipped or considered complete |
 | `DialogueChoices`, quest/item/action fields | Matching IDs and text/row references for the intended interaction |
 
@@ -54,17 +54,13 @@ different meaning from explicit false. Keep the distinction when editing.
 Use measured or supplied coordinates and IDs. If those are missing, leave
 the path incomplete and identify the missing data instead of inventing it.
 
-The schema and the C# model can differ. At this pin the schema accepts a
-boolean `Passive` under `SinglePlayerDutyOptions`, while
-[SinglePlayerDutyOptions.cs](source/Questionable/Questionable.Model/Questing/SinglePlayerDutyOptions.cs)
-has no such member, so check the target build before relying on it.
-`EExtendedClassJob` gained `Zephyr`, and its group and configured-job members
-now have fixed values from 247 to 254; use the serialized names from the
-converter, never the numbers.
+Use the v2 schema for new paths. Validate `Position` against the bundled
+`common-vector3.json` and register its v2 schema ID. A v1 path needs a field
+review even if a deserializer ignores unsupported properties.
 
 The schema permits fields for different phases of a step. Follow
 [SkipCondition.cs](source/Questionable/Questionable/Controller/Steps/Shared/SkipCondition.cs)
-before changing `StepIf`, shortcut skip conditions, or completion flags.
+before changing `StepIf`, other skip conditions, or completion flags.
 Those conditions are not interchangeable. For an interaction outside the
 bundled handlers, inspect `Questionable/Controller/Steps/` in the full source
 at the recorded revision.
@@ -73,17 +69,13 @@ at the recorded revision.
 
 At this pin, `QuestRegistry.Reload` first reads
 `<plugin config directory>/PathData/bundle.zip`. The archive needs a manifest
-compatible with `PathDataFormat.CurrentVersion` (`1` here), and quest entries
-under `QuestPaths/`. A missing or incompatible bundle can leave no baseline
-quests: the assembly-loading call in `Reload` is commented out, despite
-older fallback wording in the implementation.
+compatible with `PathDataFormat.CurrentVersion` (`3` here), and quest entries
+under `QuestPaths/`. A missing or incompatible bundle can leave no baseline quests.
+Check the loaded count and the manifest compatibility warning first.
 
-When advanced debug mode, a development plugin, or a DEBUG build enables the
-branch, the registry then loads project paths and
-`<plugin config directory>/Quests/` recursively. Later entries overwrite
-earlier entries with the same ID, so user overrides take precedence over
-successfully loaded bundle/project entries. A normal release without that
-branch does not load those local overrides.
+Debug or development mode can also load project paths and user overrides
+under `<plugin config directory>/Quests/`. Project loading can run in the
+background. Wait for the reload notification before reading the registry.
 
 Downloaded path data can change independently of the plugin assembly.
 Record its manifest/data version when diagnosing a path problem. Check

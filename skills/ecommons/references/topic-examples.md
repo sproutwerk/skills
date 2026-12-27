@@ -2,7 +2,7 @@
 
 Covers: where each complete example lives, plus one skeleton plugin that combines bootstrap,
 EzConfig, an EzConfigGui window, a command, a TaskManager and EzIPC. Verified against ECommons
-`bc38dc7` (2026-11-08, v3.2.1.26, Dalamud API 15); nothing here was compiled. Paths are relative to
+`534c249` (2026-12-26, v3.2.1.31, Dalamud API 15); nothing here was compiled. Paths are relative to
 the skill root.
 
 ## Index of complete examples

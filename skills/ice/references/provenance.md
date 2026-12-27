@@ -1,15 +1,15 @@
 # Provenance
 
-Reviewed 2026-11-29.
+Source reviewed 2026-12-26. Runtime observations below date from 2026-11-29.
 
 - Upstream: [LeontopodiumNivale14/Ices-Cosmic-Exploration](https://github.com/LeontopodiumNivale14/Ices-Cosmic-Exploration).
-- Pinned revision: [`cf564300b693874c04af54ff9852e3564224f670`](https://github.com/LeontopodiumNivale14/Ices-Cosmic-Exploration/tree/cf564300b693874c04af54ff9852e3564224f670).
+- Pinned revision: [`6c214cc820d63f8f1df4565dff2d5fd4a83a8d55`](https://github.com/LeontopodiumNivale14/Ices-Cosmic-Exploration/tree/6c214cc820d63f8f1df4565dff2d5fd4a83a8d55).
 - Project: `ICE/ICE.csproj`, version 1.0.0.7, `Dalamud.NET.Sdk/15.0.0`,
-  `net10.0-windows8.0`, ECommons 3.2.1.15.
+  `net10.0-windows8.0`, ECommons 3.2.1.28.
 - Installed ICE 1.0.0.7 manifest reported Dalamud API 15. The installed DLL SHA-256
   was `0f1aaa92d6f5a722a1ace999adc23778e737d24e61a8d0673a05bbd68763609a`.
   Its `ICE.IPC.IceCosmicExplorationIPC` was decompiled read-only; public provider
-  methods and the setting switch matched the source reviewed here. This does
+  methods and the setting switch matched the November snapshot. This does
   not prove the entire DLL was built from the pinned commit.
 - Initial skill authoring was read-only. Later user-authorized operational trials
   on 2026-11-29 exercised this installed version: MIN and BOT leveling to 73,
@@ -29,17 +29,17 @@ skill are under the same repository's `ICE/` directory.
 
 | Area | Source |
 |---|---|
-| Version/dependencies | [ICE.csproj](https://github.com/LeontopodiumNivale14/Ices-Cosmic-Exploration/blob/cf564300b693874c04af54ff9852e3564224f670/ICE/ICE.csproj) |
-| Command handler | [ICE.cs](https://github.com/LeontopodiumNivale14/Ices-Cosmic-Exploration/blob/cf564300b693874c04af54ff9852e3564224f670/ICE/ICE.cs) |
-| IPC provider | [IceCosmicExplorationIPC.cs](https://github.com/LeontopodiumNivale14/Ices-Cosmic-Exploration/blob/cf564300b693874c04af54ff9852e3564224f670/ICE/IPC/IceCosmicExplorationIPC.cs) |
-| Artisan adapter | [ArtisanIPC.cs](https://github.com/LeontopodiumNivale14/Ices-Cosmic-Exploration/blob/cf564300b693874c04af54ff9852e3564224f670/ICE/IPC/ArtisanIPC.cs) |
-| Start and stop | [SchedulerMain.cs](https://github.com/LeontopodiumNivale14/Ices-Cosmic-Exploration/blob/cf564300b693874c04af54ff9852e3564224f670/ICE/Scheduler/SchedulerMain.cs) |
-| Goals and repair choice | [Task_CheckState.cs](https://github.com/LeontopodiumNivale14/Ices-Cosmic-Exploration/blob/cf564300b693874c04af54ff9852e3564224f670/ICE/Scheduler/Tasks/Task_CheckState.cs) |
-| Mission result and event | [Task_TurninMission.cs](https://github.com/LeontopodiumNivale14/Ices-Cosmic-Exploration/blob/cf564300b693874c04af54ff9852e3564224f670/ICE/Scheduler/Tasks/Task_TurninMission.cs) |
-| Repair implementation | [Task_Repair.cs](https://github.com/LeontopodiumNivale14/Ices-Cosmic-Exploration/blob/cf564300b693874c04af54ff9852e3564224f670/ICE/Scheduler/Tasks/Task_Repair.cs) |
-| Agenda schema | [Config_CosmicAgenda.cs](https://github.com/LeontopodiumNivale14/Ices-Cosmic-Exploration/blob/cf564300b693874c04af54ff9852e3564224f670/ICE/ConfigFiles/Config_CosmicAgenda.cs) |
-| Quick-level mission data | [CosmicMissionLists.cs](https://github.com/LeontopodiumNivale14/Ices-Cosmic-Exploration/blob/cf564300b693874c04af54ff9852e3564224f670/ICE/Utilities/Cosmic_Helper/CosmicMissionLists.cs) |
-| Collectables prerequisite | [QuestCheck.cs](https://github.com/LeontopodiumNivale14/Ices-Cosmic-Exploration/blob/cf564300b693874c04af54ff9852e3564224f670/ICE/Utilities/QuestCheck.cs) |
+| Version/dependencies | [ICE.csproj](https://github.com/LeontopodiumNivale14/Ices-Cosmic-Exploration/blob/6c214cc820d63f8f1df4565dff2d5fd4a83a8d55/ICE/ICE.csproj) |
+| Command handler | [ICE.cs](https://github.com/LeontopodiumNivale14/Ices-Cosmic-Exploration/blob/6c214cc820d63f8f1df4565dff2d5fd4a83a8d55/ICE/ICE.cs) |
+| IPC provider | [IceCosmicExplorationIPC.cs](https://github.com/LeontopodiumNivale14/Ices-Cosmic-Exploration/blob/6c214cc820d63f8f1df4565dff2d5fd4a83a8d55/ICE/IPC/IceCosmicExplorationIPC.cs) |
+| Artisan adapter | [ArtisanIPC.cs](https://github.com/LeontopodiumNivale14/Ices-Cosmic-Exploration/blob/6c214cc820d63f8f1df4565dff2d5fd4a83a8d55/ICE/IPC/ArtisanIPC.cs) |
+| Start and stop | [SchedulerMain.cs](https://github.com/LeontopodiumNivale14/Ices-Cosmic-Exploration/blob/6c214cc820d63f8f1df4565dff2d5fd4a83a8d55/ICE/Scheduler/SchedulerMain.cs) |
+| Goals and repair choice | [Task_CheckState.cs](https://github.com/LeontopodiumNivale14/Ices-Cosmic-Exploration/blob/6c214cc820d63f8f1df4565dff2d5fd4a83a8d55/ICE/Scheduler/Tasks/Task_CheckState.cs) |
+| Mission result and event | [Task_TurninMission.cs](https://github.com/LeontopodiumNivale14/Ices-Cosmic-Exploration/blob/6c214cc820d63f8f1df4565dff2d5fd4a83a8d55/ICE/Scheduler/Tasks/Task_TurninMission.cs) |
+| Repair implementation | [Task_Repair.cs](https://github.com/LeontopodiumNivale14/Ices-Cosmic-Exploration/blob/6c214cc820d63f8f1df4565dff2d5fd4a83a8d55/ICE/Scheduler/Tasks/Task_Repair.cs) |
+| Agenda schema | [Config_CosmicAgenda.cs](https://github.com/LeontopodiumNivale14/Ices-Cosmic-Exploration/blob/6c214cc820d63f8f1df4565dff2d5fd4a83a8d55/ICE/ConfigFiles/Config_CosmicAgenda.cs) |
+| Quick-level mission data | [CosmicMissionLists.cs](https://github.com/LeontopodiumNivale14/Ices-Cosmic-Exploration/blob/6c214cc820d63f8f1df4565dff2d5fd4a83a8d55/ICE/Utilities/Cosmic_Helper/CosmicMissionLists.cs) |
+| Collectables prerequisite | [QuestCheck.cs](https://github.com/LeontopodiumNivale14/Ices-Cosmic-Exploration/blob/6c214cc820d63f8f1df4565dff2d5fd4a83a8d55/ICE/Utilities/QuestCheck.cs) |
 
 The `ICE` prefix follows ECommons' documented `EzIPC.Init` default of the
 provider plugin's internal name. The ICE provider calls `EzIPC.Init(this)` and

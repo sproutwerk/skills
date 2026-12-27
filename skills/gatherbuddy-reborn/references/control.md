@@ -1,9 +1,9 @@
 # Control and integration
 
 Source: [GatherBuddyIpc.cs](source/GatherBuddy/Plugin/GatherBuddyIpc.cs),
-[Executor.cs](https://github.com/FFXIV-CombatReborn/GatherBuddyReborn/blob/24f24fd5e91035a4c61230f6681e2ef11f085fea/GatherBuddy/Plugin/Executor.cs),
-[commands](https://github.com/FFXIV-CombatReborn/GatherBuddyReborn/blob/24f24fd5e91035a4c61230f6681e2ef11f085fea/GatherBuddy/GatherBuddy.Commands.cs),
-and [AutoGather.cs](https://github.com/FFXIV-CombatReborn/GatherBuddyReborn/blob/24f24fd5e91035a4c61230f6681e2ef11f085fea/GatherBuddy/AutoGather/AutoGather.cs).
+[Executor.cs](https://github.com/FFXIV-CombatReborn/GatherBuddyReborn/blob/3f1feee2da159b7014497d87a41cdbe0710f3029/GatherBuddy/Plugin/Executor.cs),
+[commands](https://github.com/FFXIV-CombatReborn/GatherBuddyReborn/blob/3f1feee2da159b7014497d87a41cdbe0710f3029/GatherBuddy/GatherBuddy.Commands.cs),
+and [AutoGather.cs](https://github.com/FFXIV-CombatReborn/GatherBuddyReborn/blob/3f1feee2da159b7014497d87a41cdbe0710f3029/GatherBuddy/AutoGather/AutoGather.cs).
 
 ## Public IPC version 2
 
@@ -22,11 +22,36 @@ its `void` result.
 | `GatherBuddyReborn.AutoGatherWaiting` | event `Action` | A waiting notification; can recur. |
 | `GatherBuddyReborn.AutoGatherEnabledChanged` | event `Action<bool>` | Mode-change notification. |
 
-The provider does not expose list CRUD, a selected-list ID, a progress receipt,
-or a start-list-by-name function. Use the actual list UI/import workflow, or a
-separately verified version-specific adapter. A consumer should report a missing
-capability rather than invent a gate. SND wrappers may expose only a subset;
-inspect the installed wrapper before writing Lua.
+## Automation IPC version 1
+
+Check `GatherBuddyReborn.Automation.ApiVersion` separately from `Version`.
+The [automation provider](source/GatherBuddy/Plugin/AutomationIpc.cs) also
+exposes `Automation.IsBusy` and `Automation.GetState`. The suffixes below
+share the `GatherBuddyReborn.` prefix.
+
+For a bounded run, check `AutoGather.CanGather(uint itemId)`, then call
+`AutoGather.StartList(string requestJson)` once. For example, given a
+verified gatherable item ID 5380, a request for 20 in stock is
+
+```json
+{"name":"Restock","items":[{"itemId":5380,"quantity":20}],"exclusive":true,"countRetainers":false}
+```
+
+Parse the JSON result. Check `ok` and each entry in `rejected` even on
+success. The response can already say `completed` when inventory meets
+the targets. Keep `runId` for `AutoGather.GetResult(string runId)`. Observe
+`AutoGather.GetRunStatus()` or subscribe to `AutoGather.RunFinished` for
+result JSON. `AutoGather.Stop()` affects the active IPC run without a run ID.
+Check ownership and reconcile inventory before retrying. Read the
+[run implementation](source/GatherBuddy/Plugin/AutomationIpc.AutoGather.cs)
+for temporary lists and restoration of other enabled lists.
+
+[Vendor](source/GatherBuddy/Plugin/AutomationIpc.Vendor.cs) exposes
+`Vendor.CanBuy` and a separate list lifecycle. [Vulcan](source/GatherBuddy/Plugin/AutomationIpc.Vulcan.cs)
+offers `Vulcan.GetPlan`, `StartList`, `GetStatus`, pause, resume and stop.
+Use the request type for each provider. [Crafting list edits](source/GatherBuddy/Plugin/AutomationIpc.CraftingLists.cs)
+use `Crafting.AddMaterialsToList`, `AddItemToList`, `GetListCount` and
+`DeleteList`. Check host wrappers independently before using these in Lua.
 
 ## Commands
 

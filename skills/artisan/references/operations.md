@@ -89,13 +89,13 @@ A fixed Raphael macro can lose quality when Excellent is spent on a buff and
 the following touch lands on Poor. Standard solver selection alone is not proof
 that the current stats can reach maximum quality either.
 
-In the pinned 4.0.5.27 source, Raphael has one solver flavour. Reliability uses
+In the pinned 5.0.3.0 source, Raphael has one solver flavour. Reliability uses
 both global `AllowEnsureReliability` and `EnsureReliability`, excludes expert
 recipes, changes the cache key, and adds CLI `--adversarial`. Changing solver
 selection does not enable it. There is no per-recipe temporary reliability IPC.
 The UI warns about heavy CPU/RAM use; verify a newly generated solution and keep
 a finite generation deadline because failed generation can be retried at
-`WaitStart`. See pinned [Raphael source](https://github.com/PunishXIV/Artisan/blob/071c58f48c056d7ee4b22cd9bfc96d9e645ff8a2/Artisan/CraftingLogic/Solvers/RaphaelSolver.cs).
+`WaitStart`. See pinned [Raphael source](https://github.com/PunishXIV/Artisan/blob/516afcbaa5dd7434f029cf68791183c49da6e1aa/Artisan/CraftingLogic/Solvers/RaphaelSolver.cs).
 
 Keep the requested quality contract explicit. Reconciled NQ intermediate
 materials may still be usable when the downstream recipe permits them, but

@@ -27,9 +27,9 @@
       "upstream": [
         {
           "repository": "https://github.com/PunishXIV/Artisan",
-          "revision": "071c58f48c056d7ee4b22cd9bfc96d9e645ff8a2",
-          "version": "4.0.5.27",
-          "reviewedAt": "2026-11-29",
+          "revision": "516afcbaa5dd7434f029cf68791183c49da6e1aa",
+          "version": "5.0.3.0",
+          "reviewedAt": "2026-12-26",
           "provenance": "skills/artisan/references/provenance.md"
         }
       ]
@@ -41,15 +41,15 @@
       "upstream": [
         {
           "repository": "https://github.com/PunishXIV/AutoRetainer",
-          "revision": "cc020df0efee3ea65a45117e2b89999108c702e8",
-          "version": "4.6.1.26",
-          "reviewedAt": "2026-11-13",
+          "revision": "a1665775f607b886a282d39df9b8663f0e508b4b",
+          "version": "4.6.2.30",
+          "reviewedAt": "2026-12-26",
           "provenance": "skills/autoretainer/references/provenance.md"
         },
         {
           "repository": "https://github.com/PunishXIV/AutoRetainerAPI",
-          "revision": "7ccf0f6b4c7923821a43ed1e92456c9d5d7132f2",
-          "reviewedAt": "2026-11-13",
+          "revision": "7935af4cc26f7442323c22c9650f5be9a78b16ef",
+          "reviewedAt": "2026-12-26",
           "provenance": "skills/autoretainer/references/provenance.md"
         }
       ]
@@ -61,9 +61,9 @@
       "upstream": [
         {
           "repository": "https://github.com/awgil/ffxiv_bossmod",
-          "revision": "c50e67f37aa22f86d064489913ec9887f116accf",
-          "version": "7.5.8.2",
-          "reviewedAt": "2026-11-13",
+          "revision": "9b2682e75e32faa1e7db22b41967c0a8aed8e6d2",
+          "version": "7.5.8.29",
+          "reviewedAt": "2026-12-26",
           "provenance": "skills/bossmod/references/provenance.md"
         }
       ],
@@ -80,15 +80,15 @@
       "upstream": [
         {
           "repository": "https://github.com/aers/FFXIVClientStructs",
-          "revision": "80cb4a7b7e11a6702e2eb8839afd301a918c638e",
-          "gameVersion": "2026.11.03.0000.0000",
-          "reviewedAt": "2026-11-13",
+          "revision": "996502744f041bcdef47e3b57498bca4a8fe7518",
+          "gameVersion": "2026.11.25.0000.0000",
+          "reviewedAt": "2026-12-26",
           "provenance": "skills/clientstructs/references/provenance.md"
         },
         {
           "repository": "https://github.com/NightmareXIV/ECommons",
-          "revision": "bc38dc71340fa3b266de58e3d6d876a73313b61e",
-          "reviewedAt": "2026-11-13",
+          "revision": "534c249d04c91e868351115afa7758184c8c3fdf",
+          "reviewedAt": "2026-12-26",
           "provenance": "skills/clientstructs/references/provenance.md"
         }
       ]
@@ -100,15 +100,15 @@
       "upstream": [
         {
           "repository": "https://github.com/goatcorp/Dalamud",
-          "revision": "43b34118bcf7213e575ec39517d033191b1acf17",
-          "version": "15.0.3.9",
-          "reviewedAt": "2026-11-13",
+          "revision": "c55be22c6a93166b6b234d20a465e26eb595ddf6",
+          "version": "15.0.5.0",
+          "reviewedAt": "2026-12-26",
           "provenance": "skills/dalamud/references/NOTICE.md"
         },
         {
           "repository": "https://github.com/goatcorp/dalamud-docs",
-          "revision": "3c7597d643d8a8c01ee55930303057a8ce7c6820",
-          "reviewedAt": "2026-11-13",
+          "revision": "d0367d6ca974c663af627e3fbc46aae540597813",
+          "reviewedAt": "2026-12-26",
           "provenance": "skills/dalamud/references/NOTICE.md"
         },
         {
@@ -126,15 +126,15 @@
       "upstream": [
         {
           "repository": "https://github.com/goatcorp/Dalamud",
-          "revision": "43b34118bcf7213e575ec39517d033191b1acf17",
-          "version": "15.0.3.9",
-          "reviewedAt": "2026-11-13",
+          "revision": "c55be22c6a93166b6b234d20a465e26eb595ddf6",
+          "version": "15.0.5.0",
+          "reviewedAt": "2026-12-26",
           "provenance": "skills/dalamudimgui/references/PROVENANCE.txt"
         },
         {
           "repository": "https://github.com/goatcorp/dalamud-docs",
-          "revision": "3c7597d643d8a8c01ee55930303057a8ce7c6820",
-          "reviewedAt": "2026-11-13",
+          "revision": "d0367d6ca974c663af627e3fbc46aae540597813",
+          "reviewedAt": "2026-12-26",
           "provenance": "skills/dalamudimgui/references/PROVENANCE.txt"
         }
       ]
@@ -156,9 +156,9 @@
       "upstream": [
         {
           "repository": "https://github.com/NightmareXIV/ECommons",
-          "revision": "bc38dc71340fa3b266de58e3d6d876a73313b61e",
-          "version": "3.2.1.26",
-          "reviewedAt": "2026-11-13",
+          "revision": "534c249d04c91e868351115afa7758184c8c3fdf",
+          "version": "3.2.1.31",
+          "reviewedAt": "2026-12-26",
           "provenance": "skills/ecommons/references/NOTICE.md"
         }
       ]
@@ -170,9 +170,9 @@
       "upstream": [
         {
           "repository": "https://github.com/FFXIV-CombatReborn/GatherBuddyReborn",
-          "revision": "24f24fd5e91035a4c61230f6681e2ef11f085fea",
-          "version": "7.5.8.9",
-          "reviewedAt": "2026-11-29",
+          "revision": "3f1feee2da159b7014497d87a41cdbe0710f3029",
+          "version": "7.5.8.33",
+          "reviewedAt": "2026-12-26",
           "provenance": "skills/gatherbuddy-reborn/references/provenance.md"
         }
       ]
@@ -184,9 +184,9 @@
       "upstream": [
         {
           "repository": "https://github.com/LeontopodiumNivale14/Ices-Cosmic-Exploration",
-          "revision": "cf564300b693874c04af54ff9852e3564224f670",
+          "revision": "6c214cc820d63f8f1df4565dff2d5fd4a83a8d55",
           "version": "1.0.0.7",
-          "reviewedAt": "2026-11-29",
+          "reviewedAt": "2026-12-26",
           "provenance": "skills/ice/references/provenance.md"
         }
       ]
@@ -198,14 +198,14 @@
       "upstream": [
         {
           "repository": "https://github.com/NightmareXIV/Lifestream",
-          "revision": "b36320170faafc8315f7585edb45cfbcd34e7046",
-          "reviewedAt": "2026-11-13",
+          "revision": "d4780877826ab1042f6a587f94236bbd523a7aa0",
+          "reviewedAt": "2026-12-26",
           "provenance": "skills/lifestream/references/provenance.md"
         },
         {
           "repository": "https://github.com/NightmareXIV/ECommons",
-          "revision": "958af5c7e735e1633b92070a5b67f8d6c48c30f3",
-          "reviewedAt": "2026-11-13",
+          "revision": "d3a3321508fa31fbc62b1449a8ac350c5e79d134",
+          "reviewedAt": "2026-12-26",
           "provenance": "skills/lifestream/references/provenance.md"
         }
       ]
@@ -217,8 +217,8 @@
       "upstream": [
         {
           "repository": "https://github.com/Ottermandias/Luna",
-          "revision": "52eb0fec6795b10c7e389c268486def9d18a9c36",
-          "reviewedAt": "2026-11-13",
+          "revision": "9fc2bfe6f2475376a0874e89b6e6fa45b79749c6",
+          "reviewedAt": "2026-12-26",
           "provenance": "skills/luna/references/guide.md#recent-api-changes"
         },
         {
@@ -229,8 +229,8 @@
         },
         {
           "repository": "https://github.com/Ottermandias/Luna.Targa",
-          "revision": "8f66a2d897b9c5ad9b299a86039f1bac83fe4234",
-          "reviewedAt": "2026-11-13",
+          "revision": "87c2554c19508d94fd516cebf22c01e9b059d839",
+          "reviewedAt": "2026-12-26",
           "provenance": "skills/luna/references/guide.md#recent-api-changes"
         }
       ]
@@ -255,8 +255,8 @@
       "upstream": [
         {
           "repository": "https://github.com/NightmareXIV/NightmareUI",
-          "revision": "aae510d183a6114baece32394a9359f002a33a5d",
-          "reviewedAt": "2026-11-13",
+          "revision": "4aa5db43a733caa751fb71f107e342a387ba0aaf",
+          "reviewedAt": "2026-12-26",
           "provenance": "skills/nightmareui/references/NOTICE.md"
         },
         {
@@ -319,9 +319,9 @@
       "upstream": [
         {
           "repository": "https://github.com/PunishXIV/Questionable",
-          "revision": "0a1510bd7be42f3e5063a8bccf398312d2d2f7e9",
-          "version": "15.756.3.60",
-          "reviewedAt": "2026-11-13",
+          "revision": "70bd27e2fd0b708952af5dda0c800e7731b42f59",
+          "version": "16.1.0.3",
+          "reviewedAt": "2026-12-26",
           "provenance": "skills/questionable/references/provenance.md"
         }
       ]
@@ -333,15 +333,15 @@
       "upstream": [
         {
           "repository": "https://github.com/Jaksuhn/SomethingNeedDoing",
-          "revision": "527ca83892506c74fea4d5e07b9b9436e50ef95d",
-          "version": "15.13",
-          "reviewedAt": "2026-11-13",
+          "revision": "dde8f3aa875040b8642a14fcef9c04bb910e0405",
+          "version": "15.20",
+          "reviewedAt": "2026-12-26",
           "provenance": "skills/somethingneeddoing/references/provenance.md"
         },
         {
           "repository": "https://github.com/Jaksuhn/SomethingNeedDoing.wiki",
-          "revision": "129eccefa9f1f1979569c6835aeee9b4a6700089",
-          "reviewedAt": "2026-11-13",
+          "revision": "92845ff05ea0e4825c58a195521f10da7c739edb",
+          "reviewedAt": "2026-12-26",
           "provenance": "skills/somethingneeddoing/references/provenance.md"
         }
       ]
@@ -353,9 +353,9 @@
       "upstream": [
         {
           "repository": "https://github.com/PunishXIV/Splatoon",
-          "revision": "f396ef6c74da85ad5d4d7e1e5ed9401f666bb8e4",
-          "version": "3.9.2.32",
-          "reviewedAt": "2026-11-13",
+          "revision": "f1b2d94cd41fb49b9745f1c461a414162b5edbdf",
+          "version": "3.9.2.34",
+          "reviewedAt": "2026-12-26",
           "provenance": "skills/splatoonpresets/references/provenance.md"
         }
       ]
@@ -367,21 +367,21 @@
       "upstream": [
         {
           "repository": "https://github.com/PunishXIV/Splatoon",
-          "revision": "f396ef6c74da85ad5d4d7e1e5ed9401f666bb8e4",
-          "version": "3.9.2.32",
-          "reviewedAt": "2026-11-13",
+          "revision": "f1b2d94cd41fb49b9745f1c461a414162b5edbdf",
+          "version": "3.9.2.34",
+          "reviewedAt": "2026-12-26",
           "provenance": "skills/splatoonscripts/references/provenance.md"
         },
         {
           "repository": "https://github.com/NightmareXIV/ECommons",
-          "revision": "bc38dc71340fa3b266de58e3d6d876a73313b61e",
-          "reviewedAt": "2026-11-13",
+          "revision": "534c249d04c91e868351115afa7758184c8c3fdf",
+          "reviewedAt": "2026-12-26",
           "provenance": "skills/splatoonscripts/references/provenance.md"
         },
         {
           "repository": "https://github.com/NightmareXIV/Lifestream",
-          "revision": "b36320170faafc8315f7585edb45cfbcd34e7046",
-          "reviewedAt": "2026-11-13",
+          "revision": "d4780877826ab1042f6a587f94236bbd523a7aa0",
+          "reviewedAt": "2026-12-26",
           "provenance": "skills/splatoonscripts/references/provenance.md"
         }
       ]
@@ -412,9 +412,9 @@
       "upstream": [
         {
           "repository": "https://github.com/PunishXIV/WrathCombo",
-          "revision": "a457838183c3cf5a1065ccbd3d70afd1851b3372",
-          "version": "1.0.4.27",
-          "reviewedAt": "2026-11-13",
+          "revision": "e34e8b848978e91851ecb1bead9d9c1928e883bd",
+          "version": "1.0.4.29",
+          "reviewedAt": "2026-12-26",
           "provenance": "skills/wrathcombo/references/provenance.md"
         },
         {
@@ -438,8 +438,8 @@
       "upstream": [
         {
           "repository": "https://github.com/xivdev/EXDSchema",
-          "revision": "a1e24a0c72058353f30f23beb996792cdb926868",
-          "reviewedAt": "2026-11-13",
+          "revision": "00ed5ae355524b92a2e05a7ccfc3b5b7b5b9f195",
+          "reviewedAt": "2026-12-26",
           "provenance": "skills/xivapi/references/provenance.md"
         },
         {

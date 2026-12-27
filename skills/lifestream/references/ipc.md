@@ -167,15 +167,20 @@ binding receives it before matching on it.
 
 | Gate | Signature | Busy check | What it does |
 | --- | --- | --- | --- |
+| `FindCustomAliasByCommand` | `CustomAlias? (string command)` | none | Returns the first enabled alias matching the command exactly, or null. |
 | `EnqueueCustomAlias` | `void EnqueueCustomAlias(CustomAlias alias, bool force, int? inclusiveStart, int? inclusiveEnd)` | `Utils.IsBusy()` unless `force` | `alias.Enqueue(force, inclusiveStart, inclusiveEnd, bypassCheck: true)`. The IPC path bypasses each command's `CanExecute` unlock checks. A refusal prints "Lifestream is busy!" and returns. |
 | `EnqueueCustomAliasFromString` | `void EnqueueCustomAliasFromString(string aliasString, bool force, int? inclusiveStart, int? inclusiveEnd)` | same | `JsonConvert.DeserializeObject<CustomAlias>`; a null result throws `NullReferenceException`. Despite the parameter name, the second index is used as an exclusive end (`cmds.Take(exclusiveEnd - inclusiveStart)`). |
 
 `CustomAliasKind` values, by JSON number:
-`Teleport_to_Aetheryte 0, Move_to_point 1, Navmesh_to_point 2, Change_world 3, Use_Aethernet 4, Circular_movement 5, Interact 6, Mount_Up 7, Select_Yes 8, Select_List_Option 9, Confirm_Contents_Finder 10, Wait_for_Transition 11, Return_to_Home_World 12, Close_UI 13`
+`Teleport_to_Aetheryte 0, Move_to_point 1, Navmesh_to_point 2, Change_world 3, Use_Aethernet 4, Circular_movement 5, Interact 6, Mount_Up 7, Select_Yes 8, Select_List_Option 9, Confirm_Contents_Finder 10, Wait_for_Transition 11, Return_to_Home_World 12, Close_UI 13, Go_to_House 14, Go_to_Apartment 15, Use_Return 16, Wait 17, Use_Plugin_Command 18, Send_Message 19`
 ([source](source/Lifestream/Lifestream/Data/CustomAliasKind.cs)). The
 shipped [StaticAlias](source/Lifestream/Lifestream/Data/StaticAlias.cs) JSON
 strings are working examples of the format; the `splatoonscripts` skill
 documents the schema field by field.
+
+Inspect `ChatCommand` before executing an alias. Kind 18 passes it to the
+plugin command manager. Kind 19 submits it through game chat. Avoid executing
+untrusted alias imports, especially during parsing or preview.
 
 ## Event
 

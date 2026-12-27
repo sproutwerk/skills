@@ -5,7 +5,7 @@ copyright 2026 sproutwerk.
 
 The files under `references/source/` are unchanged selections from
 [awgil/ffxiv_bossmod](https://github.com/awgil/ffxiv_bossmod) at
-`c50e67f37aa22f86d064489913ec9887f116accf`. They retain upstream comments and
+`9b2682e75e32faa1e7db22b41967c0a8aed8e6d2`. They retain upstream comments and
 contributor credits. The upstream BSD 3-Clause license names copyright
 2022-2024 Andrew Gilewsky; its unchanged text is included in
 [LICENSES/BossMod-BSD-3-Clause.txt](LICENSES/BossMod-BSD-3-Clause.txt).

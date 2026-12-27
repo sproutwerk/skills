@@ -63,7 +63,7 @@ public static unsafe class NeoTasks
         }, $"ApproachObjectViaAutomove({getObjectFunc()}, {distance})", configuration);
     }
 
-    public static TaskManagerTask InteractWithObject(Func<IGameObject> getObjectFunc, bool checkLos = false, TaskManagerConfiguration? configuration = null)
+    public static TaskManagerTask InteractWithObject(Func<IGameObject?> getObjectFunc, bool checkLos = false, TaskManagerConfiguration? configuration = null)
     {
         return new(() =>
         {
@@ -90,6 +90,31 @@ public static unsafe class NeoTasks
             }
             return false;
         }, $"InteractWithObject({getObjectFunc()}, {checkLos})", configuration);
+    }
+
+    public static TaskManagerTask TargetObject(Func<IGameObject?> getObjectFunc, TaskManagerConfiguration? configuration = null)
+    {
+        return new(() =>
+        {
+            var obj = getObjectFunc();
+            if(obj == null) return false;
+            if(obj.IsTargetable && !Player.IsAnimationLocked && Player.Interactable)
+            {
+                if(obj.IsTarget())
+                {
+                    return true;
+                }
+                else
+                {
+                    if(EzThrottler.Throttle("TaskFunction.SetTarget", 200))
+                    {
+                        Svc.Targets.Target = obj;
+                        return false;
+                    }
+                }
+            }
+            return false;
+        }, $"TargetObject({getObjectFunc()})", configuration);
     }
 
     public static TaskManagerTask WaitForScreenAndPlayer(TaskManagerConfiguration? configuration = null)

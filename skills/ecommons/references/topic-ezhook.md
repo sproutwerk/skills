@@ -2,7 +2,7 @@
 
 Covers: `ECommons.EzHookManager`, the lazy, auto-disposed wrapper around Dalamud hooks, its
 attribute-driven initializer, the delegate helper and the byte patcher. Verified against ECommons
-`bc38dc7` (2026-11-08, v3.2.1.26, Dalamud API 15); nothing here was compiled. Paths are relative
+`534c249` (2026-12-26, v3.2.1.31, Dalamud API 15); nothing here was compiled. Paths are relative
 to the skill root.
 
 ```csharp

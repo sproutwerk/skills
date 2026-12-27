@@ -6,7 +6,11 @@ license: "MIT; bundled upstream files retain their own licenses, listed in refer
 
 # NightmareUI and NightmareUI.OtterGuiWrapper
 
-The bundle pins NightmareUI `aae510d` and NightmareUI.OtterGuiWrapper `371b1f9`, both still the head of upstream `main` on 2026-11-13. Their consumers use ECommons and stock Dalamud bindings; the tree-selector wrapper also depends on the Limiana OtterGui fork. Upstream's internal-use notice describes API stability, so match the consumer's pinned revision.
+The bundle pins NightmareUI `4aa5db4` and NightmareUI.OtterGuiWrapper `371b1f9`, both still the head of upstream `main` on 2026-12-26. Their consumers use ECommons and stock Dalamud bindings; the tree-selector wrapper also depends on the Limiana OtterGui fork. Upstream's internal-use notice describes API stability, so match the consumer's pinned revision.
+
+`WorldSelector` now calls `ExcelWorldHelper.GetVisualPublicWorlds(uint)`.
+If that method is missing, compare the ECommons version with the project's
+NightmareUI pin. The wrapper did not change in this refresh.
 
 ## Workflow
 

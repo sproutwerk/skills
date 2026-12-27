@@ -6,9 +6,9 @@ license: "MIT; bundled upstream files retain their own licenses, listed in refer
 
 # ECommons
 
-The bundled ECommons snapshot is `master` at `bc38dc7` (2026-11-08), version `3.2.1.26`, checked against Dalamud API 15. Match the user's package or submodule pin before copying a signature. The API/version mapping in the guide is inferred from packages and target frameworks, not an upstream compatibility guarantee.
+The bundled ECommons snapshot is `master` at `534c249` (2026-12-26), version `3.2.1.31`, checked against Dalamud API 15. Match the user's package or submodule pin before copying a signature. The API/version mapping in the guide is inferred from packages and target frameworks, not an upstream compatibility guarantee.
 
-The NuGet package `3.2.1.26` was built from the earlier commit `26d30b9` and lacks a few members the mirror has; [setup](references/topic-setup.md#package-and-master-differences) lists them. For a plugin on `3.2.1.22` or older, read the [changes since 3.2.1.21](references/guide.md#changes-since-32121) before using TaskManager stacks, UI click helpers, or `EnumCombo`. Resolve members missing from the mirror against the project's exact ECommons commit.
+NuGet `3.2.1.31` comes from `19c57db`. See [setup](references/topic-setup.md#package-and-master-differences) for the two changes on `master`. For a plugin on `3.2.1.22` or older, read the [changes since 3.2.1.21](references/guide.md#changes-since-32121) before using TaskManager stacks, UI click helpers, or `EnumCombo`. Resolve members missing from the mirror against the project's exact ECommons commit.
 
 ## Workflow
 

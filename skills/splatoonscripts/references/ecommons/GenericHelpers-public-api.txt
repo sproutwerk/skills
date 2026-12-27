@@ -1,5 +1,9 @@
 public static unsafe partial class GenericHelpers
     public static string GetTemporaryId() => $"{UidPrefix}{UidCnt++:X}";
+    public static bool IsNextToMarketboard(out IGameObject marketBoard)
+    public static bool ContainsByText(this string haystack, string needle, bool ignoreCase = true)
+    public static bool EqualsByText(this string haystack, string needle, bool ignoreCase = true)
+    public static string KeepLettersAndDigits(this string text)
     public static T Run<T>(Func<T> func)
     public static void Run(System.Action action)
     public static bool NextBool(this Random random)

@@ -1,6 +1,6 @@
 # Source pins and verification
 
-Reviewed on 2026-11-13. Upstream can change multiple times daily, including
+Reviewed on 2026-12-26. Upstream can change multiple times daily, including
 breaking API changes. These snapshots inevitably lag; they do not promise exact
 parity with an installed build and are not continuously synchronized. Use this
 skill to understand the integration architecture and locate contracts quickly,
@@ -10,7 +10,7 @@ then verify the files below against the target version.
 
 | Project | Revision | Metadata |
 | --- | --- | --- |
-| [WrathCombo](https://github.com/PunishXIV/WrathCombo/tree/a457838183c3cf5a1065ccbd3d70afd1851b3372) | `a457838183c3cf5a1065ccbd3d70afd1851b3372` | `main` head; project version `1.0.4.27`, six commits after tag `1.0.4.27`; Dalamud API 15 |
+| [WrathCombo](https://github.com/PunishXIV/WrathCombo/tree/e34e8b848978e91851ecb1bead9d9c1928e883bd) | `e34e8b848978e91851ecb1bead9d9c1928e883bd` | `main` head; project version `1.0.4.29`, tagged `1.0.4.29`; Dalamud API 15 |
 | [WrathCombo.API](https://github.com/PunishXIV/WrathCombo.API/tree/b40c88cea6e6b62981d9822637a74fd50ed9c44b) | `b40c88cea6e6b62981d9822637a74fd50ed9c44b` | Package `0.5.8` (tag `v0.5.8`, also the `main` head), selected by plugin gitlink |
 | [XIVComboPlugin](https://github.com/MKhayle/XIVComboPlugin/tree/a8797120a65354f44433d9d91287c4bc06dab28f) | `a8797120a65354f44433d9d91287c4bc06dab28f` | `master` head; license/README context only; not a claimed ancestor pin |
 
@@ -25,7 +25,7 @@ The three actual gitlinks in the plugin tree are:
 | Path | Revision |
 | --- | --- |
 | `WrathCombo.API` | `b40c88cea6e6b62981d9822637a74fd50ed9c44b` |
-| `ECommons` | `26d30b9ec14c3d3c18e335a9e4c7a5421dd134db` |
+| `ECommons` | `7dcac4ac5df05ce90a470279e66dd94657266811` |
 | `PunishLib` | `96c0cefa8ebf948b3d3d71d85994c61dc8430b5c` |
 
 `.gitmodules` also contains ClientStructs entries, but this tree has no
@@ -57,8 +57,8 @@ a matching symbol alone does not establish a supported or effective operation.
 | Job changes, initialization, disposal | [WrathCombo.cs](source/WrathCombo/WrathCombo/WrathCombo.cs) |
 | API migration history | [Docs/Changes.md](source/WrathCombo.API/Docs/Changes.md) |
 
-The upstream [IPC guide at this pin](https://github.com/PunishXIV/WrathCombo/blob/a457838183c3cf5a1065ccbd3d70afd1851b3372/docs/IPC.md)
-and [older consumer example](https://github.com/PunishXIV/WrathCombo/blob/a457838183c3cf5a1065ccbd3d70afd1851b3372/docs/IPCExample.cs)
+The upstream [IPC guide at this pin](https://github.com/PunishXIV/WrathCombo/blob/e34e8b848978e91851ecb1bead9d9c1928e883bd/docs/IPC.md)
+and [older consumer example](https://github.com/PunishXIV/WrathCombo/blob/e34e8b848978e91851ecb1bead9d9c1928e883bd/docs/IPCExample.cs)
 were also inspected. Their signatures, enum lists, cleanup advice, and comments
 can lag the implementation. The older example omits some result handling and
 callback invalidation; use the authored lifecycle example with the provider
@@ -88,7 +88,7 @@ Upstream README links retain their original paths and may refer to files outside
 this selected mirror; follow their pinned upstream repository for those targets.
 All authored skill links resolve within the installed skill or to explicit URLs.
 
-At the 2026-11-13 review, every copied file was compared with its Git object at
+At the 2026-12-26 review, every copied file was compared with its Git object at
 the recorded revision, and authored links and anchors were checked. The consumer
 example was reviewed against source but not compiled or tested in game. Nothing
 was built and no live game actions were run, so there is no runtime guarantee.

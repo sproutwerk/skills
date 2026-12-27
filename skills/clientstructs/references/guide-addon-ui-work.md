@@ -51,7 +51,7 @@ if (node->Type == NodeType.Text) node->GetAsAtkTextNode()->NodeText.ToString();
 if ((ushort)node->Type >= 1000) { var comp = node->GetAsAtkComponentNode()->Component; comp->GetTextNodeById(3); comp->OwnerNode; comp->UldManager; comp->GetComponentType(); }
 ```
 
-Crossing to and from Dalamud (verified against Dalamud `43b3411`; details in
+Crossing to and from Dalamud (verified against Dalamud `c55be22`; details in
 the `dalamud` skill):
 
 - Dalamud hands out wrapper structs, not CS pointers: `AtkUnitBasePtr`,

@@ -12,8 +12,8 @@ This skill tracks:
 | `Limiana/OtterGui` branch `main` (**the tree documented here**) | commit `a08fda6` (2026-05-30); `OtterGui.csproj` `Sdk="Dalamud.NET.Sdk/14.0.1"`, `TargetFramework net10.0-windows7.0` |
 | `Ottermandias/OtterGui` branch `main` (upstream, compared against) | commit `79771ee` (2026-04-29); `Sdk="Dalamud.NET.Sdk/15.0.0"` |
 | `Ottermandias/OtterGuiInternal` (submodule of both) | fork pins `49631aa` (2025-08-07); upstream pins `fb9de85` (2026-02-24) |
-| Artisan's OtterGui gitlink | `32c4454` (2026-09-01), head of `Taurenkey/OtterGui` branch `woops`, **not** on any branch of the Limiana fork |
-| `PunishXIV/Artisan` `main` | `c8ee6e0` (2026-11-10), `DalamudApiLevel` 15 |
+| Artisan `c8ee6e0` OtterGui gitlink | `32c4454` (2026-09-01), head of `Taurenkey/OtterGui` branch `woops`, **not** on any branch of the Limiana fork |
+| Historical `PunishXIV/Artisan` consumer | `c8ee6e0` (2026-11-10), `DalamudApiLevel` 15 |
 | `PunishXIV/AutoRetainer` `master` | `cc020df` (2026-08-28), `DalamudApiLevel` 15, pins OtterGui `a08fda6` |
 | `NightmareXIV/NightmareUI.OtterGuiWrapper` | `371b1f9` (2026-05-30) |
 | `goatcorp/Dalamud` (for the ImRaii comparison) | `43b3411` (2026-11-10), version 15.0.3.9, API 15 |

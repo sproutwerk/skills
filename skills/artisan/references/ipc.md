@@ -17,7 +17,7 @@ placeholder result type for these actions.
 | `SetEnduranceStatus` | `(bool enabled) → void` | Toggles Endurance. Enabling requires a selected recipe; does not by itself set a count or prove successful startup. |
 | `IsListRunning` | `() → bool` | The list's `Processing` flag, including a paused list. |
 | `IsListPaused` | `() → bool` | Processing and paused. |
-| `SetListPause` | `(bool paused) → void` | In this pin, writes only when `IsListPaused()` is already true. It can unpause; it cannot initiate a pause. |
+| `SetListPause` | `(bool paused) → void` | Writes the pause flag while `CraftingListUI.Processing` is true. This can initiate or release a pause. |
 | `GetStopRequest` | `() → bool` | The external stop-request flag; this is not a settled-craft acknowledgement. |
 | `SetStopRequest` | `(bool stop) → void` | Calls stop or resume behavior described below. |
 | `IsBusy` | `() → bool` | True for Endurance, a processing list, queued TM/CTM tasks, or a crafting state other than IdleNormal/IdleBetween. |

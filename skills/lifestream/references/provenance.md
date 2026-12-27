@@ -1,82 +1,29 @@
 # Source pins and navigation
 
-Reviewed on 2026-11-13. These pins identify the evidence inspected; they do
+Source reviewed on 2026-12-26. These pins identify the evidence inspected; they do
 not establish exact parity with a user's build. Use the architectural
 guidance to locate the contract, then recheck the target revision before
 depending on a gate, signature or side effect.
 
 | Source | Revision | Role |
 | --- | --- | --- |
-| [NightmareXIV/Lifestream](https://github.com/NightmareXIV/Lifestream/tree/b36320170faafc8315f7585edb45cfbcd34e7046) | `b36320170faafc8315f7585edb45cfbcd34e7046` | Head of `main` on 2026-11-13; tags `2.6.0.8` to `2.6.0.13`; main source snapshot |
-| [NightmareXIV/ECommons](https://github.com/NightmareXIV/ECommons/tree/958af5c7e735e1633b92070a5b67f8d6c48c30f3) | `958af5c7e735e1633b92070a5b67f8d6c48c30f3` | Plugin's ECommons gitlink; `ErrorCode` and EzIPC registration inspected |
-| [NightmareXIV/ECommons.IPC](https://github.com/NightmareXIV/ECommons.IPC/tree/43bbc79935a2454015f9b828452f4ef1e8c51fd7) | `43bbc79935a2454015f9b828452f4ef1e8c51fd7` | Plugin's gitlink; inspected, no source copied |
-| Lifestream `ef759e9d3c3cd989b4af569c3f770ee9ba060922` | tags `2.6.0.4` to `2.6.0.7` | Previous commit on `main`; compared, no source copied |
+| [NightmareXIV/Lifestream](https://github.com/NightmareXIV/Lifestream/tree/d4780877826ab1042f6a587f94236bbd523a7aa0) | `d4780877826ab1042f6a587f94236bbd523a7aa0` | Public `main` at tag `2.6.2.2` |
+| [NightmareXIV/ECommons](https://github.com/NightmareXIV/ECommons/tree/d3a3321508fa31fbc62b1449a8ac350c5e79d134) | `d3a3321508fa31fbc62b1449a8ac350c5e79d134` | Plugin's ECommons gitlink; `ErrorCode` and EzIPC registration inspected |
+| [NightmareXIV/ECommons.IPC](https://github.com/NightmareXIV/ECommons.IPC/tree/b72332026c50ea6241f40565a908a3e04a7b9831) | `b72332026c50ea6241f40565a908a3e04a7b9831` | Plugin's gitlink; inspected, no source copied |
+| Lifestream `ef759e9d3c3cd989b4af569c3f770ee9ba060922` | tags `2.6.0.4` to `2.6.0.7` | Earlier commit on `main`; compared, no source copied |
 
-ECommons `main` was at `bc38dc71340fa3b266de58e3d6d876a73313b61e` on
-2026-11-13, 63 commits past the gitlink. `ECommons/ErrorCode.cs` and
-`LICENSE.md` are unchanged between the two. The gitlink stays the pin because
-it is what this Lifestream commit builds against.
+The ECommons snapshot follows the plugin's gitlink.
 
 ## Version mapping and the release gap
 
-The repository's [Lifestream.csproj](source/Lifestream/Lifestream/Lifestream.csproj)
-says `<Version>2.5.4.18</Version>` at every commit from 2026-08-31 to the
-inspected head, so the csproj does not identify a release. Release versions
-come from Git tags and are stamped into the build: the `latest.zip` asset of
-each release carries a `Lifestream.json` with the matching `AssemblyVersion`
-and `DalamudApiLevel` 15.
+The project file says `2.6.0.13`. Tags including `2.6.1.0`, `2.6.2.0`
+and `2.6.2.2` all point at the same November 18 source revision.
+`FindCustomAliasByCommand` is present here. A release number alone cannot
+establish which gates an installed binary exposes.
 
-Tags do not identify the released source either. `main` has not moved since
-`b36320170faafc8315f7585edb45cfbcd34e7046` ("Update Metadata", 2026-10-16),
-and the six tags `2.6.0.8` through `2.6.0.13` (releases dated 2026-10-19 to
-2026-11-10) all point at it. The release binaries name other commits in
-their informational version strings:
-
-| Release | String in `Lifestream.dll` | In the public repository |
-| --- | --- | --- |
-| `2.6.0.8` | `2.6.0.8+2dcf9668d4548290a06dd482ae8dcbbb7aeb98be` | no |
-| `2.6.0.13` | `2.6.0.13+57ffc9c8d9b754db79ab98144746ca46b82a9b9c` | no |
-
-Neither hash resolves through the GitHub API or exists in a full clone, so
-the releases were built from commits that have not been pushed. Comparing
-the strings in the two binaries shows `2.6.0.13` contains code this snapshot
-lacks:
-
-- a `Lifestream.Tasks.CosmicExploration` namespace with `TaskTravelToPlanet`,
-  a `WKSPlanetSelect` addon name, `planet` and `cosmicplanet` strings and
-  two "Cosmic Exploration Planet Badge" settings (the public source has only
-  the `/li cosmic` alias);
-- built-in alias JSON named `Crucible` (alias `crucible`) and
-  `keyboard brawler` (alias `keyboard`), and an `"Alias":"mb"` value on
-  `mbShortcut`; the pinned `StaticAlias.cs` has neither alias and no `Alias`
-  value on `mbShortcut`;
-- `TaskTpAndGoToWard.Enqueue` with a nullable plot and an extra
-  `aetherytePartial` string parameter, plus `TryParseWard` and two address
-  patterns that end at the ward number or at a trailing non-numeric word.
-
-The `2.6.0.8` binary differs from the pin in the other direction too. It
-holds the `Crucible` alias, and it has localized menu-text literals where
-the pinned source already uses `GameText` and `GameTextPattern` (merged on
-`main` in September). So the release line is not the public branch plus a
-few commits; the two have diverged.
-
-All 62 `[EzIPC]` method names in the pinned
-[IPCProvider.cs](source/Lifestream/Lifestream/IPC/IPCProvider.cs) still occur
-in the `2.6.0.13` binary's metadata strings. That is a name check only. The
-binary was not decompiled, so parameter lists, return types, busy checks and
-any gate added after the pin are unverified, and the `/li` grammar in
-[commands](commands.md) omits whatever the unpublished commits added. Treat
-this skill as a description of the public source, and probe the installed
-plugin (`HasFunction`/`HasAction`, a caught first call) before relying on a
-gate.
-
-Tags `2.6.0.4` through `2.6.0.7` point at `ef759e9`. `git log
-ef759e9..b363201` contains one commit, and `git diff` between them touches
-only `CONTRIBUTING.md`; every C# file, including `IPC/IPCProvider.cs`
-(SHA-256 `71580c12c025621a5473ae13854316230c00c8eae45f6772df532694f670666c`),
-is byte-identical at both. A second remote branch, `tw13`
-(`5267764ac2b78aca5870ede33d8dc9903ca3ff38`, 2026-07-31), is older than the
-pin and was not reviewed.
+The November 13 binary comparison below concerns the earlier public tree
+`b36320170faafc8315f7585edb45cfbcd34e7046`. Treat its findings about
+missing features and testing channels as historical.
 
 ## Release notes, 2.6.0.9 to 2.6.0.13
 
@@ -147,8 +94,8 @@ references; `DalamudPackager 2.1.13` and `NotificationMasterAPI 1.0.0.1` are
 NuGet packages. The [manifest](source/Lifestream/Lifestream/Lifestream.json)
 declares `DalamudApiLevel` 15 and no version (the build adds it). The
 [.gitmodules](source/Lifestream/.gitmodules) file lists eight submodules; the
-gitlinks at the pin are ECommons `958af5c7e735e1633b92070a5b67f8d6c48c30f3`,
-ECommons.IPC `43bbc79935a2454015f9b828452f4ef1e8c51fd7`, AutoRetainerAPI
+gitlinks at the pin are ECommons `d3a3321508fa31fbc62b1449a8ac350c5e79d134`,
+ECommons.IPC `b72332026c50ea6241f40565a908a3e04a7b9831`, AutoRetainerAPI
 `7ccf0f6b4c7923821a43ed1e92456c9d5d7132f2`, ClickLib
 `a5f5809dfcc628a92e19b35cb2534efca9075aad`, FFXIVClientStructs (Limiana fork)
 `0769d1f180f859688f47a7a99610e9ce10da946c`, NightmareUI

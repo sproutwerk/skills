@@ -2,7 +2,7 @@
 
 Covers: how ECommons is distributed (NuGet and git submodule), how real plugins reference it, how
 versions couple to the Dalamud API level, and exactly what `ECommonsMain.Init` and
-`ECommonsMain.Dispose` do. Verified against ECommons `bc38dc7` (2026-11-08, v3.2.1.26, Dalamud
+`ECommonsMain.Dispose` do. Verified against ECommons `534c249` (2026-12-26, v3.2.1.31, Dalamud
 API 15); nothing here was compiled. Paths are relative to the skill root.
 
 Sources: `references/ecommons/ECommons/ECommonsMain.cs`, `references/ecommons/ECommons/Module.cs`,
@@ -15,21 +15,21 @@ Two channels, both built from the same `master` branch of `NightmareXIV/ECommons
 
 ### NuGet
 
-| Package | Latest (2026-11-13) | What it is |
+| Package | Version checked | What it is |
 |---|---|---|
-| `ECommons` | 3.2.1.26, published 2026-10-14T23:21Z | the library; 140 versions on nuget.org |
+| `ECommons` | 3.2.1.31 | the library |
 | `ECommons.IPC` | 1.0.0.24 | separate repo `NightmareXIV/ECommons.IPC`; depends on `ECommons >= 3.2.0.11`. Typed IPC clients for NightmareXIV plugins *(contents unverified, not cloned)* |
 | `FFXIVOcelot.ECommons` | 2.0.1 | third-party package by another author, not the library. Do not use it by mistake |
 
-Facts about the `ECommons` package, from the nuspec and the nupkg listing of 3.2.1.26:
+Facts about the `ECommons` package, from the nuspec and the nupkg listing of 3.2.1.31:
 
 - Contents are `lib/net10.0-windows7.0/ECommons.dll` and `ECommons.xml` (XML docs). Nothing else.
 - The dependency group is empty. Dalamud, FFXIVClientStructs, Lumina and the ImGui bindings are
   referenced by the library as `Private=False` hint-path references into the Dalamud dev folder, so
   the DLL binds to whatever Dalamud the game loads at runtime.
-- The nuspec `repository` element carries the commit it was built from. For 3.2.1.26 that is
-  `26d30b9ec14c3d3c18e335a9e4c7a5421dd134db` (2026-10-15). This skill is pinned to the later
-  `master` commit `bc38dc7`, which still declares `BaseVersion 3.2.1.26`. See
+- The nuspec `repository` element carries the commit it was built from. For 3.2.1.31 that is
+  `19c57dbe69e6a578a2f9947163bcca6fb5d1772f`. This skill is pinned to the later
+  `master` commit `534c249`, which still declares `BaseVersion 3.2.1.31`. See
   [package and `master` differences](#package-and-master-differences).
 - Publishing is automatic: `.github/workflows/CompileAndPublish.yml` runs on every push to
   `master` that touches `ECommons/ECommons.csproj` (that is, on every `BaseVersion` bump) and on
@@ -48,7 +48,7 @@ does not state it anywhere:
 | 3.0.0.9-api13 to 3.0.0.18-api13 | net9.0-windows7.0 | 2025-08 | 13 (prerelease) |
 | 3.0.1 to 3.0.1.32 | net9.0-windows7.0 | 2025-08-07 to 2025-12-05 | 13 |
 | 3.1.0 to 3.1.0.34 | net10.0-windows7.0 | 2025-12 to 2026-04-21 | 14 |
-| 3.2.0 to 3.2.1.26 | net10.0-windows7.0 | 2026-04-28 onwards | 15 |
+| 3.2.0 to 3.2.1.31 | net10.0-windows7.0 | 2026-04-28 onwards | 15 |
 
 There is no compatibility shim between lines. A plugin built for API 15 needs a 3.2.x package; an
 older package fails at load or at the first call into a changed Dalamud or ClientStructs member.
@@ -60,22 +60,16 @@ examples the README calls out).
 
 A version number does not identify one source tree. Commits pushed after a `BaseVersion` bump
 stay unpublished until the next bump, so a submodule on `master` can be ahead of the package with
-the same version. At this pin, `master` (`bc38dc7`) differs from the 3.2.1.26 package (`26d30b9`)
-in three files:
+the same version. Compared with NuGet `3.2.1.31` (`19c57db`), `534c249` has two changes.
 
-- `GenericHelpers.AnyNull(params object[])` is gone. `master` has `ContainsNull<T>(params T[])`
-  and `ContainsNull<T>(this IEnumerable<T>)` instead. The package has `AnyNull` and no
-  `ContainsNull`.
-- `FirstOrAdd<T>(this IList<T>, Func<T> generator = null)` exists only on `master`, and
-  `CircularSelect` returns `default` for an empty list or array there instead of throwing.
-- `AddonMaster.Gathering.GatheredItem` has `IsHidden`, `IsRare` and `GatherAmount` only on
-  `master`.
-- The `Struct()`, `Character()`, `GameObject()` and `IGameObject()` pointer extensions in
-  `CharacterFunctions` use `chr?.Address` on `master`, so a null receiver yields a null pointer
-  instead of a `NullReferenceException`.
+- `AddOrUpdate<Key, Value>(this IDictionary<Key, Value> dictionary, Key key, Value value)`
+  returns false if the existing value compares equal. It returns true after inserting or replacing a value.
+- `ExcelWorldHelper` excludes the reserved CN world row 1200 from the public world check.
 
-The bundled mirror and indexes describe `master`. For a plugin on the NuGet package, treat those
-members as absent.
+The package already includes `GetVisualPublicWorlds`, `Player.MaxLevel` and
+`NeoTasks.TargetObject`. When moving from `3.2.1.26`, replace `AnyNull` with
+`ContainsNull`. The newer package also has `FirstOrAdd`, handles empty `CircularSelect`
+inputs and exposes `IsHidden`, `IsRare` and `GatherAmount` on `GatheredItem`.
 
 ### Git submodule
 
@@ -111,7 +105,7 @@ README and licence). Things to know about building it as a project:
 
 ### What consumers actually do
 
-From the clones used for this skill (2026-11-13):
+From the clones used for this skill (2026-12-26):
 
 | Plugin | Reference | Evidence |
 |---|---|---|

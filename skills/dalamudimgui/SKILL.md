@@ -2,7 +2,8 @@
 name: dalamudimgui
 description: "Build FFXIV Dalamud plugin windows, migrate ImGuiNET code, manage drawing lifetimes, and debug ImGui interfaces. Use with Dalamud.Bindings.ImGui, API 13+ migration, ImU8String overloads, WindowSystem, Window, ImRaii scopes, fonts, textures, tables and clipping, SeString rendering, notifications, drag-drop, file dialogs, ImPlot, or ImGuizmo. Covers the stock Dalamud UI layer; Luna and ImSharp use a separate API."
 license: "MIT; bundled upstream files retain their own licenses, listed in references/NOTICE.md."
-compatibility: "Pinned reference: Dalamud 43b3411 (2026-11-10, released as 15.0.4.0), API 15, .NET 10, C# 14, Dear ImGui 1.88 docking. Match the target SDK and binding generation before copying signatures."
+metadata:
+  compatibility: "Pinned reference: Dalamud c55be22 (2026-12-27, master 15.0.5.0), API 15, .NET 10, C# 14, Dear ImGui 1.88 docking. Match the target SDK and binding generation before copying signatures."
 ---
 
 # Dalamud ImGui

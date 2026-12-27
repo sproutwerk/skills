@@ -1,9 +1,23 @@
 # IPC and commands
 
 Source: `ICE/IPC/IceCosmicExplorationIPC.cs` and `ICE/ICE.cs` at the
-[pinned revision](provenance.md). The installed 1.0.0.7 DLL's provider methods were
-inspected and matched this surface. No calls were executed for this review.
+[pinned revision](provenance.md). The November DLL check predates the relic-run gates.
 ECommons registers the provider under the plugin's internal name, `ICE`.
+
+## Relic runs
+
+`ICE.ApiVersion()` returns 1 for this interface. The project still declares
+1.0.0.7, so probe the gates even when the installed version looks right.
+On the framework thread call `ICE.StartRelicRun(uint job, int targetStage,
+uint battleJob)` once. ICE must be idle in a Cosmic zone on the requested
+job (8 through 18), with loaded tool research, a higher stage available in
+that zone and a battle-job gearset for the turn-in swap.
+
+Read `ICE.RelicRunStatus()` on refusal and during the run. Expect `Idle`,
+`Running`, `Done` or `Stopped: reason`. Bound the wait and verify the stage.
+`ICE.StopRelicRun()` only stops relic runs started through this interface.
+It has no caller ID. Coordinate ownership before stopping. The run leaves
+the saved agenda intact.
 
 ## Provider surface
 

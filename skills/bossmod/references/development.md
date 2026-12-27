@@ -2,7 +2,7 @@
 
 ## Build the target project
 
-The snapshot records version `7.5.8.2` (set once in `Common.targets` for all
+The snapshot records version `7.5.8.29` (set once in `Common.targets` for all
 projects), `Dalamud.NET.Sdk/15.0.0`, and
 .NET SDK selection `10.0.0` with `latestFeature` roll-forward. Resolve the
 installed SDK's target framework and libraries from the target checkout.

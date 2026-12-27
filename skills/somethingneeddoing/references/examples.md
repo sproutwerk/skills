@@ -1,7 +1,7 @@
 # Example scripts
 
-Four complete scripts written against SomethingNeedDoing `v15.13`
-(`527ca83892506c74fea4d5e07b9b9436e50ef95d`). They were derived from the
+Four complete scripts written against SomethingNeedDoing `v15.20`
+(`dde8f3aa875040b8642a14fcef9c04bb910e0405`). They were derived from the
 bundled source and have not been compiled, loaded into the plugin or run in
 the game. Treat them as starting structure: check each API name in the Help
 window's Lua tab, each addon name and callback value in the addon inspector,

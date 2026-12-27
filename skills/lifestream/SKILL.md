@@ -9,27 +9,11 @@ license: "MIT for authored guidance; upstream Lifestream source has no recorded 
 Use Lifestream's in-process Dalamud IPC to move a character between zones,
 worlds, data centers, houses and instances. This offline reference covers
 Lifestream's public source (API level 15, `net10.0-windows7.0`) at commit
-`b36320170faafc8315f7585edb45cfbcd34e7046`, the head of `main` and the commit
-that release tags `2.6.0.8` through `2.6.0.13` all point at. Source evidence
-and dependency pins are in [provenance](references/provenance.md). There is
-no HTTP endpoint and no IPC version handshake.
+`d4780877826ab1042f6a587f94236bbd523a7aa0`, also tagged `2.6.2.2`. Check the loaded plugin's gates. Several release tags
+share this source revision, and earlier binaries included unpublished changes.
+See [version mapping](references/provenance.md#version-mapping-and-the-release-gap).
 
-The public source lags the released plugin. The `2.6.0.13` binary
-(2026-11-10) reports a build commit that is not in the public repository and
-contains features this source does not have, such as Cosmic Exploration
-planet travel and extra built-in aliases. Every gate name documented here is
-still present in that binary, but its signatures and behavior could only be
-checked against the public source. See
-[provenance](references/provenance.md#version-mapping-and-the-release-gap).
-
-Upstream's release notes for `2.6.0.9` to `2.6.0.13` mention ward-only and
-ward-plus-aetheryte `/li` addresses, a Cosmic Exploration planet menu and a
-world-visit update for patch 7.58. They mention no IPC change. These are
-summarized, unverified, in
-[release notes](references/provenance.md#release-notes-2609-to-26013)
-with what to probe at runtime.
-
-This snapshot was reviewed on 2026-11-13. Gate names, signatures and the task
+This snapshot was reviewed on 2026-12-26. Gate names, signatures and the task
 sequences below describe only the recorded revision; the request/wait/verify
 discipline is the durable part. Probe gates at runtime, and recheck
 `IPC/IPCProvider.cs`, `Lifestream.cs`, `Services/TeleportService.cs` and

@@ -121,12 +121,12 @@ public abstract class BossModule : IDisposable
             WorldState.Actors.IconAppeared.Subscribe(OnActorIcon),
             WorldState.Actors.VFXAppeared.Subscribe(OnActorVFX),
             WorldState.Actors.CastEvent.Subscribe(OnActorCastEvent),
-            WorldState.Actors.EventObjectStateChange.Subscribe(OnActorEState),
-            WorldState.Actors.EventObjectAnimation.Subscribe(OnActorEAnim),
             WorldState.Actors.PlayActionTimelineEvent.Subscribe(OnActorPlayActionTimelineEvent),
             WorldState.Actors.PlayActionTimelineSync.Subscribe(OnActorPlayActionTimelineSync),
+            WorldState.Actors.ModeAttributeFlags.Subscribe(OnActorModeAttributeFlags),
             WorldState.Actors.EventNpcYell.Subscribe(OnActorNpcYell),
             WorldState.Actors.ModelStateChanged.Subscribe(OnActorModelStateChange),
+            WorldState.Actors.TimelineStateChanged.Subscribe(OnActorTimelineStateChange),
             WorldState.MapEffect.Subscribe(OnMapEffect),
             WorldState.LegacyMapEffect.Subscribe(OnLegacyMapEffect),
             WorldState.DirectorUpdate.Subscribe(OnDirectorUpdate)
@@ -367,7 +367,7 @@ public abstract class BossModule : IDisposable
         List<string> tooltip = [];
         var cursor = ImGui.GetMousePos();
 
-        foreach (var actor in WorldState.Actors.Exclude(PrimaryActor))
+        foreach (var actor in WorldState.Actors)
         {
             Arena.ActorInsideBounds(actor.Position, actor.Rotation, ArenaColor.Object);
             var s = Arena.WorldPositionToScreenPosition(actor.Position);
@@ -459,9 +459,7 @@ public abstract class BossModule : IDisposable
     {
         if (pos != null)
         {
-            if (WindowConfig.ShowOutlinesAndShadows)
-                Arena.TextWorld(new(pos.Value.XZ()), text, 0xFF000000, 25);
-            Arena.TextWorld(new(pos.Value.XZ()), text, color, 22);
+            Arena.TextWorldWithShadow(new(pos.Value.XZ()), text, color, 22);
 
             if (WindowConfig.StrokeWaymarks)
             {
@@ -651,17 +649,11 @@ public abstract class BossModule : IDisposable
                 comp.OnEventCast(actor, cast);
     }
 
-    private void OnActorEState(Actor actor, ushort state)
-    {
-        foreach (var comp in _components)
-            comp.OnActorEState(actor, state);
-    }
-
-    private void OnActorEAnim(Actor actor, ushort p1, ushort p2)
+    private void OnActorTimelineStateChange(Actor actor, ushort p1, ushort p2)
     {
         var state = ((uint)p1 << 16) | p2;
         foreach (var comp in _components)
-            comp.OnActorEAnim(actor, state);
+            comp.OnActorTimelineStateChange(actor, state);
     }
 
     private void OnActorPlayActionTimelineEvent(Actor actor, ushort id)
@@ -674,6 +666,12 @@ public abstract class BossModule : IDisposable
     {
         foreach (var comp in _components)
             comp.OnActorPlayActionTimelineSync(actor, events);
+    }
+
+    private void OnActorModeAttributeFlags(Actor actor, uint flags)
+    {
+        foreach (var comp in _components)
+            comp.OnActorModeAttributeFlags(actor, flags);
     }
 
     private void OnActorNpcYell(Actor actor, ushort id)

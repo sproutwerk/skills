@@ -8,7 +8,7 @@ Unmodified Splatoon files keep the upstream license:
 
 | Files | Source | License | License text |
 | --- | --- | --- | --- |
-| `references/serializables/*.cs` | [PunishXIV/Splatoon](https://github.com/PunishXIV/Splatoon) at `f396ef6c74da85ad5d4d7e1e5ed9401f666bb8e4`, from `Splatoon/Serializables`, `Splatoon/Structures` and `Splatoon/SplatoonScripting` | AGPL-3.0 | `references/licenses/Splatoon-AGPL-3.0.txt` |
+| `references/serializables/*.cs` | [PunishXIV/Splatoon](https://github.com/PunishXIV/Splatoon) at `f1b2d94cd41fb49b9745f1c461a414162b5edbdf`, from `Splatoon/Serializables`, `Splatoon/Structures` and `Splatoon/SplatoonScripting` | AGPL-3.0 | `references/licenses/Splatoon-AGPL-3.0.txt` |
 | `references/upstream-docs/*.md` | the same commit, from `Presets/` and `docs/help/WebAPI.md` | AGPL-3.0 | `references/licenses/Splatoon-AGPL-3.0.txt` |
 
 The license text is a byte-for-byte copy of the upstream `LICENSE` file at that commit. Upstream ships the GNU Affero General Public License version 3 text; its files carry no per-file notices and the repository makes no "or later" statement. The pinned commit and what was checked against it are recorded in `references/provenance.md`.

@@ -7,8 +7,8 @@ license: MIT for authored guidance; upstream source is linked, not bundled. See 
 # Ice's Cosmic Exploration
 
 Reference: ICE 1.0.0.7, Dalamud API 15, source commit
-`cf564300b693874c04af54ff9852e3564224f670`. The installed IPC surface was inspected;
-bounded gathering trials are recorded in the provenance reference. They do not
+`6c214cc820d63f8f1df4565dff2d5fd4a83a8d55`. Probe `ICE.ApiVersion` before using relic runs. The older installed build
+shared this version number. The provenance reference records short gathering trials on that build. They do not
 establish an unattended 8–16 hour run.
 
 Use ICE for work inside Cosmic Exploration. It coordinates mission selection,

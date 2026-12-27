@@ -1,7 +1,7 @@
 # Migrating from ImGui.NET
 
 Covers the full ImGui.NET (API 12 and older) to Dalamud bindings (API 13+) mapping and API 16 notes.
-Verified against goatcorp/Dalamud `master` @ `43b3411` (2026-11-10, API level 15, Dear ImGui 1.88 docking).
+Verified against goatcorp/Dalamud `master` @ `c55be22` (2026-12-27, API level 15, Dear ImGui 1.88 docking).
 Paths are relative to the skill root (`SKILL.md`, `references/topic-*.md`, `references/...`); a bare
 `index/...` or `src/...` path means `references/index/...` or `references/src/...`.
 

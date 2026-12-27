@@ -2,8 +2,8 @@
 
 The provider is
 [QuestionableIpc.cs](source/Questionable/Questionable/External/QuestionableIpc.cs).
-Every channel below has the prefix `Questionable.` and is registered with
-`RegisterFunc`. Invoke it with `InvokeFunc`, including `Stop` and `ClearQuestPriority`.
+Use the prefix `Questionable.` for every channel below. Functions use
+`RegisterFunc`. Call them with `InvokeFunc`, including `Stop` and `ClearQuestPriority`.
 Generic arguments to `GetIpcSubscriber` put the return type last.
 
 ## State and quest selection
@@ -13,10 +13,10 @@ Generic arguments to `GetIpcSubscriber` put the return type last.
 | `IsRunning` | none → `bool` | Automation mode is non-manual **or** the controller has unfinished tasks |
 | `GetCurrentQuestId` | none → `string?` | Current progress quest ID; null when absent |
 | `GetCurrentStepData` | none → nullable DTO | Quest ID, sequence, step, interaction, position, territory |
-| `GetCurrentlyActiveEventQuests` | none → `List<string>` | Quest IDs of hardcoded seasonal events inside their date window; see below |
+| `GetCurrentlyActiveEventQuests` | none → `List<string>` | Eligible seasonal quest chains for running festivals |
 | `StartQuest` | `string questId` → `bool` | Select a registered quest and start automatic mode |
 | `StartSingleQuest` | `string questId` → `bool` | Select a registered quest and start single-quest mode |
-| `Stop` | `string label` → `bool` | Stop questing and movement, combat, and gathering controllers; returns true |
+| `Stop` | `string label` → `bool` | Calls `StopAll` with a caller label and returns true |
 | `IsQuestLocked` | `string questId` → `bool` | Invalid or unregistered IDs return true |
 | `IsQuestLockedReason` | `string questId` → `(bool, string)` | Lock result and comma-joined reasons; invalid/unregistered returns `(true, "")` |
 | `IsQuestComplete` | `string questId` → `bool` | Completion query; invalid syntax returns false |
@@ -24,27 +24,25 @@ Generic arguments to `GetIpcSubscriber` put the return type last.
 | `IsQuestAccepted` | `string questId` → `bool` | Acceptance query; invalid syntax returns false |
 | `IsQuestUnobtainable` | `string questId` → `bool` | Unobtainable-state query; invalid syntax returns false |
 
-Start methods check ID parsing and registry presence, then call `SetNextQuest`
+Both start methods require a registered quest and permission from `CanStartQuest`.
+Single mode also requires acceptance, eligibility or redo availability.
+On success they call `SetNextQuest`
 and `Start`/`StartSingleQuest`. They do not establish that prerequisites are
 met, a task started successfully, or the quest finished. The controller can
 stop or choose work according to its current state and settings.
 
 The step DTO has `string QuestId`, `byte Sequence`, `int Step`,
 `string InteractionType`, `Vector3? Position`, and `uint TerritoryId`.
-It is null when progress or the indexed step is absent. The bundled upstream
-`Questionable.IpcTest` uses an older `ushort TerritoryId` DTO; use the provider
-as the contract and verify DTO conversion against the consumer's Dalamud
-version. The sample is not evidence that mismatched types remain compatible.
+It is null when progress or the indexed step is absent. The provider also supplies optional `Comment`, `ItemId`, `ItemCount` and a
+string `ItemQuality`. Match DTOs to the provider version.
 
-`GetCurrentlyActiveEventQuests` reads a list compiled into
-[EventInfoComponent](source/Questionable/Questionable/Windows/QuestComponents/EventInfoComponent.cs),
-so its contents change with plugin releases, not with path data. An event is
-included when it has started (or has no start date), has not ended, and at
-least one of its quests is obtainable and, unless the user enabled showing
-completed seasonal events, incomplete. The call then returns every quest ID of
-that event, completed ones included. Builds before `15.756.3.57` required all
-of an event's quests to pass that check. The debug command `/qst@ eventquests`
-prints the same list.
+[EventInfoComponent](source/Questionable/Questionable/Windows/QuestComponents/EventInfoComponent.cs)
+groups seasonal quests by running festival. `GetCurrentlyActiveEventQuests`
+walks distinct IDs in order. It includes accepted quests, then considers
+other quests only if incomplete and obtainable. Those must be ready now or
+have all prerequisites complete or already in the result, with at least one
+prerequisite in the result. Check readiness again before starting a later
+quest. The debug command `/qst@ eventquests` prints the same list.
 
 `Questionable.ReloadData` is a notification emitted with `SendMessage()` by
 [QuestRegistry](source/Questionable/Questionable/Controller/QuestRegistry.cs).
@@ -82,7 +80,7 @@ as a universal result for repeatable quests, gathering, or pseudo-elements.
 | `AddQuestPriority` | `string questId` → `bool` |
 | `InsertQuestPriority` | `int index, string questId` → `bool` |
 
-[PriorityWindow](source/Questionable/Questionable/Windows/PriorityWindow.cs)
+[QuestClipboard](source/Questionable/Questionable/Windows/Common/QuestClipboard.cs)
 exports `qst:priority:` followed by base64 of UTF-8 semicolon-separated
 ElementId strings. Import also accepts the legacy `qst:v1:` prefix. It does
 not accept plain JSON or raw semicolon-separated text. Invalid decoding
@@ -90,27 +88,37 @@ produces an empty list, and the IPC import still returns true.
 
 [QuestPriorityManager](source/Questionable/Questionable/Controller/QuestPriorityManager.cs)
 imports by appending known, nonduplicate quests. It does not replace the list.
-`AddQuestPriority` and `InsertQuestPriority` also return true for invalid or
-unknown IDs at the provider boundary. The ElementId overload of `Add` returns
-true for duplicates. `Insert` returns false when its attempted insertion
-throws, such as an out-of-range index. Verify the exported contents when the
-caller needs to know what changed.
+`AddQuestPriority` and `InsertQuestPriority` reject invalid or unknown IDs.
+For known IDs they return the manager's result. Read back the export when
+the caller needs to know what changed.
 
 The export contains IDs only. It does not preserve internal accept-only
 flags, and `Clear` removes those flags. An export/clear/import cycle therefore
 cannot restore all priority state. Use a local consumer queue when possible;
 obtain authorization for edits to the shared priority list.
 
-## Gathering and New Game+
+## Progress and automation
 
-`StartGathering(uint npcId, uint itemId, byte classJob, int quantity) -> bool`
-and `StartGatheringComplex(uint npcId, uint itemId, byte classJob, int quantity,
-ushort collectability) -> bool` delegate to the controller. IPC callers pass
-every argument even though the private implementation declares defaults.
-At this pin, the controller looks up a satisfaction-supply NPC's quest,
-modifies its switch-class and gather steps, and starts gathering-only mode.
-Only MIN and BTN are handled by that switch. Bad NPCs, unsupported jobs, or
-unexpected path structure can throw; this is not a general item-gathering API.
+Use `Subscribe` and unsubscribe on disposal for the messages `Stopped(string kind,
+string reason)`, `QuestCompleted(string questId)` and `StepChanged(string questId,
+byte sequence, int step)`. They describe shared controller state. Correlate
+them with the requested quest and recheck completion after a reload.
+
+- Check `HasQuestPath(string)` and `CanRedoQuest(string)` before selecting work.
+  Inspect `GetCurrentTask`, `GetRemainingTasks`, `IsWaitingOnPlayer`,
+  `GetStopKind` and `GetStopReason` when progress stops.
+- `SetStopAfterCurrentQuest(bool)` returns the assigned value. Clearing the
+  setting returns false. `SkipStep` changes the running quest.
+- `PreviewDailies(List<string>)` returns a string. `StartDailies(List<string>)`
+  starts work and returns a bool. Read `GetDailiesResult()` separately.
+  `MarkAcceptOnly` and `ClearAcceptOnly` take a quest ID string.
+- Distinguish persistent profile edits (`SetProfile`, `RemoveProfile`) from
+  `SetSessionProfile` and `ClearSessionProfile`. Check `GetActiveProfile`.
+- Version 16.1.0.3 has no `StartGathering` or `StartGatheringComplex` gates.
+  For route diagnosis read the [MTR adapter](source/Questionable/Questionable/External/MappingTheRealmIpc.cs).
+  A route owned by another plugin can put Questionable into a waiting state.
+
+## New Game+
 
 `RedoLookup(uint questId) -> string` and
 `RedoLookupIndex(uint questId) -> Tuple<string, int>` query New Game+ chapters.
@@ -118,6 +126,4 @@ The latter uses `System.Tuple`, unlike the value tuple returned by
 `IsQuestLockedReason`. Inputs at or above `131072` return `""` or `("", -1)`;
 lower inputs are cast to `ushort`. Verify the intended quest ID before calling.
 
-There is no provider version endpoint in this snapshot. Disposal also omits
-explicit unregistration of `IsQuestLockedReason` and `RedoLookupIndex`; do not
-treat a surviving call-gate registration as proof of a healthy loaded plugin.
+This provider exposes no IPC version handshake. Probe the required gates.

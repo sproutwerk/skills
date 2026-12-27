@@ -8,7 +8,6 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics.CodeAnalysis;
-using System.Linq;
 using System.Text;
 
 namespace GatherBuddy.AutoGather.Lists;
@@ -35,6 +34,7 @@ public class AutoGatherList
     public bool Fallback { get; set; } = false;
     public bool RemoveCompletedItems { get; set; } = false;
     internal bool UsesRetainerInventory { get; set; } = true;
+    internal bool CreatedByCraftingIpc { get; init; }
 
     private List<IGatherable> items = [];
     private Dictionary<IGatherable, uint> quantities = [];
@@ -60,6 +60,7 @@ public class AutoGatherList
 
     public bool Add(IGatherable item, uint quantity = 1)
     {
+        item = GatherableSources.Canonical(item);
         if (quantities.ContainsKey(item))
         {
             return false;
@@ -82,6 +83,7 @@ public class AutoGatherList
 
     public bool Replace(int index, IGatherable item)
     {
+        item = GatherableSources.Canonical(item);
         if (quantities.ContainsKey(item))
         {
             return false;
@@ -90,10 +92,7 @@ public class AutoGatherList
         var old = items[index];
         quantities.Remove(old, out var quantity);
         enabledItems.Remove(old, out var enabled);
-        if (old is Gatherable gatherable)
-        {
-            preferredLocations.Remove(gatherable);
-        }
+        preferredLocations.Remove(old);
 
         items[index] = item;
         quantities[item] = NormalizeQuantity(item, quantity);
@@ -109,6 +108,7 @@ public class AutoGatherList
 
     public bool SetQuantity(IGatherable item, uint quantity)
     {
+        item = GatherableSources.Canonical(item);
         if (quantities.TryGetValue(item, out var old))
         {
             quantity = NormalizeQuantity(item, quantity);
@@ -125,6 +125,7 @@ public class AutoGatherList
 
     public bool SetEnabled(IGatherable item, bool enabled)
     {
+        item = GatherableSources.Canonical(item);
         if (enabledItems.TryGetValue(item, out var old))
         {
             if (old != enabled)
@@ -154,6 +155,7 @@ public class AutoGatherList
 
     public bool SetPreferredLocation(IGatherable item, ILocation? location)
     {
+        item = GatherableSources.Canonical(item);
         if (quantities.ContainsKey(item))
         {
             var old = preferredLocations.GetValueOrDefault(item);
@@ -182,11 +184,13 @@ public class AutoGatherList
     {
         public const byte CurrentVersion = 6;
 
-        public uint[] ItemIds = [.. list.Items.Select(i => i.ItemId)];
-        public Dictionary<uint, uint> Quantities = list.Quantities.ToDictionary(v => v.Key.ItemId, v => v.Value);
-        public Dictionary<uint, uint> PrefferedLocations = list.PreferredLocations.ToDictionary(v => v.Key.ItemId, v => v.Value.Id);
-        public Dictionary<uint, bool> EnabledItems = list.EnabledItems.ToDictionary(v => v.Key.ItemId, v => v.Value);
+        public uint[] ItemIds = ToItemIds(list.Items);
+        public Dictionary<uint, uint> Quantities = ToItemIdDictionary(list.Quantities);
+        public Dictionary<uint, uint> PrefferedLocations = ToLocationIdDictionary(list.PreferredLocations);
+        public Dictionary<uint, bool> EnabledItems = ToItemIdDictionary(list.EnabledItems);
         public string Name = list.Name;
+        [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
+        public bool CreatedByCraftingIpc = list.CreatedByCraftingIpc;
         public string Description = list.Description;
         public string FolderPath = list.FolderPath;
         public int Order = list.Order;
@@ -194,10 +198,43 @@ public class AutoGatherList
         public bool Fallback = list.Fallback;
         public bool RemoveCompletedItems = list.RemoveCompletedItems;
 
+        private static uint[] ToItemIds(ReadOnlyCollection<IGatherable> items)
+        {
+            var ids = new uint[items.Count];
+            for (var i = 0; i < ids.Length; i++)
+            {
+                ids[i] = items[i].ItemId;
+            }
+
+            return ids;
+        }
+
+        private static Dictionary<uint, T> ToItemIdDictionary<T>(ReadOnlyDictionary<IGatherable, T> source)
+        {
+            var result = new Dictionary<uint, T>(source.Count);
+            foreach (var (key, value) in source)
+            {
+                result.TryAdd(key.ItemId, value);
+            }
+
+            return result;
+        }
+
+        private static Dictionary<uint, uint> ToLocationIdDictionary(ReadOnlyDictionary<IGatherable, ILocation> source)
+        {
+            var result = new Dictionary<uint, uint>(source.Count);
+            foreach (var (key, value) in source)
+            {
+                result.TryAdd(key.ItemId, GatherableSources.ToLocationKey(key, value));
+            }
+
+            return result;
+        }
+
         internal readonly string ToBase64()
         {
             var json = JsonConvert.SerializeObject(this);
-            var bytes = Encoding.UTF8.GetBytes(json).Prepend(CurrentVersion).ToArray();
+            byte[] bytes = [CurrentVersion, .. Encoding.UTF8.GetBytes(json)];
             return Functions.CompressedBase64(bytes);
         }
 
@@ -225,6 +262,7 @@ public class AutoGatherList
                 }
 
                 cfg.FolderPath ??= string.Empty;
+                cfg.CreatedByCraftingIpc = false;
                 return true;
             }
             catch (Exception)
@@ -236,6 +274,12 @@ public class AutoGatherList
 
     public static bool FromConfig(Config cfg, out AutoGatherList list)
     {
+        cfg.ItemIds ??= [];
+        cfg.Quantities ??= [];
+        cfg.PrefferedLocations ??= [];
+        cfg.Name ??= string.Empty;
+        cfg.Description ??= string.Empty;
+
         //Migrate Individual Enabled
         if (cfg.EnabledItems == null || cfg.EnabledItems.Count == 0)
         {
@@ -249,6 +293,7 @@ public class AutoGatherList
         list = new AutoGatherList()
         {
             Name = cfg.Name,
+            CreatedByCraftingIpc = cfg.CreatedByCraftingIpc,
             Description = cfg.Description,
             FolderPath = cfg.FolderPath ?? string.Empty,
             Order = cfg.Order,
@@ -284,7 +329,8 @@ public class AutoGatherList
                 changes |= list.quantities[item] != quantity;
                 if (cfg.PrefferedLocations.TryGetValue(itemId, out var locId))
                 {
-                    if (item.Locations.FirstOrDefault(n => n.Id == locId) is var loc and not null)
+                    var loc = GatherableSources.FromLocationKey(item, locId);
+                    if (loc != null)
                     {
                         list.SetPreferredLocation(item, loc);
                     }
@@ -312,9 +358,12 @@ public class AutoGatherList
     {
         Name = group.Name;
         Description = group.Description;
-        foreach (var item in group.Nodes.Select(n => n.Item).OfType<Gatherable>())
+        foreach (var n in group.Nodes)
         {
-            Add(item);
+            if (n.Item is Gatherable item)
+            {
+                Add(item);
+            }
         }
     }
 
@@ -322,9 +371,12 @@ public class AutoGatherList
     {
         Name = group.Name;
         Description = group.Description;
-        foreach (var item in group.Alarms.Select(n => n.Item).OfType<Gatherable>())
+        foreach (var n in group.Alarms)
         {
-            Add(item);
+            if (n.Item is Gatherable item)
+            {
+                Add(item);
+            }
         }
     }
 }

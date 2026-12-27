@@ -2,7 +2,7 @@
 
 Covers: the sheet-access members of `GenericHelpers` (`GetRow`, `FindRow`, `GetSheet`, `GetRef`
 ...), the `ExcelServices` helper classes, enums and custom sheets, the `TerritoryEnumeration`
-constants and `TerritoryName`. Verified against ECommons `bc38dc7` (2026-11-08, v3.2.1.26, Dalamud
+constants and `TerritoryName`. Verified against ECommons `534c249` (2026-12-26, v3.2.1.31, Dalamud
 API 15); nothing here was compiled. Paths are relative to the skill root.
 
 Raw Lumina / `IDataManager` usage (`ExcelSheet<T>`, `RowRef<T>`, `ReadOnlySeString`) -> `dalamud`

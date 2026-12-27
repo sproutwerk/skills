@@ -71,9 +71,12 @@ max-level profession or from possessing dark matter.
 
 ## Dependencies and boundaries
 
-- Full automated travel uses **vnavmesh**; check loaded state, mesh readiness,
-  path progress and arrival. `UseNavigation=false` is a local/no-navigation mode,
-  not automatic replacement travel. Use the vnavmesh skill for path failures.
+- Set **Navigation plugin** to **MappingTheRealm** for MTR routes. Auto
+  selects the first loaded provider in order of NavReborn, MappingTheRealm,
+  then vnavmesh. An explicit MTR selection has no fallback when MTR is
+  unavailable. The old `UseNavigation` setting is retired. Check readiness,
+  mesh status and arrival in the [MTR adapter](source/GatherBuddy/Plugin/MappingTheRealmNavigation.cs)
+  and [provider selection](source/GatherBuddy/Plugin/IpcSubscribers.cs).
 - Home travel uses configured **Lifestream** behavior. Review `GoHomeWhenIdle`,
   `GoHomeWhenDone` and the configured command before enabling a production worker.
 - **AutoRetainer MultiMode** is optional and can switch characters or hold GBR

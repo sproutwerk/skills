@@ -6,7 +6,7 @@ terms of copied source or the dependencies required to build a consumer.
 
 Files under `references/source/WrathCombo/` are unchanged selections from
 [PunishXIV/WrathCombo](https://github.com/PunishXIV/WrathCombo) at
-`a457838183c3cf5a1065ccbd3d70afd1851b3372`. Its root license is BSD-3-Clause,
+`e34e8b848978e91851ecb1bead9d9c1928e883bd`. Its root license is BSD-3-Clause,
 copyright 2024 Puni.sh. The full text is preserved in
 [WrathCombo-BSD-3-Clause.txt](LICENSES/WrathCombo-BSD-3-Clause.txt).
 The project identifies Team Wrath as its authors. Its project file also retains

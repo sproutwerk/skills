@@ -1,5 +1,11 @@
 # IPC contracts and examples
 
+In 4.6.2.30, the `AutoRetainer.PluginState.` provider includes the
+`OnBeforePluginDisable` event (`Action<bool[]>`). Check the installed
+provider before binding. AutoRetainerAPI now marks `IndexOverride` on
+`AdditionalVesselData` obsolete with a compile error and adds
+`OfflineCharacterData.DisallowedFromBuffPurchase`.
+
 The contracts below describe the pins in [provenance](provenance.md).
 Start with the [wrapper](source/AutoRetainerAPI/AutoRetainerAPI/AutoRetainerApi.cs),
 [event dispatch](source/AutoRetainerAPI/AutoRetainerAPI/AutoRetainerApiInternal.cs),

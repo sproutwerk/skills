@@ -76,6 +76,8 @@ FFXIV/Client/Game/Control/EmoteController.cs
 FFXIV/Client/Game/Control/EmoteManager.cs
 FFXIV/Client/Game/Control/InputManager.cs
 FFXIV/Client/Game/Control/MoveControl/MoveController.cs
+FFXIV/Client/Game/Control/PoseTypeInfo.cs
+FFXIV/Client/Game/Control/PoseTypeInfoList.cs
 FFXIV/Client/Game/Control/SpectatorSystem.cs
 FFXIV/Client/Game/Control/TargetSystem.cs
 FFXIV/Client/Game/Control/TimelineTransitController.cs
@@ -149,6 +151,7 @@ FFXIV/Client/Game/Event/QuestEventHandler.cs
 FFXIV/Client/Game/Event/RacingChocoboNameResolver.cs
 FFXIV/Client/Game/Event/RetainerBuybackEventHandler.cs
 FFXIV/Client/Game/Event/ShopEventHandler.cs
+FFXIV/Client/Game/Event/SpecialShopEventHandler.cs
 FFXIV/Client/Game/Event/TripleTriadEventHandler.cs
 FFXIV/Client/Game/Event/WarpEventHandler.cs
 FFXIV/Client/Game/EventItemManager.cs
@@ -217,6 +220,7 @@ FFXIV/Client/Game/Network/DrawDataPackets.cs
 FFXIV/Client/Game/Network/FateRewardPacket.cs
 FFXIV/Client/Game/Network/HousingPackets.cs
 FFXIV/Client/Game/Network/InventoryPackets.cs
+FFXIV/Client/Game/Network/InvitePackets.cs
 FFXIV/Client/Game/Network/Ipc.cs
 FFXIV/Client/Game/Network/MapEffectPacket.cs
 FFXIV/Client/Game/Network/PartyFinderPackets.cs
@@ -338,12 +342,14 @@ FFXIV/Client/Graphics/AllocatorManager.cs
 FFXIV/Client/Graphics/AllocatorPool.cs
 FFXIV/Client/Graphics/Animation/AnimationController.cs
 FFXIV/Client/Graphics/Animation/AnimationControllerHandle.cs
+FFXIV/Client/Graphics/Animation/AnimationPackCategory.cs
 FFXIV/Client/Graphics/Animation/AnimationResourceHandle.cs
 FFXIV/Client/Graphics/Animation/ChainIkModule.cs
 FFXIV/Client/Graphics/Animation/IAnimationControllerListener.cs
 FFXIV/Client/Graphics/Animation/LookAtIkModule.cs
 FFXIV/Client/Graphics/Animation/PlayAnimationParams.cs
 FFXIV/Client/Graphics/Animation/SlopeIkModule.cs
+FFXIV/Client/Graphics/Animation/WeaponTypeCode.cs
 FFXIV/Client/Graphics/ByteColor.cs
 FFXIV/Client/Graphics/Culling/CullingGridManager.cs
 FFXIV/Client/Graphics/Culling/CullingManager.cs
@@ -485,6 +491,7 @@ FFXIV/Client/LayoutEngine/Group/SharedGroupLayoutInstance.cs
 FFXIV/Client/LayoutEngine/Group/TimeLineContainer.cs
 FFXIV/Client/LayoutEngine/Group/TimeLineLayoutInstance.cs
 FFXIV/Client/LayoutEngine/Housing/HousingEventListener.cs
+FFXIV/Client/LayoutEngine/Housing/HousingLayoutController.cs
 FFXIV/Client/LayoutEngine/ILayoutInstance.cs
 FFXIV/Client/LayoutEngine/IManagerBase.cs
 FFXIV/Client/LayoutEngine/Layer/AetheryteLayoutInstance.cs
@@ -711,6 +718,7 @@ FFXIV/Client/System/String/Utf8String.cs
 FFXIV/Client/System/Threading/Thread.cs
 FFXIV/Client/System/Threading/ThreadManager.cs
 FFXIV/Client/System/Timer/ClientTime.cs
+FFXIV/Client/UI/AddonAOZContentResult.cs
 FFXIV/Client/UI/AddonAOZNotebook.cs
 FFXIV/Client/UI/AddonActionBar.cs
 FFXIV/Client/UI/AddonActionBarBase.cs
@@ -728,6 +736,7 @@ FFXIV/Client/UI/AddonAllianceListX.cs
 FFXIV/Client/UI/AddonAreaMap.cs
 FFXIV/Client/UI/AddonArmouryBoard.cs
 FFXIV/Client/UI/AddonBagWidget.cs
+FFXIV/Client/UI/AddonBait.cs
 FFXIV/Client/UI/AddonBank.cs
 FFXIV/Client/UI/AddonBannerEditor.cs
 FFXIV/Client/UI/AddonBannerPreview.cs
@@ -884,6 +893,10 @@ FFXIV/Client/UI/AddonPartyList.cs
 FFXIV/Client/UI/AddonPointMenu.cs
 FFXIV/Client/UI/AddonPurifyResult.cs
 FFXIV/Client/UI/AddonPvPCharacter.cs
+FFXIV/Client/UI/AddonQTE.cs
+FFXIV/Client/UI/AddonQTEInterface.cs
+FFXIV/Client/UI/AddonQTEKeep.cs
+FFXIV/Client/UI/AddonQTEMash.cs
 FFXIV/Client/UI/AddonRaceChocoboResult.cs
 FFXIV/Client/UI/AddonRaidFinder.cs
 FFXIV/Client/UI/AddonRecipeMaterialList.cs
@@ -929,6 +942,7 @@ FFXIV/Client/UI/AddonTripleTriad.cs
 FFXIV/Client/UI/AddonWKSReward.cs
 FFXIV/Client/UI/AddonWeeklyBingo.cs
 FFXIV/Client/UI/AddonWeeklyPuzzle.cs
+FFXIV/Client/UI/AddonWorldTravelSelect.cs
 FFXIV/Client/UI/AddonXBMMonsterBookDetail.cs
 FFXIV/Client/UI/AddonXBMMonsterNotebook.cs
 FFXIV/Client/UI/Agent/AgentAchievement.cs
@@ -1605,8 +1619,10 @@ Havok/Common/Serialize/Util/hkBuiltinTypeRegistry.cs
 Havok/Common/Serialize/Util/hkLoader.cs
 Havok/Common/Serialize/Util/hkRootLevelContainer.cs
 Havok/Common/Serialize/Util/hkSerializeUtil.cs
+Interop/CriticalSection.cs
 Interop/DirectInput/DIDeviceCapabilities.cs
 Interop/DirectInput/DIDeviceInstance.cs
+Interop/NvAPI/NvAPI.cs
 Interop/Pointer.cs
 Interop/RentedAtkValues.cs
 Interop/SpanExtensions.cs

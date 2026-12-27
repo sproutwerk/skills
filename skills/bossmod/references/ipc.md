@@ -30,7 +30,7 @@ The table gives suffixes after `BossMod.` and C# argument/return types.
 
 ## Read-only state queries
 
-Version 7.5.8.2 registers these parameterless functions, all returning `bool`
+Version 7.5.8.29 registers these parameterless functions, all returning `bool`
 except `Rotation.GetActiveModules`. Older builds lack them, so treat a missing
 channel as "unknown", not false.
 

@@ -1,10 +1,10 @@
 {
-  "reviewedAt": "2026-11-13",
+  "reviewedAt": "2026-12-26",
   "files": [
     {
       "path": "references/source/WrathCombo/.gitmodules",
       "repository": "https://github.com/PunishXIV/WrathCombo",
-      "revision": "a457838183c3cf5a1065ccbd3d70afd1851b3372",
+      "revision": "e34e8b848978e91851ecb1bead9d9c1928e883bd",
       "upstreamPath": ".gitmodules",
       "gitBlob": "c4a23429fc1f39ebd770358e94f14dde1f4bc865",
       "sha256": "c64fbc0690f102db78d07e68ea92d1be0e1db771c22e722920ff8f2eb4d0245d"
@@ -12,7 +12,7 @@
     {
       "path": "references/source/WrathCombo/Directory.Build.props",
       "repository": "https://github.com/PunishXIV/WrathCombo",
-      "revision": "a457838183c3cf5a1065ccbd3d70afd1851b3372",
+      "revision": "e34e8b848978e91851ecb1bead9d9c1928e883bd",
       "upstreamPath": "Directory.Build.props",
       "gitBlob": "0f9c4b2608394bfcfecc756f1199eedf5d31a9ac",
       "sha256": "2ac85abfc2ee96919809c67d57a30db2b98ba7acd02f2e062b4a39ba6833a95f"
@@ -20,7 +20,7 @@
     {
       "path": "references/source/WrathCombo/Directory.Build.targets",
       "repository": "https://github.com/PunishXIV/WrathCombo",
-      "revision": "a457838183c3cf5a1065ccbd3d70afd1851b3372",
+      "revision": "e34e8b848978e91851ecb1bead9d9c1928e883bd",
       "upstreamPath": "Directory.Build.targets",
       "gitBlob": "838c22ee01575ea352827eea0ac6ff6e1f25ed4d",
       "sha256": "04c7b254f802cced787556e5f8479620bb6781e848d0d48cf236dd86be77a2c5"
@@ -28,7 +28,7 @@
     {
       "path": "references/source/WrathCombo/LICENSE",
       "repository": "https://github.com/PunishXIV/WrathCombo",
-      "revision": "a457838183c3cf5a1065ccbd3d70afd1851b3372",
+      "revision": "e34e8b848978e91851ecb1bead9d9c1928e883bd",
       "upstreamPath": "LICENSE",
       "gitBlob": "b352bae3c49332d5520c5bba2b2813b66f399b4c",
       "sha256": "9882c378f43128746d1391b090246ebf76ffdefbd920a1d56eab5cc65d3423bc"
@@ -36,7 +36,7 @@
     {
       "path": "references/source/WrathCombo/README.md",
       "repository": "https://github.com/PunishXIV/WrathCombo",
-      "revision": "a457838183c3cf5a1065ccbd3d70afd1851b3372",
+      "revision": "e34e8b848978e91851ecb1bead9d9c1928e883bd",
       "upstreamPath": "README.md",
       "gitBlob": "aa3b19267b81619d7d5372c253f2b6cec2c2a58f",
       "sha256": "04a35a891dd0d8afb87659425810992ebb7d07623ca1575f1533bfd6ef1ccbb8"
@@ -44,7 +44,7 @@
     {
       "path": "references/source/WrathCombo/WrathCombo/AutoRotation/AutoRotationConfig.cs",
       "repository": "https://github.com/PunishXIV/WrathCombo",
-      "revision": "a457838183c3cf5a1065ccbd3d70afd1851b3372",
+      "revision": "e34e8b848978e91851ecb1bead9d9c1928e883bd",
       "upstreamPath": "WrathCombo/AutoRotation/AutoRotationConfig.cs",
       "gitBlob": "2d600a2d75890d6cc9ce3c5ba0f3627e5438129f",
       "sha256": "a9a577c61a6e96630c6bdc373a57640351d1e92e678cac89b4195a3293c14645"
@@ -52,7 +52,7 @@
     {
       "path": "references/source/WrathCombo/WrathCombo/AutoRotation/AutoRotationConfigIPCWrapper.cs",
       "repository": "https://github.com/PunishXIV/WrathCombo",
-      "revision": "a457838183c3cf5a1065ccbd3d70afd1851b3372",
+      "revision": "e34e8b848978e91851ecb1bead9d9c1928e883bd",
       "upstreamPath": "WrathCombo/AutoRotation/AutoRotationConfigIPCWrapper.cs",
       "gitBlob": "9a56c377b196b0438612dbc5a994207b0f49a330",
       "sha256": "d2ca8491cdf4723f328c48fec13af44ed61489094f2fa05a4584fb68d3dd8b24"
@@ -60,7 +60,7 @@
     {
       "path": "references/source/WrathCombo/WrathCombo/AutoRotation/AutoRotationController.cs",
       "repository": "https://github.com/PunishXIV/WrathCombo",
-      "revision": "a457838183c3cf5a1065ccbd3d70afd1851b3372",
+      "revision": "e34e8b848978e91851ecb1bead9d9c1928e883bd",
       "upstreamPath": "WrathCombo/AutoRotation/AutoRotationController.cs",
       "gitBlob": "35f1d267cb1383d1d6f2587b24f003b4b3392ece",
       "sha256": "7d1924135e5fda04500a4ac9577741f62866507de2b289d3eaf31c95bec50e36"
@@ -68,7 +68,7 @@
     {
       "path": "references/source/WrathCombo/WrathCombo/CustomCombo/CustomCombo.cs",
       "repository": "https://github.com/PunishXIV/WrathCombo",
-      "revision": "a457838183c3cf5a1065ccbd3d70afd1851b3372",
+      "revision": "e34e8b848978e91851ecb1bead9d9c1928e883bd",
       "upstreamPath": "WrathCombo/CustomCombo/CustomCombo.cs",
       "gitBlob": "6f0c56cf3ca71d349d9a5e1d57c5582be181e0cd",
       "sha256": "c3927c62ab1d03cd1f70f58f4058b9905988f6a9c283df898506c723c4ef2119"
@@ -76,7 +76,7 @@
     {
       "path": "references/source/WrathCombo/WrathCombo/Services/ActionRequestIPC/ActionDescriptor.cs",
       "repository": "https://github.com/PunishXIV/WrathCombo",
-      "revision": "a457838183c3cf5a1065ccbd3d70afd1851b3372",
+      "revision": "e34e8b848978e91851ecb1bead9d9c1928e883bd",
       "upstreamPath": "WrathCombo/Services/ActionRequestIPC/ActionDescriptor.cs",
       "gitBlob": "0463f055ba17670b6a07831942288829fce1b183",
       "sha256": "17740f066cc8bbe4f824247af25e1a590f81c069961c53b1454d4882cd2519c6"
@@ -84,7 +84,7 @@
     {
       "path": "references/source/WrathCombo/WrathCombo/Services/ActionRequestIPC/ActionRequest.cs",
       "repository": "https://github.com/PunishXIV/WrathCombo",
-      "revision": "a457838183c3cf5a1065ccbd3d70afd1851b3372",
+      "revision": "e34e8b848978e91851ecb1bead9d9c1928e883bd",
       "upstreamPath": "WrathCombo/Services/ActionRequestIPC/ActionRequest.cs",
       "gitBlob": "78dcf63cb731f1862bdf6600b049e377aa2d8c38",
       "sha256": "b293cbd2532804acb7caffb06d505558a61c7abd67fda0c561215f63514ab61a"
@@ -92,7 +92,7 @@
     {
       "path": "references/source/WrathCombo/WrathCombo/Services/ActionRequestIPC/ActionRequestDebugUI.cs",
       "repository": "https://github.com/PunishXIV/WrathCombo",
-      "revision": "a457838183c3cf5a1065ccbd3d70afd1851b3372",
+      "revision": "e34e8b848978e91851ecb1bead9d9c1928e883bd",
       "upstreamPath": "WrathCombo/Services/ActionRequestIPC/ActionRequestDebugUI.cs",
       "gitBlob": "f8ef2f6509bc03607da8635b2c5e35ea213420c1",
       "sha256": "51bd974353564dcff042b1cb5145ef1faf43e05703c3a6e2174757b4ca6dd66a"
@@ -100,7 +100,7 @@
     {
       "path": "references/source/WrathCombo/WrathCombo/Services/ActionRequestIPC/ActionRequestIPCProvider.cs",
       "repository": "https://github.com/PunishXIV/WrathCombo",
-      "revision": "a457838183c3cf5a1065ccbd3d70afd1851b3372",
+      "revision": "e34e8b848978e91851ecb1bead9d9c1928e883bd",
       "upstreamPath": "WrathCombo/Services/ActionRequestIPC/ActionRequestIPCProvider.cs",
       "gitBlob": "6c129ba85e358c0a5bf9ce77b6d89834534a4fa6",
       "sha256": "4e5e5ca293ff0a9c84df1e40ba9104adc007104e97a49ccfc97ca4a02d48afe4"
@@ -108,7 +108,7 @@
     {
       "path": "references/source/WrathCombo/WrathCombo/Services/IPC/HelpAutoRotConfig.cs",
       "repository": "https://github.com/PunishXIV/WrathCombo",
-      "revision": "a457838183c3cf5a1065ccbd3d70afd1851b3372",
+      "revision": "e34e8b848978e91851ecb1bead9d9c1928e883bd",
       "upstreamPath": "WrathCombo/Services/IPC/HelpAutoRotConfig.cs",
       "gitBlob": "cb3e9dceb8bd1f64271c7aba30fc538e7dbfac68",
       "sha256": "74bd96635d1879d8c3995e8c96202c3d559389537be721d161ff8b98768639f4"
@@ -116,7 +116,7 @@
     {
       "path": "references/source/WrathCombo/WrathCombo/Services/IPC/Helper.cs",
       "repository": "https://github.com/PunishXIV/WrathCombo",
-      "revision": "a457838183c3cf5a1065ccbd3d70afd1851b3372",
+      "revision": "e34e8b848978e91851ecb1bead9d9c1928e883bd",
       "upstreamPath": "WrathCombo/Services/IPC/Helper.cs",
       "gitBlob": "baf674805a1cef674659d8d616724ea6c88f6077",
       "sha256": "35404b7c2b82c7b4881546fae381528cc1b605d1e2f16d79feeeccab558818f5"
@@ -124,7 +124,7 @@
     {
       "path": "references/source/WrathCombo/WrathCombo/Services/IPC/Leasing.cs",
       "repository": "https://github.com/PunishXIV/WrathCombo",
-      "revision": "a457838183c3cf5a1065ccbd3d70afd1851b3372",
+      "revision": "e34e8b848978e91851ecb1bead9d9c1928e883bd",
       "upstreamPath": "WrathCombo/Services/IPC/Leasing.cs",
       "gitBlob": "73265b253ea853ca27abff6240d5f85051f66c4a",
       "sha256": "07c5b53505088d1021a177a107118508450b93b91a548c12157e3ecf97e3623a"
@@ -132,7 +132,7 @@
     {
       "path": "references/source/WrathCombo/WrathCombo/Services/IPC/ProvideAutoRotConfig.cs",
       "repository": "https://github.com/PunishXIV/WrathCombo",
-      "revision": "a457838183c3cf5a1065ccbd3d70afd1851b3372",
+      "revision": "e34e8b848978e91851ecb1bead9d9c1928e883bd",
       "upstreamPath": "WrathCombo/Services/IPC/ProvideAutoRotConfig.cs",
       "gitBlob": "8953b9e5f3ca344a07f7c9757f0bc2b80b6bbb8c",
       "sha256": "e887324d909926452c160353abc124525e6cd38cec8574722737b8751236a9ab"
@@ -140,7 +140,7 @@
     {
       "path": "references/source/WrathCombo/WrathCombo/Services/IPC/ProvidePositionalHint.cs",
       "repository": "https://github.com/PunishXIV/WrathCombo",
-      "revision": "a457838183c3cf5a1065ccbd3d70afd1851b3372",
+      "revision": "e34e8b848978e91851ecb1bead9d9c1928e883bd",
       "upstreamPath": "WrathCombo/Services/IPC/ProvidePositionalHint.cs",
       "gitBlob": "eb9c12f2f5b8384fce950074c2556304617e354f",
       "sha256": "0f6b7dd76e25b971cc658f7f2082f126b9be78606bcafaa12bbe2cd7701e6c61"
@@ -148,7 +148,7 @@
     {
       "path": "references/source/WrathCombo/WrathCombo/Services/IPC/Provider.cs",
       "repository": "https://github.com/PunishXIV/WrathCombo",
-      "revision": "a457838183c3cf5a1065ccbd3d70afd1851b3372",
+      "revision": "e34e8b848978e91851ecb1bead9d9c1928e883bd",
       "upstreamPath": "WrathCombo/Services/IPC/Provider.cs",
       "gitBlob": "7ae0cb8cecc1c1144fa4ed9303ca182179b1fe9b",
       "sha256": "9118b0f2103602f415b3fdee9a359df8a356944c1e7c9e3003c77000abc78d5f"
@@ -156,7 +156,7 @@
     {
       "path": "references/source/WrathCombo/WrathCombo/Services/IPC/Search.cs",
       "repository": "https://github.com/PunishXIV/WrathCombo",
-      "revision": "a457838183c3cf5a1065ccbd3d70afd1851b3372",
+      "revision": "e34e8b848978e91851ecb1bead9d9c1928e883bd",
       "upstreamPath": "WrathCombo/Services/IPC/Search.cs",
       "gitBlob": "e3f09614a44022fd95c9a4eaa2b5b7bf45b591dc",
       "sha256": "416d844ece13a036e1b9785c699c2e0dd6a71e9336a0bd2f74d6c1ee685453b8"
@@ -164,7 +164,7 @@
     {
       "path": "references/source/WrathCombo/WrathCombo/Services/IPC/UIHelper.cs",
       "repository": "https://github.com/PunishXIV/WrathCombo",
-      "revision": "a457838183c3cf5a1065ccbd3d70afd1851b3372",
+      "revision": "e34e8b848978e91851ecb1bead9d9c1928e883bd",
       "upstreamPath": "WrathCombo/Services/IPC/UIHelper.cs",
       "gitBlob": "7c17bd00f50cec4e6d2a34a172f82d641f886bb6",
       "sha256": "7d277715a8944727f41e76bd9f1dc9552e64cd42c3406855d1ae2cc39365733a"
@@ -172,7 +172,7 @@
     {
       "path": "references/source/WrathCombo/WrathCombo/Services/IPC/UpcomingPositionalHintService.cs",
       "repository": "https://github.com/PunishXIV/WrathCombo",
-      "revision": "a457838183c3cf5a1065ccbd3d70afd1851b3372",
+      "revision": "e34e8b848978e91851ecb1bead9d9c1928e883bd",
       "upstreamPath": "WrathCombo/Services/IPC/UpcomingPositionalHintService.cs",
       "gitBlob": "a303a00c371e20773808575343f10cbe39f3c03e",
       "sha256": "57a4534211c24869e752b9dc57d943513aa18640256c7be980665d9c6e9661c9"
@@ -180,7 +180,7 @@
     {
       "path": "references/source/WrathCombo/WrathCombo/Services/IPC/Utility.cs",
       "repository": "https://github.com/PunishXIV/WrathCombo",
-      "revision": "a457838183c3cf5a1065ccbd3d70afd1851b3372",
+      "revision": "e34e8b848978e91851ecb1bead9d9c1928e883bd",
       "upstreamPath": "WrathCombo/Services/IPC/Utility.cs",
       "gitBlob": "849258d181a44c1260439302eb6dd313b8dc1d2b",
       "sha256": "a9052f1d81cf2ef4144617a6d11f5b2ac1ce6b8c08233d2a3eddac0efe51e068"
@@ -188,23 +188,23 @@
     {
       "path": "references/source/WrathCombo/WrathCombo/WrathCombo.cs",
       "repository": "https://github.com/PunishXIV/WrathCombo",
-      "revision": "a457838183c3cf5a1065ccbd3d70afd1851b3372",
+      "revision": "e34e8b848978e91851ecb1bead9d9c1928e883bd",
       "upstreamPath": "WrathCombo/WrathCombo.cs",
-      "gitBlob": "95a62a09fdfd93c44180f7258956052b52ad4be8",
-      "sha256": "1d8eca932d470f1136cdb4a2df1a1d5c17686f036f6110089e1da3908384cc76"
+      "gitBlob": "f3c29339113a103bb34726006ec5aafe32f1ab9c",
+      "sha256": "ee059eff68477b446d71c4fb10841a2b0eae4e45d9461c9e6ed2d988786ec319"
     },
     {
       "path": "references/source/WrathCombo/WrathCombo/WrathCombo.csproj",
       "repository": "https://github.com/PunishXIV/WrathCombo",
-      "revision": "a457838183c3cf5a1065ccbd3d70afd1851b3372",
+      "revision": "e34e8b848978e91851ecb1bead9d9c1928e883bd",
       "upstreamPath": "WrathCombo/WrathCombo.csproj",
-      "gitBlob": "477345c283db98962d2b24d501beb480b63fbc3a",
-      "sha256": "8dada08040d20f9d1cf5f6bd9684d4ca1b7797cc3a152e1d2e5f36b446fc14cd"
+      "gitBlob": "a954605f333736fc66ee8a62df4289b74e02b478",
+      "sha256": "262a881def68c0998ef6243b0f652b5506eb04cfea932b0be782263475797a32"
     },
     {
       "path": "references/source/WrathCombo/WrathCombo/WrathCombo.json",
       "repository": "https://github.com/PunishXIV/WrathCombo",
-      "revision": "a457838183c3cf5a1065ccbd3d70afd1851b3372",
+      "revision": "e34e8b848978e91851ecb1bead9d9c1928e883bd",
       "upstreamPath": "WrathCombo/WrathCombo.json",
       "gitBlob": "68f8cfc41f0d6a4466db65a6087176d018ec29fb",
       "sha256": "5a26e034218518a732af167a9595eca5777b134fac2ef441cf29fe2112b0d354"
@@ -500,7 +500,7 @@
     {
       "path": "LICENSES/WrathCombo-BSD-3-Clause.txt",
       "repository": "https://github.com/PunishXIV/WrathCombo",
-      "revision": "a457838183c3cf5a1065ccbd3d70afd1851b3372",
+      "revision": "e34e8b848978e91851ecb1bead9d9c1928e883bd",
       "upstreamPath": "LICENSE",
       "gitBlob": "b352bae3c49332d5520c5bba2b2813b66f399b4c",
       "sha256": "9882c378f43128746d1391b090246ebf76ffdefbd920a1d56eab5cc65d3423bc"
@@ -530,7 +530,7 @@
     {
       "path": "references/source/WrathCombo/WrathCombo/Commands.cs",
       "repository": "https://github.com/PunishXIV/WrathCombo",
-      "revision": "a457838183c3cf5a1065ccbd3d70afd1851b3372",
+      "revision": "e34e8b848978e91851ecb1bead9d9c1928e883bd",
       "upstreamPath": "WrathCombo/Commands.cs",
       "gitBlob": "66f61f9167033c30901a8b8895a06996419f58dc",
       "sha256": "9fe9110893c6d79c2777320a2f9d871f684979700635310da0a02ccab7467463"
@@ -538,7 +538,7 @@
     {
       "path": "references/source/WrathCombo/WrathCombo/Core/ConfigurationHelper.cs",
       "repository": "https://github.com/PunishXIV/WrathCombo",
-      "revision": "a457838183c3cf5a1065ccbd3d70afd1851b3372",
+      "revision": "e34e8b848978e91851ecb1bead9d9c1928e883bd",
       "upstreamPath": "WrathCombo/Core/ConfigurationHelper.cs",
       "gitBlob": "334873fc1a6b895ae6f71e329f5126158ead6df1",
       "sha256": "b80446123551cd807335863d292d8e8a2fd5dea6efc8d22816674cc097792f8c"
@@ -546,23 +546,23 @@
     {
       "path": "references/source/WrathCombo/WrathCombo/Data/Conflicts/ConflictingPluginsChecks.cs",
       "repository": "https://github.com/PunishXIV/WrathCombo",
-      "revision": "a457838183c3cf5a1065ccbd3d70afd1851b3372",
+      "revision": "e34e8b848978e91851ecb1bead9d9c1928e883bd",
       "upstreamPath": "WrathCombo/Data/Conflicts/ConflictingPluginsChecks.cs",
-      "gitBlob": "24e20daf92266bd004158bee5f211b6964db44a5",
-      "sha256": "c732b9400712eacc8f3e1fb61aff230c1cb512ec81977c95b7b13425e3d52d49"
+      "gitBlob": "21f587a5abcba5bb0308700893dde01b0550607a",
+      "sha256": "0306ee04baf0ffa96c74251ea29f8bdc6094086f1bdbb94222c789d4b41a6586"
     },
     {
       "path": "references/source/WrathCombo/WrathCombo/Services/IPC_Subscriber/BossMod.cs",
       "repository": "https://github.com/PunishXIV/WrathCombo",
-      "revision": "a457838183c3cf5a1065ccbd3d70afd1851b3372",
+      "revision": "e34e8b848978e91851ecb1bead9d9c1928e883bd",
       "upstreamPath": "WrathCombo/Services/IPC_Subscriber/BossMod.cs",
-      "gitBlob": "4f81d4f6ed99a733d9f554e34e5466cb32378988",
-      "sha256": "c668dd41984a50ee94957980fac280af4e7a1aa176a07a9a415e4549b9738824"
+      "gitBlob": "0e9de4c3a1420ff9e359d986430e360f4415b357",
+      "sha256": "8a3ae182f90a2e54947244131eddf73e3da971b560bebe0289b8b491571bc643"
     },
     {
       "path": "references/source/WrathCombo/WrathCombo/Services/IPC_Subscriber/Orbwalker.cs",
       "repository": "https://github.com/PunishXIV/WrathCombo",
-      "revision": "a457838183c3cf5a1065ccbd3d70afd1851b3372",
+      "revision": "e34e8b848978e91851ecb1bead9d9c1928e883bd",
       "upstreamPath": "WrathCombo/Services/IPC_Subscriber/Orbwalker.cs",
       "gitBlob": "d0e97421e5ff04469030e93abfd2f4cb4e7d8c67",
       "sha256": "e3a5bd26a1acdab14f89de07201bca4c543428831e4add5f82026c4992d099a1"

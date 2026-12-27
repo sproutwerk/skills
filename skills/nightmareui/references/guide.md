@@ -11,21 +11,18 @@ This skill tracks:
 
 | What | Pin |
 |---|---|
-| `NightmareXIV/NightmareUI` `main` | commit `aae510d` (2026-06-18), csproj `Version 1.0.0.0`, `Microsoft.NET.Sdk`, `net10.0-windows7.0`, `PackageReference ECommons 3.2.0.10` |
+| `NightmareXIV/NightmareUI` `main` | commit `4aa5db4` (2026-12-01), csproj `Version 1.0.0.0`, `Microsoft.NET.Sdk`, `net10.0-windows7.0`, `PackageReference ECommons 3.2.0.10` |
 | `NightmareXIV/NightmareUI.OtterGuiWrapper` `main` | commit `371b1f9` (2026-05-30), same SDK/TFM, `PackageReference ECommons 3.0.0.2` |
 | `Limiana/OtterGui` (the fork the wrapper is built against) | commit `a08fda6` (2026-05-30), `Dalamud.NET.Sdk/14.0.1`, Apache-2.0; read only, not mirrored |
-| `NightmareXIV/ECommons` `master` | commit `bc38dc7` (2026-11-08), `BaseVersion 3.2.1.26`; read only to resolve symbols |
+| `NightmareXIV/ECommons` `master` | commit `534c249` (2026-12-26), `BaseVersion 3.2.1.31`; read only to resolve symbols |
 | `goatcorp/Dalamud` `master` | commit `43b3411` (2026-11-10), `DalamudVersion 15.0.3.9`, API 15; read only |
-| Consumers | `PunishXIV/AutoRetainer` `cc020df` (2026-08-28), `PunishXIV/Splatoon` `f396ef6` (2026-11-13) |
+| Earlier consumer examples | `PunishXIV/AutoRetainer` `cc020df` (2026-08-28), `PunishXIV/Splatoon` `f396ef6` (2026-11-13) |
 
-Submodule pins in the consumers: AutoRetainer pins NightmareUI `aae510d`, the wrapper `371b1f9`,
-OtterGui `a08fda6`, ECommons `e6be8f0`; Splatoon pins NightmareUI `aae510d`, ECommons `26d30b9`.
-Both consumers pin exactly the commits mirrored here and declare `DalamudApiLevel 15`. GitHub
-reports `pushed_at 2026-07-31` for both NightmareUI repos while `main` is older; each repo also
-has branches `tw` and `tw13`, which are not covered here.
-
-Pins last checked 2026-11-13: the two mirrored repos, the OtterGui fork and AutoRetainer had not moved;
-ECommons, Dalamud and Splatoon were re-read at their new heads.
+On 2026-12-26, AutoRetainer `a166577` and Splatoon `f1b2d94` both pinned
+NightmareUI `aae510d`. The bundled `4aa5db4` switches `WorldSelector` to
+`GetVisualPublicWorlds`. Check that method before upgrading a consumer.
+AutoRetainer pins the wrapper at `371b1f9`, OtterGui at `a08fda6` and
+ECommons at `bd8644a`. Splatoon uses ECommons `26d30b9`.
 
 Everything named below was read from those checkouts. **Nothing was compiled or run in game.**
 Statements about runtime behaviour are readings of the source; items that reading could not settle

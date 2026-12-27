@@ -1,6 +1,6 @@
-Dalamud/Configuration/Internal/AutoUpdatePreference.cs:20: public enum OptKind
-Dalamud/Configuration/Internal/DalamudConfiguration.cs:63: public delegate void DalamudConfigurationSavedDelegate(DalamudConfiguration dalamudConfiguration);
 Dalamud/Configuration/IPluginConfiguration.cs:6: public interface IPluginConfiguration
+Dalamud/Configuration/Internal/AutoUpdatePreference.cs:20: public enum OptKind
+Dalamud/Configuration/Internal/DalamudConfiguration.cs:64: public delegate void DalamudConfigurationSavedDelegate(DalamudConfiguration dalamudConfiguration);
 Dalamud/Configuration/PluginConfigurations.cs:15: public sealed class PluginConfigurations
 Dalamud/Console/ConsoleEntry.cs:8: public interface IConsoleEntry
 Dalamud/Console/ConsoleEntry.cs:24: public interface IConsoleCommand : IConsoleEntry
@@ -17,7 +17,6 @@ Dalamud/Game/Addon/Events/AddonEventListener.cs:40: public delegate void Receive
 Dalamud/Game/Addon/Events/EventDataTypes/AddonEventData.cs:6: public class AddonEventData
 Dalamud/Game/Addon/Events/EventDataTypes/AddonMouseEventData.cs:10: public unsafe class AddonMouseEventData : AddonEventData
 Dalamud/Game/Addon/Events/IAddonEventHandle.cs:6: public interface IAddonEventHandle
-Dalamud/Game/Addon/Lifecycle/AddonArgsType.cs:6: public enum AddonArgsType
 Dalamud/Game/Addon/Lifecycle/AddonArgTypes/AddonArgs.cs:9: public class AddonArgs
 Dalamud/Game/Addon/Lifecycle/AddonArgTypes/AddonCloseArgs.cs:6: public class AddonCloseArgs : AddonArgs
 Dalamud/Game/Addon/Lifecycle/AddonArgTypes/AddonFocusChangedArgs.cs:6: public class AddonFocusChangedArgs : AddonArgs
@@ -27,13 +26,14 @@ Dalamud/Game/Addon/Lifecycle/AddonArgTypes/AddonRefreshArgs.cs:13: public class 
 Dalamud/Game/Addon/Lifecycle/AddonArgTypes/AddonRequestedUpdateArgs.cs:6: public class AddonRequestedUpdateArgs : AddonArgs
 Dalamud/Game/Addon/Lifecycle/AddonArgTypes/AddonSetupArgs.cs:13: public class AddonSetupArgs : AddonArgs
 Dalamud/Game/Addon/Lifecycle/AddonArgTypes/AddonShowArgs.cs:6: public class AddonShowArgs : AddonArgs
+Dalamud/Game/Addon/Lifecycle/AddonArgsType.cs:6: public enum AddonArgsType
 Dalamud/Game/Addon/Lifecycle/AddonEvent.cs:10: public enum AddonEvent
-Dalamud/Game/Agent/AgentArgsType.cs:6: public enum AgentArgsType
 Dalamud/Game/Agent/AgentArgTypes/AgentArgs.cs:8: public unsafe class AgentArgs
 Dalamud/Game/Agent/AgentArgTypes/AgentClassJobChangeArgs.cs:6: public class AgentClassJobChangeArgs : AgentArgs
 Dalamud/Game/Agent/AgentArgTypes/AgentGameEventArgs.cs:6: public class AgentGameEventArgs : AgentArgs
 Dalamud/Game/Agent/AgentArgTypes/AgentLevelChangeArgs.cs:6: public class AgentLevelChangeArgs : AgentArgs
 Dalamud/Game/Agent/AgentArgTypes/AgentReceiveEventArgs.cs:13: public class AgentReceiveEventArgs : AgentArgs
+Dalamud/Game/Agent/AgentArgsType.cs:6: public enum AgentArgsType
 Dalamud/Game/Agent/AgentEvent.cs:6: public enum AgentEvent
 Dalamud/Game/Agent/AgentLifecycleEventListener.cs:8: public class AgentLifecycleEventListener
 Dalamud/Game/BaseAddressResolver.cs:12: public abstract class BaseAddressResolver
@@ -115,15 +115,15 @@ Dalamud/Game/Config/UiControlOption.cs:10: public enum UiControlOption
 Dalamud/Game/DutyState/DutyStateEventArgs.cs:11: public interface IDutyStateEventArgs
 Dalamud/Game/Gui/ContextMenu/ContextMenuType.cs:7: public enum ContextMenuType
 Dalamud/Game/Gui/ContextMenu/MenuArgs.cs:13: public interface IMenuArgs
-Dalamud/Game/Gui/ContextMenu/MenuItemClickedArgs.cs:13: public interface IMenuItemClickedArgs : IMenuArgs
 Dalamud/Game/Gui/ContextMenu/MenuItem.cs:11: public interface IMenuItem
 Dalamud/Game/Gui/ContextMenu/MenuItem.cs:84: public sealed record MenuItem : IMenuItem
+Dalamud/Game/Gui/ContextMenu/MenuItemClickedArgs.cs:13: public interface IMenuItemClickedArgs : IMenuArgs
 Dalamud/Game/Gui/ContextMenu/MenuOpenedArgs.cs:11: public interface IMenuOpenedArgs : IMenuArgs
 Dalamud/Game/Gui/ContextMenu/MenuTarget.cs:7: public abstract class MenuTarget
 Dalamud/Game/Gui/ContextMenu/MenuTargetDefault.cs:16: public sealed unsafe class MenuTargetDefault : MenuTarget
 Dalamud/Game/Gui/ContextMenu/MenuTargetInventory.cs:10: public sealed unsafe class MenuTargetInventory : MenuTarget
-Dalamud/Game/Gui/Dtr/DtrBarEntry.cs:16: public interface IReadOnlyDtrBarEntry
-Dalamud/Game/Gui/Dtr/DtrBarEntry.cs:67: public interface IDtrBarEntry : IReadOnlyDtrBarEntry, IDisposable
+Dalamud/Game/Gui/Dtr/DtrBarEntry.cs:17: public interface IReadOnlyDtrBarEntry
+Dalamud/Game/Gui/Dtr/DtrBarEntry.cs:68: public interface IDtrBarEntry : IReadOnlyDtrBarEntry, IDisposable
 Dalamud/Game/Gui/Dtr/DtrInteractionEvent.cs:10: public class DtrInteractionEvent
 Dalamud/Game/Gui/Dtr/DtrInteractionTypes.cs:6: public enum MouseClickType
 Dalamud/Game/Gui/Dtr/DtrInteractionTypes.cs:23: public enum ClickModifierKeys
@@ -175,6 +175,7 @@ Dalamud/Game/Marketboard/Network/Structures/MarketBoardHistory.cs:85: public cla
 Dalamud/Game/Marketboard/Network/Structures/MarketBoardPurchase.cs:9: public class MarketBoardPurchase : IMarketBoardPurchase
 Dalamud/Game/Marketboard/Network/Structures/MarketBoardPurchaseHandler.cs:9: public class MarketBoardPurchaseHandler : IMarketBoardPurchaseHandler
 Dalamud/Game/Marketboard/Network/Structures/MarketTaxRates.cs:9: public class MarketTaxRates : IMarketTaxRates
+Dalamud/Game/NativeUi/IOverlayNode.cs:11: public interface IOverlayNode
 Dalamud/Game/NativeWrapper/AgentInterfacePtr.cs:13: public readonly unsafe struct AgentInterfacePtr(nint address) : IEquatable<AgentInterfacePtr>
 Dalamud/Game/NativeWrapper/AtkUnitBasePtr.cs:17: public readonly unsafe struct AtkUnitBasePtr(nint address) : IEquatable<AtkUnitBasePtr>
 Dalamud/Game/NativeWrapper/AtkValuePtr.cs:14: public readonly unsafe struct AtkValuePtr(nint address) : IEquatable<AtkValuePtr>
@@ -196,6 +197,7 @@ Dalamud/Game/Text/SeStringHandling/ITextProvider.cs:6: public interface ITextPro
 Dalamud/Game/Text/SeStringHandling/Payload.cs:22: public abstract partial class Payload
 Dalamud/Game/Text/SeStringHandling/Payload.cs:227: public abstract partial class Payload
 Dalamud/Game/Text/SeStringHandling/Payload.cs:247: public enum EmbeddedInfoType
+Dalamud/Game/Text/SeStringHandling/PayloadType.cs:6: public enum PayloadType
 Dalamud/Game/Text/SeStringHandling/Payloads/AutoTranslatePayload.cs:16: public class AutoTranslatePayload : Payload, ITextProvider
 Dalamud/Game/Text/SeStringHandling/Payloads/DalamudLinkPayload.cs:15: public class DalamudLinkPayload : Payload
 Dalamud/Game/Text/SeStringHandling/Payloads/EmphasisItalicPayload.cs:13: public class EmphasisItalicPayload : Payload
@@ -213,15 +215,21 @@ Dalamud/Game/Text/SeStringHandling/Payloads/StatusPayload.cs:16: public class St
 Dalamud/Game/Text/SeStringHandling/Payloads/TextPayload.cs:12: public class TextPayload : Payload, ITextProvider
 Dalamud/Game/Text/SeStringHandling/Payloads/UIForegroundPayload.cs:17: public class UIForegroundPayload : Payload
 Dalamud/Game/Text/SeStringHandling/Payloads/UIGlowPayload.cs:17: public class UIGlowPayload : Payload
-Dalamud/Game/Text/SeStringHandling/PayloadType.cs:6: public enum PayloadType
-Dalamud/Game/Text/SeStringHandling/SeStringBuilder.cs:11: public class SeStringBuilder
 Dalamud/Game/Text/SeStringHandling/SeString.cs:21: public class SeString
+Dalamud/Game/Text/SeStringHandling/SeStringBuilder.cs:11: public class SeStringBuilder
 Dalamud/Game/Text/XivChatEntry.cs:8: public sealed class XivChatEntry
 Dalamud/Game/Text/XivChatType.cs:6: public enum XivChatType : ushort
 Dalamud/Game/Text/XivChatTypeExtensions.cs:8: public static class XivChatTypeExtensions
 Dalamud/Game/Text/XivChatTypeInfoAttribute.cs:7: public class XivChatTypeInfoAttribute : Attribute
-Dalamud/Hooking/AsmHookBehaviour.cs:7: public enum AsmHookBehaviour
+Dalamud/Game/Tooltip/Classes/TooltipType.cs:8: public enum TooltipType
+Dalamud/Game/Tooltip/Enums/ImageAlignment.cs:9: public enum ImageAlignment
+Dalamud/Game/Tooltip/StyleOptions/ImageOptions.cs:12: public class ImageOptions
+Dalamud/Game/Tooltip/StyleOptions/TextOptions.cs:12: public class TextOptions
+Dalamud/Game/Tooltip/TooltipArgTypes/ItemTooltipArgs.cs:25: public unsafe class ItemTooltipArgs : TooltipArgs
+Dalamud/Game/Tooltip/TooltipArgTypes/ItemTooltipArgs.cs:552: public unsafe class StringArrayHelper : IEnumerable<ReadOnlySeString>
+Dalamud/Game/Tooltip/TooltipArgTypes/TooltipArgs.cs:17: public abstract class TooltipArgs
 Dalamud/Hooking/AsmHook.cs:14: public sealed class AsmHook : IDisposable, IDalamudHook
+Dalamud/Hooking/AsmHookBehaviour.cs:7: public enum AsmHookBehaviour
 Dalamud/Hooking/Hook.cs:22: public abstract class Hook<T> : IDalamudHook where T : Delegate
 Dalamud/Hooking/IDalamudHook.cs:6: public interface IDalamudHook : IDisposable
 Dalamud/Hooking/Internal/Unhooker.cs:10: public class Unhooker
@@ -247,7 +255,6 @@ Dalamud/Interface/ColorHelpers.cs:12: public static class ColorHelpers
 Dalamud/Interface/ColorHelpers.cs:332: public record struct HsvaColor(float H, float S, float V, float A);
 Dalamud/Interface/Colors/ImGuiColors.cs:8: public static class ImGuiColors
 Dalamud/Interface/Components/ImGuiComponents.ColorPickerWithPalette.cs:12: public static partial class ImGuiComponents
-Dalamud/Interface/Components/ImGuiComponents.cs:6: public static partial class ImGuiComponents
 Dalamud/Interface/Components/ImGuiComponents.DisabledButton.cs:11: public static partial class ImGuiComponents
 Dalamud/Interface/Components/ImGuiComponents.HelpMarker.cs:11: public static partial class ImGuiComponents
 Dalamud/Interface/Components/ImGuiComponents.IconButton.cs:12: public static partial class ImGuiComponents
@@ -255,6 +262,7 @@ Dalamud/Interface/Components/ImGuiComponents.IconButtonSelect.cs:13: public stat
 Dalamud/Interface/Components/ImGuiComponents.Test.cs:8: public static partial class ImGuiComponents
 Dalamud/Interface/Components/ImGuiComponents.TextWithLabel.cs:9: public static partial class ImGuiComponents
 Dalamud/Interface/Components/ImGuiComponents.ToggleSwitch.cs:10: public static partial class ImGuiComponents
+Dalamud/Interface/Components/ImGuiComponents.cs:6: public static partial class ImGuiComponents
 Dalamud/Interface/DalamudWindowOpenKinds.cs:6: public enum PluginInstallerOpenKind
 Dalamud/Interface/DalamudWindowOpenKinds.cs:37: public enum SettingsOpenKind
 Dalamud/Interface/DragDrop/DragDropInterop.cs:18: public interface IDropTarget
@@ -285,8 +293,8 @@ Dalamud/Interface/GameFonts/FdtReader.cs:210: public unsafe struct FontTableHead
 Dalamud/Interface/GameFonts/FdtReader.cs:267: public struct FontTableEntry : IComparable<FontTableEntry>
 Dalamud/Interface/GameFonts/FdtReader.cs:360: public unsafe struct KerningTableHeader
 Dalamud/Interface/GameFonts/FdtReader.cs:382: public struct KerningTableEntry : IComparable<KerningTableEntry>
-Dalamud/Interface/GameFonts/GameFontFamilyAndSize.cs:6: public enum GameFontFamilyAndSize
 Dalamud/Interface/GameFonts/GameFontFamily.cs:6: public enum GameFontFamily
+Dalamud/Interface/GameFonts/GameFontFamilyAndSize.cs:6: public enum GameFontFamilyAndSize
 Dalamud/Interface/GameFonts/GameFontLayoutPlan.cs:11: public class GameFontLayoutPlan
 Dalamud/Interface/GameFonts/GameFontLayoutPlan.cs:16: public enum HorizontalAlignment
 Dalamud/Interface/GameFonts/GameFontLayoutPlan.cs:91: public class Element
@@ -323,16 +331,16 @@ Dalamud/Interface/ImGuiBackend/Helpers/ImGuiViewportHelpers.cs:112: public deleg
 Dalamud/Interface/ImGuiBackend/Helpers/ImGuiViewportHelpers.cs:119: public delegate void SetImeInputPosDelegate(ImGuiViewportPtr viewport, Vector2 pos);
 Dalamud/Interface/ImGuiBackend/Helpers/ImGuiViewportHelpers.cs:126: public delegate float GetWindowDpiScaleDelegate(ImGuiViewportPtr viewport);
 Dalamud/Interface/ImGuiBackend/Helpers/ImGuiViewportHelpers.cs:132: public delegate void ChangedViewportDelegate(ImGuiViewportPtr viewport);
-Dalamud/Interface/ImGuiFileDialog/FileDialog.cs:12: public partial class FileDialog
 Dalamud/Interface/ImGuiFileDialog/FileDialog.Files.cs:13: public partial class FileDialog
 Dalamud/Interface/ImGuiFileDialog/FileDialog.Files.cs:28: public enum SortingField
 Dalamud/Interface/ImGuiFileDialog/FileDialog.Filters.cs:9: public partial class FileDialog
 Dalamud/Interface/ImGuiFileDialog/FileDialog.Helpers.cs:6: public partial class FileDialog
-Dalamud/Interface/ImGuiFileDialog/FileDialogManager.cs:10: public class FileDialogManager
 Dalamud/Interface/ImGuiFileDialog/FileDialog.Structs.cs:13: public partial class FileDialog
-Dalamud/Interface/ImGuiFileDialog/FileDialog.UI.cs:16: public partial class FileDialog
+Dalamud/Interface/ImGuiFileDialog/FileDialog.UI.cs:18: public partial class FileDialog
+Dalamud/Interface/ImGuiFileDialog/FileDialog.cs:12: public partial class FileDialog
+Dalamud/Interface/ImGuiFileDialog/FileDialogManager.cs:10: public class FileDialogManager
 Dalamud/Interface/ImGuiFileDialog/ImGuiFileDialogFlags.cs:7: public enum ImGuiFileDialogFlags
-Dalamud/Interface/ImGuiFontChooserDialog/SingleFontChooserDialog.cs:29: public sealed class SingleFontChooserDialog : IDisposable
+Dalamud/Interface/ImGuiFontChooserDialog/SingleFontChooserDialog.cs:31: public sealed class SingleFontChooserDialog : IDisposable
 Dalamud/Interface/ImGuiNotification/EventArgs/INotificationClickArgs.cs:5: public interface INotificationClickArgs
 Dalamud/Interface/ImGuiNotification/EventArgs/INotificationDismissArgs.cs:5: public interface INotificationDismissArgs
 Dalamud/Interface/ImGuiNotification/EventArgs/INotificationDrawArgs.cs:7: public interface INotificationDrawArgs
@@ -367,16 +375,16 @@ Dalamud/Interface/Internal/ReShadeHandling/ReShadeAddonInterface.cs:207: public 
 Dalamud/Interface/Internal/ReShadeHandling/ReShadeAddonInterface.cs:229: public struct VTable
 Dalamud/Interface/Internal/SwapChainHelper.cs:18: public enum HookMode
 Dalamud/Interface/Internal/UiDebug/Browsing/AddonTree.AtkValues.cs:13: public unsafe partial class AddonTree
-Dalamud/Interface/Internal/UiDebug/Browsing/AddonTree.cs:21: public unsafe partial class AddonTree : IDisposable
 Dalamud/Interface/Internal/UiDebug/Browsing/AddonTree.FieldNames.cs:15: public unsafe partial class AddonTree
+Dalamud/Interface/Internal/UiDebug/Browsing/AddonTree.cs:21: public unsafe partial class AddonTree : IDisposable
 Dalamud/Interface/Internal/UiDebug/Browsing/Events.cs:17: public static class Events
-Dalamud/Interface/Internal/UiDebug/Browsing/TimelineTree.cs:26: public readonly unsafe partial struct TimelineTree
 Dalamud/Interface/Internal/UiDebug/Browsing/TimelineTree.KeyGroupColumn.cs:8: public readonly partial struct TimelineTree
 Dalamud/Interface/Internal/UiDebug/Browsing/TimelineTree.KeyGroupColumn.cs:13: public interface IKeyGroupColumn
 Dalamud/Interface/Internal/UiDebug/Browsing/TimelineTree.KeyGroupColumn.cs:35: public struct KeyGroupColumn<T> : IKeyGroupColumn
+Dalamud/Interface/Internal/UiDebug/Browsing/TimelineTree.cs:26: public readonly unsafe partial struct TimelineTree
 Dalamud/Interface/Internal/UiDebug/Utility/NodeBounds.cs:19: public unsafe struct NodeBounds
 Dalamud/Interface/Internal/Windows/BranchSwitcherWindow.cs:24: public class BranchSwitcherWindow : Window
-Dalamud/Interface/Internal/Windows/ChangelogWindow.cs:619: public static class AutoUpdate
+Dalamud/Interface/Internal/Windows/ChangelogWindow.cs:610: public static class AutoUpdate
 Dalamud/Interface/Internal/Windows/Data/Widgets/AddonLifecycleWidget.cs:13: public class AddonLifecycleWidget : IDataWindowWidget
 Dalamud/Interface/Internal/Windows/Data/Widgets/ExceptionWidget.cs:17: public class ExceptionWidget : IDataWindowWidget
 Dalamud/Interface/Internal/Windows/Data/Widgets/IconBrowserWidget.cs:18: public class IconBrowserWidget : IDataWindowWidget
@@ -394,10 +402,10 @@ Dalamud/Interface/ManagedFontAtlas/FontAtlasBuildStep.cs:8: public enum FontAtla
 Dalamud/Interface/ManagedFontAtlas/FontAtlasBuildStepDelegate.cs:14: public delegate void FontAtlasBuildStepDelegate(IFontAtlasBuildToolkit toolkit);
 Dalamud/Interface/ManagedFontAtlas/FontAtlasBuildToolkitUtilities.cs:12: public static class FontAtlasBuildToolkitUtilities
 Dalamud/Interface/ManagedFontAtlas/FontScaleMode.cs:9: public enum FontScaleMode
+Dalamud/Interface/ManagedFontAtlas/IFontAtlas.cs:13: public interface IFontAtlas : IDisposable
 Dalamud/Interface/ManagedFontAtlas/IFontAtlasBuildToolkit.cs:12: public interface IFontAtlasBuildToolkit
 Dalamud/Interface/ManagedFontAtlas/IFontAtlasBuildToolkitPostBuild.cs:10: public interface IFontAtlasBuildToolkitPostBuild : IFontAtlasBuildToolkit
 Dalamud/Interface/ManagedFontAtlas/IFontAtlasBuildToolkitPreBuild.cs:22: public interface IFontAtlasBuildToolkitPreBuild : IFontAtlasBuildToolkit
-Dalamud/Interface/ManagedFontAtlas/IFontAtlas.cs:13: public interface IFontAtlas : IDisposable
 Dalamud/Interface/ManagedFontAtlas/IFontHandle.cs:12: public interface IFontHandle : IDisposable
 Dalamud/Interface/ManagedFontAtlas/ILockedImFont.cs:10: public interface ILockedImFont : IDisposable
 Dalamud/Interface/ManagedFontAtlas/Internals/GamePrebakedFontHandle.cs:57: public interface IGameFontTextureProvider
@@ -444,10 +452,10 @@ Dalamud/Interface/Textures/DalamudTextureWrapExtensions.cs:6: public static clas
 Dalamud/Interface/Textures/ForwardingSharedImmediateTexture.cs:11: public class ForwardingSharedImmediateTexture : ISharedImmediateTexture
 Dalamud/Interface/Textures/GameIconLookup.cs:8: public readonly record struct GameIconLookup
 Dalamud/Interface/Textures/IBitmapCodecInfo.cs:6: public interface IBitmapCodecInfo
+Dalamud/Interface/Textures/ISharedImmediateTexture.cs:16: public interface ISharedImmediateTexture
 Dalamud/Interface/Textures/ImGuiViewportTextureArgs.cs:10: public record struct ImGuiViewportTextureArgs()
 Dalamud/Interface/Textures/Internal/IconNotFoundException.cs:6: public class IconNotFoundException : Exception
 Dalamud/Interface/Textures/Internal/TextureManager.BlameTracker.cs:23: public interface IBlameableDalamudTextureWrap : IDalamudTextureWrap
-Dalamud/Interface/Textures/ISharedImmediateTexture.cs:16: public interface ISharedImmediateTexture
 Dalamud/Interface/Textures/RawImageSpecification.cs:6: public record struct RawImageSpecification
 Dalamud/Interface/Textures/TextureModificationArgs.cs:11: public record struct TextureModificationArgs()
 Dalamud/Interface/Textures/TextureWraps/ForwardingTextureWrap.cs:13: public abstract class ForwardingTextureWrap : IDalamudTextureWrap
@@ -590,8 +598,8 @@ Dalamud/Plugin/IAsyncDalamudPlugin.cs:10: public interface IAsyncDalamudPlugin :
 Dalamud/Plugin/IDalamudPlugin.cs:7: public interface IDalamudPlugin : IDisposable
 Dalamud/Plugin/IDalamudPluginInterface.cs:25: public interface IDalamudPluginInterface : IServiceProvider
 Dalamud/Plugin/InstalledPluginState.cs:9: public interface IExposedPlugin
-Dalamud/Plugin/Internal/PluginManager.cs:1908: public record PluginUpdateProgress(int PluginsProcessed, int TotalPlugins, IPluginManifest CurrentPluginManifest);
-Dalamud/Plugin/Internal/PluginManager.cs:1914: public class StartupLoadTracker
+Dalamud/Plugin/Internal/PluginManager.cs:1945: public record PluginUpdateProgress(int PluginsProcessed, int TotalPlugins, IPluginManifest CurrentPluginManifest);
+Dalamud/Plugin/Internal/PluginManager.cs:1951: public class StartupLoadTracker
 Dalamud/Plugin/Internal/PluginValidator.cs:19: public enum ValidationSeverity
 Dalamud/Plugin/Internal/PluginValidator.cs:40: public interface IValidationProblem
 Dalamud/Plugin/Internal/PluginValidator.cs:108: public class NoConfigUiProblem : IValidationProblem
@@ -679,6 +687,7 @@ Dalamud/Plugin/Services/IJobGauges.cs:8: public interface IJobGauges : IDalamudS
 Dalamud/Plugin/Services/IKeyState.cs:46: public interface IKeyState : IDalamudService
 Dalamud/Plugin/Services/IMarketBoard.cs:8: public interface IMarketBoard : IDalamudService
 Dalamud/Plugin/Services/INamePlateGui.cs:10: public interface INamePlateGui : IDalamudService
+Dalamud/Plugin/Services/INativeOverlayProvider.cs:8: public interface INativeOverlayProvider : IDalamudService
 Dalamud/Plugin/Services/INotificationManager.cs:6: public interface INotificationManager : IDalamudService
 Dalamud/Plugin/Services/IObjectTable.cs:11: public interface IObjectTable : IDalamudService, IEnumerable<IGameObject>
 Dalamud/Plugin/Services/IPartyFinderGui.cs:8: public interface IPartyFinderGui : IDalamudService
@@ -686,8 +695,8 @@ Dalamud/Plugin/Services/IPartyList.cs:10: public interface IPartyList : IDalamud
 Dalamud/Plugin/Services/IPlayerState.cs:15: public interface IPlayerState : IDalamudService
 Dalamud/Plugin/Services/IPluginLog.cs:11: public interface IPluginLog : IDalamudService
 Dalamud/Plugin/Services/IReliableFileStorage.cs:23: public interface IReliableFileStorage : IDalamudService
-Dalamud/Plugin/Services/ISelfTestRegistry.cs:49: public interface ISelfTestRegistry : IDalamudService
 Dalamud/Plugin/Services/ISeStringEvaluator.cs:12: public interface ISeStringEvaluator : IDalamudService
+Dalamud/Plugin/Services/ISelfTestRegistry.cs:49: public interface ISelfTestRegistry : IDalamudService
 Dalamud/Plugin/Services/ISigScanner.cs:10: public interface ISigScanner : IDalamudService
 Dalamud/Plugin/Services/ITargetManager.cs:8: public interface ITargetManager : IDalamudService
 Dalamud/Plugin/Services/ITextureProvider.cs:36: public interface ITextureProvider : IDalamudService
@@ -695,6 +704,7 @@ Dalamud/Plugin/Services/ITextureReadbackProvider.cs:12: public interface ITextur
 Dalamud/Plugin/Services/ITextureSubstitutionProvider.cs:8: public interface ITextureSubstitutionProvider : IDalamudService
 Dalamud/Plugin/Services/ITitleScreenMenu.cs:11: public interface ITitleScreenMenu : IDalamudService
 Dalamud/Plugin/Services/IToastGui.cs:9: public interface IToastGui : IDalamudService
+Dalamud/Plugin/Services/ITooltip.cs:9: public interface ITooltip : IDalamudService
 Dalamud/Plugin/Services/IUnlockState.cs:13: public interface IUnlockState : IDalamudService
 Dalamud/Plugin/VersionInfo/IDalamudVersionInfo.cs:6: public interface IDalamudVersionInfo
 Dalamud/SafeMemory.cs:15: public static class SafeMemory
@@ -722,8 +732,8 @@ Dalamud/Support/DalamudReleases.cs:53: public class DalamudVersionInfo
 Dalamud/Support/Troubleshooting.cs:24: public static class Troubleshooting
 Dalamud/Utility/ActionKindExtensions.cs:8: public static class ActionKindExtensions
 Dalamud/Utility/AsyncUtils.cs:11: public static class AsyncUtils
-Dalamud/Utility/ClientLanguageExtensions.cs:8: public static class ClientLanguageExtensions
 Dalamud/Utility/CStringExtensions.cs:15: public static class CStringExtensions
+Dalamud/Utility/ClientLanguageExtensions.cs:8: public static class ClientLanguageExtensions
 Dalamud/Utility/DateTimeSpanExtensions.cs:14: public static class DateTimeSpanExtensions
 Dalamud/Utility/Debouncer.cs:11: public interface IDebouncer : IDisposable
 Dalamud/Utility/DiagnosticUtil.cs:9: public static class DiagnosticUtil
@@ -744,7 +754,7 @@ Dalamud/Utility/ReadOnlySePayloadSpanExtensions.cs:14: public static class ReadO
 Dalamud/Utility/ReadOnlySeStringExtensions.cs:8: public static class ReadOnlySeStringExtensions
 Dalamud/Utility/ReadOnlySeStringSpanExtensions.cs:11: public static class ReadOnlySeStringSpanExtensions
 Dalamud/Utility/ReadOnlySpanExtensions.cs:6: public static class ReadOnlySpanExtensions
-Dalamud/Utility/RentedSeStringBuilder.cs:21: public readonly struct RentedSeStringBuilder() : IResettable, IDisposable
+Dalamud/Utility/RentedSeStringBuilder.cs:24: public readonly struct RentedSeStringBuilder() : IResettable, IDisposable
 Dalamud/Utility/ScopedSyncRoot.cs:8: public class ScopedSyncRoot : IDisposable
 Dalamud/Utility/SeStringBuilderExtensions.cs:19: public static class SeStringBuilderExtensions
 Dalamud/Utility/SeStringExtensions.cs:14: public static class SeStringExtensions

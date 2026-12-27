@@ -1,5 +1,9 @@
 ## Lifecycle (verified in `ScriptingProcessor.cs` / `SplatoonScript.cs`)
 
+In 3.9.2.34, `DisplayAttentionWindowRaw(string name, Action action)`
+accepts an explicit title. The one-argument overload derives it from the
+script name. Both honor the user's disabled-script list.
+
 Enable/disable is decided by `UpdateState()`, run after load, after the
 blacklist check, and on every `TerritoryChanged`:
 
@@ -36,7 +40,7 @@ not re-run OnEnable/OnDisable.
 | `OnObjectCreation(nint newObjectPtr)` | | |
 | `OnActorControl(uint sourceId, uint command, uint p1..p8, ulong targetId, byte replaying)` | every ActorControl packet | volatile data |
 | `OnActionEffectEvent(ActionEffectSet set)` | an ActionEffect packet arrives (the action is announced) | `OnActionEffect(...)` is obsolete |
-| `OnActionEffectApplied(ActionEffectSet set, int targetIndex, ActionEffectResult result)` | each entry of an EffectResult / EffectResultBasic packet, when HP, shield and statuses actually change (usually 0.5-2 s after the announcement) | once per target, and once more if the source is affected (`result.IsSource`). Check `result.HasActionEffect` first: when false, `set` is empty (DoT tick, fall damage, HP sync, or an action seen before load). Read effects from `result.Effects`, never `set.TargetEffects`. Fields in `host/ActionEffectResult.cs`. Not in hosts older than 3.9.2.32. |
+| `OnActionEffectApplied(ActionEffectSet set, int targetIndex, ActionEffectResult result)` | each entry of an EffectResult / EffectResultBasic packet, when HP, shield and statuses actually change (usually 0.5-2 s after the announcement) | once per target, and once more if the source is affected (`result.IsSource`). Check `result.HasActionEffect` first: when false, `set` is empty (DoT tick, fall damage, HP sync, or an action seen before load). Read effects from `result.Effects`, never `set.TargetEffects`. Fields in `host/ActionEffectResult.cs`. Not in hosts older than 3.9.2.34. |
 | `OnGainBuffEffect(uint sourceId, Status)` / `OnRemoveBuffEffect` / `OnUpdateBuffEffect` | a status is gained, removed or updated | found by comparing statuses each frame by default. The user can switch them to hook-based events (the experimental "Status events from hooks" setting, off by default and applied on plugin reload); those fire at the moment of change and a removed status then has no remaining time. |
 
 Other overridable members:
@@ -59,7 +63,7 @@ ECommons.Throttlers;` the bare name `EzThrottler.Throttle(...)` binds to the
 instance property, official scripts still prefix keys with
 `InternalData.FullName` — do the same), `Loc(en, jp, de, fr, cn)`,
 `InternalData` (`FullName`, `Name`, `Namespace`, `Path`, `GUID`, and
-`Overrides`, publicly readable since 3.9.2.32),
+`Overrides`, publicly readable since 3.9.2.34),
 `IsEnabled`, `Controller`.
 
 ## Controller (`host/Controller.cs`)

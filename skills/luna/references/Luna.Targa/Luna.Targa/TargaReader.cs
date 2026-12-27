@@ -1,12 +1,10 @@
-using System.Buffers;
-using System.Runtime.InteropServices;
 using Luna.Targa.Enums;
 using Luna.Targa.Structs;
 
 namespace Luna.Targa;
 
 /// <summary> An efficient, zero-allocation, zero-copy, in-memory reader for Targa files. </summary>
-public readonly unsafe ref struct TargaReader
+public readonly ref struct TargaReader
 {
     /// <summary> The original full image data. </summary>
     public readonly ReadOnlySpan<byte> Data;

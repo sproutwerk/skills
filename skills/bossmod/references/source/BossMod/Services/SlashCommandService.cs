@@ -74,6 +74,11 @@ internal sealed class SlashCommandService(
             }
         });
 
+        _slashCmd.AddSubcommand("follow").SetComplexHandler("<name>/slot<N>", "set specified player or slot as target for the FollowSlot module", FollowSlot);
+        _slashCmd.AddSubcommand("unfollow").SetSimpleHandler("reset FollowSlot module behavior to default", Unfollow);
+
+        _slashCmd.AddSubcommand("select-plan").SetComplexHandler("<name>/<index>", "set the active cdplan to one with the given name or index", SelectPlan);
+
         _slashCmd.AddSubcommand("helpme").SetSimpleHandler("gather diagnostic information", HelpMe);
 
         _slashCmd.Register();
@@ -166,6 +171,92 @@ internal sealed class SlashCommandService(
             SetOrToggleByName(preset, true, false);
             return true;
         });
+    }
+
+    private bool FollowSlot(ReadOnlySpan<char> masterString)
+    {
+        var ms = masterString.ToString();
+        var masterSlot = masterString.StartsWith("slot", StringComparison.OrdinalIgnoreCase) ? int.Parse(masterString[4..]) - 1 : Array.FindIndex(worldstateGlobal.Party.Members, m => worldstateGlobal.Actors.Find(m.InstanceId)?.Name == ms);
+        if (worldstateGlobal.Party[masterSlot] == null)
+        {
+            Service.ChatError($"Error: can't find {masterString} in our party");
+            return true;
+        }
+
+        var m = rotation.Presets.FirstOrDefault(p => p.Modules.Any(m => m.Type.FullName == "BossMod.Autorotation.MiscAI.FollowSlot"));
+        if (m == null)
+        {
+            Service.ChatMessage("FollowSlot isn't active, nothing to do.");
+            return true;
+        }
+
+        var mod = m.Modules.First(m => m.Type.FullName == "BossMod.Autorotation.MiscAI.FollowSlot");
+        mod.TransientSettings.Clear();
+        mod.TransientSettings.Add(new(default, 0, new StrategyValueInt() { Value = masterSlot }));
+        Service.ChatMessage($"Following slot {masterSlot}.");
+
+        return true;
+    }
+
+    private void Unfollow()
+    {
+        var m = rotation.Presets.FirstOrDefault(p => p.Modules.Any(m => m.Type.FullName == "BossMod.Autorotation.MiscAI.FollowSlot"));
+        if (m == null)
+        {
+            Service.ChatMessage("FollowSlot isn't active, nothing to do.");
+            return;
+        }
+
+        var mod = m.Modules.First(m => m.Type.FullName == "BossMod.Autorotation.MiscAI.FollowSlot");
+        mod.TransientSettings.Clear();
+        Service.ChatMessage("No longer following.");
+    }
+
+    private bool SelectPlan(ReadOnlySpan<char> args)
+    {
+        var arg = args.ToString();
+        if (bossmod.DrawnModule is not { } module)
+        {
+            Service.ChatError("select-plan can only be used while inside the instance.");
+            return true;
+        }
+
+        if (worldstateGlobal.Party.Player() is not { } player)
+        {
+            Service.PluginLog.Warning("slash command used, but player object is missing?");
+            return true;
+        }
+
+        var plans = rotation.Database.Plans.GetPlans(module.GetType(), player.Class);
+
+        void PickIndex(int ix)
+        {
+            if (ix >= -1 && ix < plans.Plans.Count)
+            {
+                plans.SelectedIndex = ix;
+                rotation.Database.Plans.ModifyManifest(module.GetType(), player.Class);
+                Service.ChatMessage($"Selected plan '{plans.Plans[ix].Name}' for encounter {module.GetType()}");
+                return;
+            }
+
+            Service.ChatError($"Invalid index. There are {plans.Plans.Count} plans available.");
+        }
+
+        var ix = plans.Plans.FindIndex(p => p.Name == arg);
+        if (ix >= 0)
+        {
+            PickIndex(ix);
+            return true;
+        }
+
+        if (int.TryParse(arg, System.Globalization.NumberStyles.AllowLeadingSign, System.Globalization.CultureInfo.InvariantCulture, out var index))
+        {
+            PickIndex(index);
+            return true;
+        }
+
+        Service.ChatMessage("Usage: /vbm select-plan # or /vbm select-plan <name>");
+        return true;
     }
 
     private void RegisterAISlashCommands(SlashCommandHandler cmd)

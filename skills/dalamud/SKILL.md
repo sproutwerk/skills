@@ -2,7 +2,8 @@
 name: dalamud
 description: "Create, port, debug, or review C# FFXIV Dalamud plugins. Use when working with Dalamud.NET.Sdk setup, IDalamudPlugin and IAsyncDalamudPlugin lifecycle, service injection, framework threading, hooks and signatures, IPC, SeString, Lumina sheets, addon events, dev-plugin loading, publishing requirements, or an API-level migration. For ImGui drawing APIs use the Dalamud ImGui skill."
 license: "MIT; bundled upstream files retain their own licenses, listed in references/NOTICE.md."
-compatibility: "Pinned reference: Dalamud 43b3411 (15.0.3.9, API 15; reviewed 2026-11-13), with API 9–16 migration notes. Match the target SDK, manifest API level, and runtime before using snapshot-specific APIs."
+metadata:
+  compatibility: "Pinned reference: Dalamud c55be22 (15.0.5.0, API 15; reviewed 2026-12-26), with API 9–16 migration notes. Match the target SDK, manifest API level, and runtime before using snapshot-specific APIs."
 ---
 
 # Dalamud plugin development

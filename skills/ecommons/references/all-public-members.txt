@@ -181,9 +181,10 @@ ECommons/Automation/NeoTaskManager/Tasks/FrameDelayTask.cs:9: public FrameDelayT
 ECommons/Automation/NeoTaskManager/Tasks/FrameDelayTask.cs:23: public static implicit operator TaskManagerTask(FrameDelayTask task) => task.Task;
 ECommons/Automation/NeoTaskManager/Tasks/NeoTasks.cs:21: public static unsafe class NeoTasks
 ECommons/Automation/NeoTaskManager/Tasks/NeoTasks.cs:23: public static TaskManagerTask ApproachObjectViaAutomove(Func<IGameObject> getObjectFunc, float distance = 4f, TaskManagerConfiguration? configuration = null)
-ECommons/Automation/NeoTaskManager/Tasks/NeoTasks.cs:66: public static TaskManagerTask InteractWithObject(Func<IGameObject> getObjectFunc, bool checkLos = false, TaskManagerConfiguration? configuration = null)
-ECommons/Automation/NeoTaskManager/Tasks/NeoTasks.cs:95: public static TaskManagerTask WaitForScreenAndPlayer(TaskManagerConfiguration? configuration = null)
-ECommons/Automation/NeoTaskManager/Tasks/NeoTasks.cs:100: public static TaskManagerTask WaitForNotOccupied(TaskManagerConfiguration? configuration = null)
+ECommons/Automation/NeoTaskManager/Tasks/NeoTasks.cs:66: public static TaskManagerTask InteractWithObject(Func<IGameObject?> getObjectFunc, bool checkLos = false, TaskManagerConfiguration? configuration = null)
+ECommons/Automation/NeoTaskManager/Tasks/NeoTasks.cs:95: public static TaskManagerTask TargetObject(Func<IGameObject?> getObjectFunc, TaskManagerConfiguration? configuration = null)
+ECommons/Automation/NeoTaskManager/Tasks/NeoTasks.cs:120: public static TaskManagerTask WaitForScreenAndPlayer(TaskManagerConfiguration? configuration = null)
+ECommons/Automation/NeoTaskManager/Tasks/NeoTasks.cs:125: public static TaskManagerTask WaitForNotOccupied(TaskManagerConfiguration? configuration = null)
 ECommons/Automation/UIInput/AtkEvent.cs:11: public unsafe partial struct AtkEvent
 ECommons/Automation/UIInput/AtkEvent.cs:13: [FieldOffset(0x0)] public FFXIVClientStructs.FFXIV.Component.GUI.AtkEvent CSEvent;
 ECommons/Automation/UIInput/AtkEvent.cs:14: [FieldOffset(0x0)] public AtkResNode* Node; // extra node param, unused a lot
@@ -501,16 +502,18 @@ ECommons/ExcelServices/ExcelActionHelper.cs:44: public static string GetActionNa
 ECommons/ExcelServices/ExcelItemHelper.cs:11: public static class ExcelItemHelper
 ECommons/ExcelServices/ExcelItemHelper.cs:20: public static Item? Get(int rowId) => Get((uint)rowId);
 ECommons/ExcelServices/ExcelItemHelper.cs:27: public static Item? Get(uint rowId) => Svc.Data.GetExcelSheet<Item>()!.GetRowOrDefault(rowId);
-ECommons/ExcelServices/ExcelItemHelper.cs:35: public static string GetName(uint id, bool includeID = false)
-ECommons/ExcelServices/ExcelItemHelper.cs:44: public static float GetCooldown(this Item item)
-ECommons/ExcelServices/ExcelItemHelper.cs:59: public static string GetName(this Item? item, bool includeID = false)
-ECommons/ExcelServices/ExcelItemHelper.cs:74: public static string GetName(this Item item, bool includeID = false) => GetName((Item?)item, includeID);
-ECommons/ExcelServices/ExcelItemHelper.cs:83: public static int GetStat(this Item item, BaseParamEnum param, bool isHq = false)
-ECommons/ExcelServices/ExcelItemHelper.cs:107: public static int GetStatCap(this InventoryItem item, BaseParamEnum baseParam)
-ECommons/ExcelServices/ExcelItemHelper.cs:122: public static int GetStatCap(this Item item, BaseParamEnum baseParam)
-ECommons/ExcelServices/ExcelItemHelper.cs:195: public static int GetStat(this InventoryItem item, BaseParamEnum param)
-ECommons/ExcelServices/ExcelItemHelper.cs:224: public static ItemRarity GetRarity(this Item item)
-ECommons/ExcelServices/ExcelItemHelper.cs:234: public static uint GetGCSeals(this Item item)
+ECommons/ExcelServices/ExcelItemHelper.cs:31: public Item? Data => Svc.Data.GetExcelSheet<Item>()!.GetRowOrDefault(value.ItemId);
+ECommons/ExcelServices/ExcelItemHelper.cs:34: public static bool IsEquippableBy(this Item item, Job job, int? level = null)
+ECommons/ExcelServices/ExcelItemHelper.cs:45: public static string GetName(uint id, bool includeID = false)
+ECommons/ExcelServices/ExcelItemHelper.cs:55: public static float GetCooldown(this Item item)
+ECommons/ExcelServices/ExcelItemHelper.cs:70: public static string GetName(this Item? item, bool includeID = false)
+ECommons/ExcelServices/ExcelItemHelper.cs:85: public static string GetName(this Item item, bool includeID = false) => GetName((Item?)item, includeID);
+ECommons/ExcelServices/ExcelItemHelper.cs:94: public static int GetStat(this Item item, BaseParamEnum param, bool isHq = false)
+ECommons/ExcelServices/ExcelItemHelper.cs:118: public static int GetStatCap(this InventoryItem item, BaseParamEnum baseParam)
+ECommons/ExcelServices/ExcelItemHelper.cs:133: public static int GetStatCap(this Item item, BaseParamEnum baseParam)
+ECommons/ExcelServices/ExcelItemHelper.cs:206: public static int GetStat(this InventoryItem item, BaseParamEnum param)
+ECommons/ExcelServices/ExcelItemHelper.cs:235: public static ItemRarity GetRarity(this Item item)
+ECommons/ExcelServices/ExcelItemHelper.cs:245: public static uint GetGCSeals(this Item item)
 ECommons/ExcelServices/ExcelJobHelper.cs:12: public static class ExcelJobHelper
 ECommons/ExcelServices/ExcelJobHelper.cs:14: public static readonly ReadOnlyDictionary<Job, Job> Upgrades = new Dictionary<Job, Job>()
 ECommons/ExcelServices/ExcelJobHelper.cs:27: public static Job GetUpgradedJob(this Job j)
@@ -554,27 +557,30 @@ ECommons/ExcelServices/ExcelTerritoryHelper.cs:113: public static string GetBG(u
 ECommons/ExcelServices/ExcelWorldHelper.cs:14: public static class ExcelWorldHelper
 ECommons/ExcelServices/ExcelWorldHelper.cs:17: public static World? GetWorldByName(string name) => Get(name);
 ECommons/ExcelServices/ExcelWorldHelper.cs:21: public static bool IsPublic(this World w)
-ECommons/ExcelServices/ExcelWorldHelper.cs:42: public static World? Get(string name, bool onlyPublic = false)
-ECommons/ExcelServices/ExcelWorldHelper.cs:54: public static World? Get(uint id, bool onlyPublic = false)
-ECommons/ExcelServices/ExcelWorldHelper.cs:65: public static bool TryGetWorldByName(string name, out World result) => TryGet(name, out result);
-ECommons/ExcelServices/ExcelWorldHelper.cs:67: public static bool TryGet(string name, out World result)
-ECommons/ExcelServices/ExcelWorldHelper.cs:74: public static bool TryGet(uint id, out World result)
-ECommons/ExcelServices/ExcelWorldHelper.cs:81: public static World[] GetPublicWorlds(Region? region = null)
-ECommons/ExcelServices/ExcelWorldHelper.cs:91: public static World[] GetPublicWorlds(uint dataCenter)
-ECommons/ExcelServices/ExcelWorldHelper.cs:96: public static WorldDCGroupType[] GetDataCenters(Region? region = null, bool checkForPublicWorlds = false)
-ECommons/ExcelServices/ExcelWorldHelper.cs:101: public static WorldDCGroupType[] GetDataCenters(System.Collections.Generic.IEnumerable<Region> regions, bool checkForPublicWorlds = false)
-ECommons/ExcelServices/ExcelWorldHelper.cs:107: public static World? GetWorldById(uint id) => Get(id);
-ECommons/ExcelServices/ExcelWorldHelper.cs:108: public static World? Get(uint id)
-ECommons/ExcelServices/ExcelWorldHelper.cs:112: public static World? Get(int id) => Get((uint)id);
-ECommons/ExcelServices/ExcelWorldHelper.cs:115: public static string GetWorldNameById(uint id) => GetName(id);
-ECommons/ExcelServices/ExcelWorldHelper.cs:117: public static string GetName(int id) => GetName((uint)id, false);
-ECommons/ExcelServices/ExcelWorldHelper.cs:119: public static string GetName(uint id) => GetName((uint)id, false);
-ECommons/ExcelServices/ExcelWorldHelper.cs:121: public static string GetName(int id, bool includeId) => GetName((uint)id, includeId);
-ECommons/ExcelServices/ExcelWorldHelper.cs:123: public static string GetName(uint id, bool includeId)
-ECommons/ExcelServices/ExcelWorldHelper.cs:129: public static World? GetPublicWorldById(uint id) => Get(id, true);
-ECommons/ExcelServices/ExcelWorldHelper.cs:132: public static string GetPublicWorldNameById(uint id) => Get(id, true)?.Name.ToString();
-ECommons/ExcelServices/ExcelWorldHelper.cs:135: public enum Region
-ECommons/ExcelServices/ExcelWorldHelper.cs:143: public static Region GetRegion(this World world)
+ECommons/ExcelServices/ExcelWorldHelper.cs:43: public static World? Get(string name, bool onlyPublic = false)
+ECommons/ExcelServices/ExcelWorldHelper.cs:55: public static World? Get(uint id, bool onlyPublic = false)
+ECommons/ExcelServices/ExcelWorldHelper.cs:66: public static bool TryGetWorldByName(string name, out World result) => TryGet(name, out result);
+ECommons/ExcelServices/ExcelWorldHelper.cs:68: public static bool TryGet(string name, out World result)
+ECommons/ExcelServices/ExcelWorldHelper.cs:75: public static bool TryGet(uint id, out World result)
+ECommons/ExcelServices/ExcelWorldHelper.cs:82: public static World[] GetPublicWorlds(Region? region = null)
+ECommons/ExcelServices/ExcelWorldHelper.cs:86: public static World[] GetVisualPublicWorlds(Region? region = null)
+ECommons/ExcelServices/ExcelWorldHelper.cs:96: public static World[] GetPublicWorlds(uint dataCenter)
+ECommons/ExcelServices/ExcelWorldHelper.cs:101: public static World[] GetVisualPublicWorlds(uint dataCenter)
+ECommons/ExcelServices/ExcelWorldHelper.cs:106: public static WorldDCGroupType[] GetDataCenters(Region? region = null, bool checkForPublicWorlds = false)
+ECommons/ExcelServices/ExcelWorldHelper.cs:111: public static WorldDCGroupType[] GetVisualDataCenters(Region? region = null, bool checkForPublicWorlds = false)
+ECommons/ExcelServices/ExcelWorldHelper.cs:116: public static WorldDCGroupType[] GetDataCenters(System.Collections.Generic.IEnumerable<Region> regions, bool checkForPublicWorlds = false)
+ECommons/ExcelServices/ExcelWorldHelper.cs:122: public static World? GetWorldById(uint id) => Get(id);
+ECommons/ExcelServices/ExcelWorldHelper.cs:123: public static World? Get(uint id)
+ECommons/ExcelServices/ExcelWorldHelper.cs:127: public static World? Get(int id) => Get((uint)id);
+ECommons/ExcelServices/ExcelWorldHelper.cs:130: public static string GetWorldNameById(uint id) => GetName(id);
+ECommons/ExcelServices/ExcelWorldHelper.cs:132: public static string GetName(int id) => GetName((uint)id, false);
+ECommons/ExcelServices/ExcelWorldHelper.cs:134: public static string GetName(uint id) => GetName((uint)id, false);
+ECommons/ExcelServices/ExcelWorldHelper.cs:136: public static string GetName(int id, bool includeId) => GetName((uint)id, includeId);
+ECommons/ExcelServices/ExcelWorldHelper.cs:138: public static string GetName(uint id, bool includeId)
+ECommons/ExcelServices/ExcelWorldHelper.cs:144: public static World? GetPublicWorldById(uint id) => Get(id, true);
+ECommons/ExcelServices/ExcelWorldHelper.cs:147: public static string GetPublicWorldNameById(uint id) => Get(id, true)?.Name.ToString();
+ECommons/ExcelServices/ExcelWorldHelper.cs:150: public enum Region
+ECommons/ExcelServices/ExcelWorldHelper.cs:158: public static Region GetRegion(this World world)
 ECommons/ExcelServices/Sheets/ExtendedBaseParam.cs:10: public readonly unsafe struct ExtendedBaseParam(ExcelPage page, uint offset, uint row) : IRowExtension<ExtendedBaseParam, BaseParam>
 ECommons/ExcelServices/Sheets/ExtendedBaseParam.cs:15: public ExcelPage ExcelPage => page;
 ECommons/ExcelServices/Sheets/ExtendedBaseParam.cs:16: public BaseParam BaseParam => new(page, offset, row);
@@ -1164,12 +1170,17 @@ ECommons/EzHookManager/EzPatch.cs:203: public override string ToString()
 ECommons/EzHookManager/EzPatchWithPointer.cs:8: public unsafe class EzPatchWithPointer<T> : EzPatch, IDisposable where T : unmanaged
 ECommons/EzHookManager/EzPatchWithPointer.cs:10: public readonly T* PointerRaw;
 ECommons/EzHookManager/EzPatchWithPointer.cs:12: public T PointerValue
-ECommons/EzHookManager/EzPatchWithPointer.cs:31: public EzPatchWithPointer(nint addr, Data patchData, nint pointerOffset, bool autoEnable = true, bool silent = false, bool restoreOriginal = false) : base(addr, patchData, autoEnable, silent)
-ECommons/EzHookManager/EzPatchWithPointer.cs:38: public EzPatchWithPointer(string signature, nint offset, Data patchData, nint pointerOffset, bool autoEnable = true, bool silent = false, bool restoreOriginal = false) : base(signature, offset, patchData, autoEnable, silent)
-ECommons/EzHookManager/EzPatchWithPointer.cs:64: public override void Dispose()
+ECommons/EzHookManager/EzPatchWithPointer.cs:29: public EzPatchWithPointer(nint addr, Data patchData, nint pointerOffset, bool autoEnable = true, bool silent = false, bool restoreOriginal = false) : base(addr, patchData, autoEnable, silent)
+ECommons/EzHookManager/EzPatchWithPointer.cs:35: public EzPatchWithPointer(string signature, nint offset, Data patchData, nint pointerOffset, bool autoEnable = true, bool silent = false, bool restoreOriginal = false) : base(signature, offset, patchData, autoEnable, silent)
+ECommons/EzHookManager/EzPatchWithPointer.cs:80: public override void Dispose()
 ECommons/EzHookManager/EzSignatureHelper.cs:9: public static class EzSignatureHelper
 ECommons/EzHookManager/EzSignatureHelper.cs:11: public static void Initialize(Object obj)
 ECommons/EzHookManager/EzSignatureHelper.cs:54: public static void Initialize(Type type)
+ECommons/EzHookManager/MemoryProtectionInfo.cs:10: public static unsafe class MemoryProtectionInfo
+ECommons/EzHookManager/MemoryProtectionInfo.cs:14: public readonly record struct MemoryRegionFlags(nuint BaseAddress, nuint RegionSize, string State, string BaseProtection, bool IsReadable, bool IsWritable, bool IsExecutable, bool HasGuard, bool HasNoCache, bool HasWriteCombine, bool IsCommitted, uint Protect)
+ECommons/EzHookManager/MemoryProtectionInfo.cs:16: public List<string> ActiveFlags => MakeFlagList(Protect & ~Modifiers, HasGuard, HasNoCache, HasWriteCombine);
+ECommons/EzHookManager/MemoryProtectionInfo.cs:18: public override string ToString()
+ECommons/EzHookManager/MemoryProtectionInfo.cs:34: public static MemoryRegionFlags? QueryRegionFlags(void* address)
 ECommons/EzIpcManager/EzIPC.cs:15: public static class EzIPC
 ECommons/EzIpcManager/EzIPC.cs:20: public static event Action<Exception>? OnSafeInvocationException;
 ECommons/EzIpcManager/EzIPC.cs:39: public static EzIPCDisposalToken[] Init(object instance, string? prefix = null, SafeWrapper safeWrapper = SafeWrapper.None) => Init(instance, instance.GetType(), prefix, safeWrapper);
@@ -1421,7 +1432,7 @@ ECommons/GameHelpers/Player.cs:51: public static ulong CID => Svc.PlayerState.Co
 ECommons/GameHelpers/Player.cs:52: public static StatusList Status => Object?.StatusList ?? default!;
 ECommons/GameHelpers/Player.cs:53: public static Sex Sex => Svc.PlayerState.Sex;
 ECommons/GameHelpers/Player.cs:56: public static int Level => Object?.Level ?? 0;
-ECommons/GameHelpers/Player.cs:57: public static Number MaxLevel => PlayerState.Instance()->MaxLevel;
+ECommons/GameHelpers/Player.cs:57: public static int MaxLevel => PlayerState.Instance()->MaxLevel;
 ECommons/GameHelpers/Player.cs:58: public static bool IsLevelSynced => PlayerState.Instance()->IsLevelSynced;
 ECommons/GameHelpers/Player.cs:59: public static int SyncedLevel => PlayerState.Instance()->SyncedLevel;
 ECommons/GameHelpers/Player.cs:61: public static int GetLevel(Job job) => Svc.PlayerState.GetClassJobLevel(job.GetGameData().Value);
@@ -1561,79 +1572,85 @@ ECommons/GenericHelpers/AddonHelpers.cs:146: public static bool TryGetAddonByNam
 ECommons/GenericHelpers/AddonHelpers.cs:161: public static bool IsString(this AtkValueType type)
 ECommons/GenericHelpers/AddonHelpers.cs:166: public static bool IsString(this AtkValue value)
 ECommons/GenericHelpers/CollectionHelpers.cs:13: public static unsafe partial class GenericHelpers
-ECommons/GenericHelpers/CollectionHelpers.cs:15: public static T FirstOrAdd<T>(this IList<T> list, Func<T> generator = null)
-ECommons/GenericHelpers/CollectionHelpers.cs:29: public static bool TryGetValue<T>(this IList<T> collection, int index, out T result)
-ECommons/GenericHelpers/CollectionHelpers.cs:41: public static bool TryGetValue<T>(this T[] collection, int index, out T result)
-ECommons/GenericHelpers/CollectionHelpers.cs:53: public static void SortBy<T, TKey>(this Span<T> span, Func<T, TKey> keySelector, IComparer<TKey>? comparer = null)
-ECommons/GenericHelpers/CollectionHelpers.cs:58: public static void SortByDescending<T, TKey>(this Span<T> span, Func<T, TKey> keySelector, IComparer<TKey>? comparer = null)
-ECommons/GenericHelpers/CollectionHelpers.cs:63: public static void SortBy<T, TKey>(this T[] array, Func<T, TKey> keySelector, IComparer<TKey>? comparer = null)
-ECommons/GenericHelpers/CollectionHelpers.cs:69: public static void SortByDescending<T, TKey>(this T[] array, Func<T, TKey> keySelector, IComparer<TKey>? comparer = null)
-ECommons/GenericHelpers/CollectionHelpers.cs:75: public static void SortBy<T, TKey>(this List<T> list, Func<T, TKey> keySelector, IComparer<TKey>? comparer = null)
-ECommons/GenericHelpers/CollectionHelpers.cs:81: public static void SortByDescending<T, TKey>(this List<T> list, Func<T, TKey> keySelector, IComparer<TKey>? comparer = null)
-ECommons/GenericHelpers/CollectionHelpers.cs:88: public static void SortBy<T, TKey>(this IList<T> list, Func<T, TKey> keySelector, IComparer<TKey>? comparer = null)
-ECommons/GenericHelpers/CollectionHelpers.cs:94: public static void SortByDescending<T, TKey>(this IList<T> list, Func<T, TKey> keySelector, IComparer<TKey>? comparer = null)
-ECommons/GenericHelpers/CollectionHelpers.cs:155: public static bool AddIfNotExist<T>(this ICollection<T> collection, T value)
-ECommons/GenericHelpers/CollectionHelpers.cs:169: public static bool IsNullOrEmpty<T>(this List<T> value)
-ECommons/GenericHelpers/CollectionHelpers.cs:176: public static bool IsNullOrEmpty<T>(this T[] value)
-ECommons/GenericHelpers/CollectionHelpers.cs:187: public static bool IsNullOrEmpty<T>(this IEnumerable<T> value)
-ECommons/GenericHelpers/CollectionHelpers.cs:199: public static IEnumerable<T> TakeEvery<T>(this IEnumerable<T> values, int num)
-ECommons/GenericHelpers/CollectionHelpers.cs:222: public static T? FirstOrNull<T>(this IEnumerable<T> values, Func<T, bool> predicate) where T : struct
-ECommons/GenericHelpers/CollectionHelpers.cs:233: public static T? FirstOrNull<T>(this IEnumerable<T> values) where T : struct
-ECommons/GenericHelpers/CollectionHelpers.cs:244: public static IEnumerable<T?> AsNullable<T>(this IEnumerable<T> values) where T : struct
-ECommons/GenericHelpers/CollectionHelpers.cs:256: public static bool ContainsNullable<T>(this IEnumerable<T> values, T? value) where T : struct
-ECommons/GenericHelpers/CollectionHelpers.cs:267: public static void AddRange<T>(this ICollection<T> collection, IEnumerable<T> values)
-ECommons/GenericHelpers/CollectionHelpers.cs:281: public static T GetRandom<T>(this IEnumerable<T> enumerable)
-ECommons/GenericHelpers/CollectionHelpers.cs:287: public static V? SafeSelect<K, V>(this IReadOnlyDictionary<K, V> dictionary, K? key)
-ECommons/GenericHelpers/CollectionHelpers.cs:301: public static V? SafeSelect<K, V>(this IReadOnlyDictionary<K, V> dictionary, K key, V defaultValue)
-ECommons/GenericHelpers/CollectionHelpers.cs:312: public static T CircularSelect<T>(this IList<T> list, int index)
-ECommons/GenericHelpers/CollectionHelpers.cs:325: public static T CircularSelect<T>(this T[] list, int index)
-ECommons/GenericHelpers/CollectionHelpers.cs:338: public static T SafeSelect<T>(this IReadOnlyList<T> list, int index)
-ECommons/GenericHelpers/CollectionHelpers.cs:343: public static T? SafeSelectNullable<T>(this IReadOnlyList<T> list, int index) where T:struct
-ECommons/GenericHelpers/CollectionHelpers.cs:355: public static T SafeSelect<T>(this T[] array, int index)
-ECommons/GenericHelpers/CollectionHelpers.cs:360: public static T? SafeSelectNullable<T>(this T[] array, int index) where T:struct
-ECommons/GenericHelpers/CollectionHelpers.cs:366: public static T GetOrDefault<T>(this IReadOnlyList<T> List, int index)
-ECommons/GenericHelpers/CollectionHelpers.cs:372: public static T GetOrDefault<T>(this T[] Array, int index)
-ECommons/GenericHelpers/CollectionHelpers.cs:384: public static bool TryDequeue<T>(this IList<T> List, out T result)
-ECommons/GenericHelpers/CollectionHelpers.cs:406: public static T Dequeue<T>(this IList<T> List)
-ECommons/GenericHelpers/CollectionHelpers.cs:418: public static bool TryDequeueLast<T>(this IList<T> List, out T result)
-ECommons/GenericHelpers/CollectionHelpers.cs:434: public static T DequeueLast<T>(this IList<T> List)
-ECommons/GenericHelpers/CollectionHelpers.cs:445: public static T DequeueOrDefault<T>(this IList<T> List)
-ECommons/GenericHelpers/CollectionHelpers.cs:465: public static T DequeueOrDefault<T>(this Queue<T> Queue)
-ECommons/GenericHelpers/CollectionHelpers.cs:477: public static int IndexOf<T>(this IEnumerable<T> values, Predicate<T> predicate)
-ECommons/GenericHelpers/CollectionHelpers.cs:498: public static int IndexOf<T>(this IEnumerable<T> values, T value)
-ECommons/GenericHelpers/CollectionHelpers.cs:518: public static bool ContainsIgnoreCase(this IEnumerable<string> haystack, string needle)
-ECommons/GenericHelpers/CollectionHelpers.cs:537: public static T[] Together<T>(this T[] array, params T[] additionalValues)
-ECommons/GenericHelpers/CollectionHelpers.cs:548: public static void Add<T>(this ICollection<T> collection, params T[] values)
-ECommons/GenericHelpers/CollectionHelpers.cs:562: public static void Remove<T>(this ICollection<T> collection, params T[] values)
-ECommons/GenericHelpers/CollectionHelpers.cs:578: public static V GetOrDefault<K, V>(this IDictionary<K, V> dic, K key)
-ECommons/GenericHelpers/CollectionHelpers.cs:592: public static int IncrementOrSet<K>(this IDictionary<K, int> dic, K key, int increment = 1)
-ECommons/GenericHelpers/CollectionHelpers.cs:613: public static string Print<T>(this IEnumerable<T> x, string separator = ", ")
-ECommons/GenericHelpers/CollectionHelpers.cs:619: public static V GetSafe<K, V>(this IDictionary<K, V> dic, K key, V Default = default)
-ECommons/GenericHelpers/CollectionHelpers.cs:633: public static V GetOrCreate<K, V>(this IDictionary<K, V> dictionary, K key)
-ECommons/GenericHelpers/CollectionHelpers.cs:660: public static V GetOrCreate<K, V>(this IDictionary<K, V> dictionary, K key, V defaultValue)
-ECommons/GenericHelpers/CollectionHelpers.cs:671: public static V GetOrCreate<K, V>(this IDictionary<K, V> dictionary, K key, Func<V> defaultValueGenerator)
-ECommons/GenericHelpers/CollectionHelpers.cs:688: public static void Each<T>(this IEnumerable<T> collection, Action<T> function)
-ECommons/GenericHelpers/CollectionHelpers.cs:703: public static IEnumerable<(T Value, int Index)> WithIndex<T>(this IEnumerable<T> src)
-ECommons/GenericHelpers/CollectionHelpers.cs:716: public static void EachWithIndex<T>(this IEnumerable<T> collection, Action<T, int> function)
-ECommons/GenericHelpers/CollectionHelpers.cs:731: public static bool Toggle<T>(this HashSet<T> hashSet, T value)
-ECommons/GenericHelpers/CollectionHelpers.cs:752: public static bool Toggle<T>(this List<T> list, T value)
-ECommons/GenericHelpers/CollectionHelpers.cs:773: public static T FirstOr0<T>(this IEnumerable<T> collection, Func<T, bool> predicate)
-ECommons/GenericHelpers/CollectionHelpers.cs:793: public static IEnumerable<R> SelectMulti<T, R>(this IEnumerable<T> values, params Func<T, R>[] funcs)
-ECommons/GenericHelpers/CollectionHelpers.cs:807: public static IEnumerable<TResult> SelectNested<TSource, TResult>(this IEnumerable<IEnumerable<TSource>> source, Func<TSource, TResult> selector)
-ECommons/GenericHelpers/CollectionHelpers.cs:832: public static bool ContainsAll<T>(this IEnumerable<T> source, IEnumerable<T> values)
-ECommons/GenericHelpers/CollectionHelpers.cs:845: public static string Join(this IEnumerable<string> e, string separator)
-ECommons/GenericHelpers/CollectionHelpers.cs:858: public static bool ContainsAny<T>(this IEnumerable<T> obj, params T[] values)
-ECommons/GenericHelpers/CollectionHelpers.cs:872: public static bool ContainsAny<T>(this IEnumerable<T> obj, IEnumerable<T> values)
-ECommons/GenericHelpers/CollectionHelpers.cs:890: public static bool AllNull(params object[] objects)
-ECommons/GenericHelpers/CollectionHelpers.cs:901: public static bool ContainsNull<T>(params T[] objects)
-ECommons/GenericHelpers/CollectionHelpers.cs:912: public static bool ContainsNull<T>(this IEnumerable<T> objects)
-ECommons/GenericHelpers/CollectionHelpers.cs:925: public static IEnumerable<K> FindKeysByValue<K, V>(this IDictionary<K, V> dictionary, V value)
-ECommons/GenericHelpers/CollectionHelpers.cs:945: public static bool TryGetFirst<K, V>(this IDictionary<K, V> dictionary, Func<KeyValuePair<K, V>, bool> predicate, out KeyValuePair<K, V> keyValuePair)
-ECommons/GenericHelpers/CollectionHelpers.cs:966: public static bool TryGetFirst<TSource>(this IEnumerable<TSource> source, out TSource value)
-ECommons/GenericHelpers/CollectionHelpers.cs:1003: public static bool TryGetLast<TSource>(this IEnumerable<TSource> source, out TSource value)
-ECommons/GenericHelpers/CollectionHelpers.cs:1038: public static bool TryGetFirst<TSource>(this IEnumerable<TSource> source, Func<TSource, bool> predicate, out TSource value)
-ECommons/GenericHelpers/CollectionHelpers.cs:1070: public static bool TryGetLast<K>(this IEnumerable<K> enumerable, Func<K, bool> predicate, out K value)
-ECommons/GenericHelpers/CollectionHelpers.cs:1091: public static void MoveItemToPosition<T>(IList<T> list, Func<T, bool> sourceItemSelector, int targetedIndex)
+ECommons/GenericHelpers/CollectionHelpers.cs:15: public static bool AddOrUpdate<Key, Value>(this IDictionary<Key, Value> dictionary, Key key, Value value)
+ECommons/GenericHelpers/CollectionHelpers.cs:28: public static int Count<T>(this IEnumerable<T> source, T value)
+ECommons/GenericHelpers/CollectionHelpers.cs:42: public static bool UnorderedEquals<T>(this ICollection<T>? first, ICollection<T>? second, IEqualityComparer<T>? comparer = null)
+ECommons/GenericHelpers/CollectionHelpers.cs:68: public static T FirstOrAdd<T>(this IList<T> list, Func<T> generator = null)
+ECommons/GenericHelpers/CollectionHelpers.cs:82: public static bool TryGetValue<T>(this IList<T> collection, int index, out T result)
+ECommons/GenericHelpers/CollectionHelpers.cs:94: public static bool TryGetValue<T>(this T[] collection, int index, out T result)
+ECommons/GenericHelpers/CollectionHelpers.cs:106: public static void SortBy<T, TKey>(this Span<T> span, Func<T, TKey> keySelector, IComparer<TKey>? comparer = null)
+ECommons/GenericHelpers/CollectionHelpers.cs:111: public static void SortByDescending<T, TKey>(this Span<T> span, Func<T, TKey> keySelector, IComparer<TKey>? comparer = null)
+ECommons/GenericHelpers/CollectionHelpers.cs:116: public static void SortBy<T, TKey>(this T[] array, Func<T, TKey> keySelector, IComparer<TKey>? comparer = null)
+ECommons/GenericHelpers/CollectionHelpers.cs:122: public static void SortByDescending<T, TKey>(this T[] array, Func<T, TKey> keySelector, IComparer<TKey>? comparer = null)
+ECommons/GenericHelpers/CollectionHelpers.cs:128: public static void SortBy<T, TKey>(this List<T> list, Func<T, TKey> keySelector, IComparer<TKey>? comparer = null)
+ECommons/GenericHelpers/CollectionHelpers.cs:134: public static void SortByDescending<T, TKey>(this List<T> list, Func<T, TKey> keySelector, IComparer<TKey>? comparer = null)
+ECommons/GenericHelpers/CollectionHelpers.cs:141: public static void SortBy<T, TKey>(this IList<T> list, Func<T, TKey> keySelector, IComparer<TKey>? comparer = null)
+ECommons/GenericHelpers/CollectionHelpers.cs:147: public static void SortByDescending<T, TKey>(this IList<T> list, Func<T, TKey> keySelector, IComparer<TKey>? comparer = null)
+ECommons/GenericHelpers/CollectionHelpers.cs:208: public static bool AddIfNotExist<T>(this ICollection<T> collection, T value)
+ECommons/GenericHelpers/CollectionHelpers.cs:226: public static int AddIfNotExist<T>(this ICollection<T> collection, IEnumerable<T> values)
+ECommons/GenericHelpers/CollectionHelpers.cs:243: public static bool IsNullOrEmpty<T>(this List<T> value)
+ECommons/GenericHelpers/CollectionHelpers.cs:250: public static bool IsNullOrEmpty<T>(this T[] value)
+ECommons/GenericHelpers/CollectionHelpers.cs:261: public static bool IsNullOrEmpty<T>(this IEnumerable<T> value)
+ECommons/GenericHelpers/CollectionHelpers.cs:273: public static IEnumerable<T> TakeEvery<T>(this IEnumerable<T> values, int num)
+ECommons/GenericHelpers/CollectionHelpers.cs:296: public static T? FirstOrNull<T>(this IEnumerable<T> values, Func<T, bool> predicate) where T : struct
+ECommons/GenericHelpers/CollectionHelpers.cs:307: public static T? FirstOrNull<T>(this IEnumerable<T> values) where T : struct
+ECommons/GenericHelpers/CollectionHelpers.cs:318: public static IEnumerable<T?> AsNullable<T>(this IEnumerable<T> values) where T : struct
+ECommons/GenericHelpers/CollectionHelpers.cs:330: public static bool ContainsNullable<T>(this IEnumerable<T> values, T? value) where T : struct
+ECommons/GenericHelpers/CollectionHelpers.cs:341: public static void AddRange<T>(this ICollection<T> collection, IEnumerable<T> values)
+ECommons/GenericHelpers/CollectionHelpers.cs:355: public static T GetRandom<T>(this IEnumerable<T> enumerable)
+ECommons/GenericHelpers/CollectionHelpers.cs:361: public static V? SafeSelect<K, V>(this IReadOnlyDictionary<K, V> dictionary, K? key)
+ECommons/GenericHelpers/CollectionHelpers.cs:375: public static V? SafeSelect<K, V>(this IReadOnlyDictionary<K, V> dictionary, K key, V defaultValue)
+ECommons/GenericHelpers/CollectionHelpers.cs:386: public static T CircularSelect<T>(this IList<T> list, int index)
+ECommons/GenericHelpers/CollectionHelpers.cs:399: public static T CircularSelect<T>(this T[] list, int index)
+ECommons/GenericHelpers/CollectionHelpers.cs:412: public static T SafeSelect<T>(this IReadOnlyList<T> list, int index)
+ECommons/GenericHelpers/CollectionHelpers.cs:417: public static T? SafeSelectNullable<T>(this IReadOnlyList<T> list, int index) where T:struct
+ECommons/GenericHelpers/CollectionHelpers.cs:429: public static T SafeSelect<T>(this T[] array, int index)
+ECommons/GenericHelpers/CollectionHelpers.cs:434: public static T? SafeSelectNullable<T>(this T[] array, int index) where T:struct
+ECommons/GenericHelpers/CollectionHelpers.cs:440: public static T GetOrDefault<T>(this IReadOnlyList<T> List, int index)
+ECommons/GenericHelpers/CollectionHelpers.cs:446: public static T GetOrDefault<T>(this T[] Array, int index)
+ECommons/GenericHelpers/CollectionHelpers.cs:458: public static bool TryDequeue<T>(this IList<T> List, out T result)
+ECommons/GenericHelpers/CollectionHelpers.cs:480: public static bool TryDequeue<T>(this IList<T> List, Predicate<T> predicate, out T result)
+ECommons/GenericHelpers/CollectionHelpers.cs:505: public static T Dequeue<T>(this IList<T> List)
+ECommons/GenericHelpers/CollectionHelpers.cs:517: public static bool TryDequeueLast<T>(this IList<T> List, out T result)
+ECommons/GenericHelpers/CollectionHelpers.cs:533: public static T DequeueLast<T>(this IList<T> List)
+ECommons/GenericHelpers/CollectionHelpers.cs:544: public static T DequeueOrDefault<T>(this IList<T> List)
+ECommons/GenericHelpers/CollectionHelpers.cs:564: public static T DequeueOrDefault<T>(this Queue<T> Queue)
+ECommons/GenericHelpers/CollectionHelpers.cs:576: public static int IndexOf<T>(this IEnumerable<T> values, Predicate<T> predicate)
+ECommons/GenericHelpers/CollectionHelpers.cs:597: public static int IndexOf<T>(this Span<T> values, Predicate<T> predicate)
+ECommons/GenericHelpers/CollectionHelpers.cs:618: public static int IndexOf<T>(this IEnumerable<T> values, T value)
+ECommons/GenericHelpers/CollectionHelpers.cs:638: public static bool ContainsIgnoreCase(this IEnumerable<string> haystack, string needle)
+ECommons/GenericHelpers/CollectionHelpers.cs:657: public static T[] Together<T>(this T[] array, params T[] additionalValues)
+ECommons/GenericHelpers/CollectionHelpers.cs:668: public static void Add<T>(this ICollection<T> collection, params T[] values)
+ECommons/GenericHelpers/CollectionHelpers.cs:682: public static void Remove<T>(this ICollection<T> collection, params T[] values)
+ECommons/GenericHelpers/CollectionHelpers.cs:698: public static V GetOrDefault<K, V>(this IDictionary<K, V> dic, K key)
+ECommons/GenericHelpers/CollectionHelpers.cs:712: public static int IncrementOrSet<K>(this IDictionary<K, int> dic, K key, int increment = 1)
+ECommons/GenericHelpers/CollectionHelpers.cs:733: public static string Print<T>(this IEnumerable<T> x, string separator = ", ")
+ECommons/GenericHelpers/CollectionHelpers.cs:739: public static V GetSafe<K, V>(this IDictionary<K, V> dic, K key, V Default = default)
+ECommons/GenericHelpers/CollectionHelpers.cs:753: public static V GetOrCreate<K, V>(this IDictionary<K, V> dictionary, K key)
+ECommons/GenericHelpers/CollectionHelpers.cs:780: public static V GetOrCreate<K, V>(this IDictionary<K, V> dictionary, K key, V defaultValue)
+ECommons/GenericHelpers/CollectionHelpers.cs:791: public static V GetOrCreate<K, V>(this IDictionary<K, V> dictionary, K key, Func<V> defaultValueGenerator)
+ECommons/GenericHelpers/CollectionHelpers.cs:808: public static void Each<T>(this IEnumerable<T> collection, Action<T> function)
+ECommons/GenericHelpers/CollectionHelpers.cs:823: public static IEnumerable<(T Value, int Index)> WithIndex<T>(this IEnumerable<T> src)
+ECommons/GenericHelpers/CollectionHelpers.cs:836: public static void EachWithIndex<T>(this IEnumerable<T> collection, Action<T, int> function)
+ECommons/GenericHelpers/CollectionHelpers.cs:851: public static bool Toggle<T>(this HashSet<T> hashSet, T value)
+ECommons/GenericHelpers/CollectionHelpers.cs:872: public static bool Toggle<T>(this List<T> list, T value)
+ECommons/GenericHelpers/CollectionHelpers.cs:893: public static T FirstOr0<T>(this IEnumerable<T> collection, Func<T, bool> predicate)
+ECommons/GenericHelpers/CollectionHelpers.cs:913: public static IEnumerable<R> SelectMulti<T, R>(this IEnumerable<T> values, params Func<T, R>[] funcs)
+ECommons/GenericHelpers/CollectionHelpers.cs:927: public static IEnumerable<TResult> SelectNested<TSource, TResult>(this IEnumerable<IEnumerable<TSource>> source, Func<TSource, TResult> selector)
+ECommons/GenericHelpers/CollectionHelpers.cs:952: public static bool ContainsAll<T>(this IEnumerable<T> source, IEnumerable<T> values)
+ECommons/GenericHelpers/CollectionHelpers.cs:965: public static string Join(this IEnumerable<string> e, string separator)
+ECommons/GenericHelpers/CollectionHelpers.cs:978: public static bool ContainsAny<T>(this IEnumerable<T> obj, params T[] values)
+ECommons/GenericHelpers/CollectionHelpers.cs:992: public static bool ContainsAny<T>(this IEnumerable<T> obj, IEnumerable<T> values)
+ECommons/GenericHelpers/CollectionHelpers.cs:1010: public static bool AllNull(params object[] objects)
+ECommons/GenericHelpers/CollectionHelpers.cs:1021: public static bool ContainsNull<T>(params T[] objects)
+ECommons/GenericHelpers/CollectionHelpers.cs:1032: public static bool ContainsNull<T>(this IEnumerable<T> objects)
+ECommons/GenericHelpers/CollectionHelpers.cs:1045: public static IEnumerable<K> FindKeysByValue<K, V>(this IDictionary<K, V> dictionary, V value)
+ECommons/GenericHelpers/CollectionHelpers.cs:1065: public static bool TryGetFirst<K, V>(this IDictionary<K, V> dictionary, Func<KeyValuePair<K, V>, bool> predicate, out KeyValuePair<K, V> keyValuePair)
+ECommons/GenericHelpers/CollectionHelpers.cs:1086: public static bool TryGetFirst<TSource>(this IEnumerable<TSource> source, out TSource value)
+ECommons/GenericHelpers/CollectionHelpers.cs:1123: public static bool TryGetLast<TSource>(this IEnumerable<TSource> source, out TSource value)
+ECommons/GenericHelpers/CollectionHelpers.cs:1158: public static bool TryGetFirst<TSource>(this IEnumerable<TSource> source, Func<TSource, bool> predicate, out TSource value)
+ECommons/GenericHelpers/CollectionHelpers.cs:1190: public static bool TryGetLast<K>(this IEnumerable<K> enumerable, Func<K, bool> predicate, out K value)
+ECommons/GenericHelpers/CollectionHelpers.cs:1211: public static void MoveItemToPosition<T>(IList<T> list, Func<T, bool> sourceItemSelector, int targetedIndex)
 ECommons/GenericHelpers/ConversionHelpers.cs:13: public static unsafe partial class GenericHelpers
 ECommons/GenericHelpers/ConversionHelpers.cs:20: public static uint AsUInt32(this float f) => *(uint*)&f;
 ECommons/GenericHelpers/ConversionHelpers.cs:27: public static float AsFloat(this uint u) => *(float*)&u;
@@ -1686,67 +1703,71 @@ ECommons/GenericHelpers/GenericHelpers.Forms.cs:17: public static bool Copy(stri
 ECommons/GenericHelpers/GenericHelpers.Forms.cs:51: public static string? Paste(bool silent = false)
 ECommons/GenericHelpers/GenericHelpers.Forms.cs:74: public static bool IsKeyPressed(Keys key) => IsKeyPressed((int)key);
 ECommons/GenericHelpers/GenericHelpers.Forms.cs:77: public static bool IsKeyPressed(IEnumerable<Keys> keys)
-ECommons/GenericHelpers/GenericHelpers.cs:34: public static unsafe partial class GenericHelpers
-ECommons/GenericHelpers/GenericHelpers.cs:38: public static string GetTemporaryId() => $"{UidPrefix}{UidCnt++:X}";
-ECommons/GenericHelpers/GenericHelpers.cs:40: public static T Run<T>(Func<T> func)
-ECommons/GenericHelpers/GenericHelpers.cs:45: public static void Run(System.Action action)
-ECommons/GenericHelpers/GenericHelpers.cs:50: public static bool NextBool(this Random random)
-ECommons/GenericHelpers/GenericHelpers.cs:55: public static string[] Split(this string s, IEnumerable<string> separators, StringSplitOptions options = StringSplitOptions.None)
-ECommons/GenericHelpers/GenericHelpers.cs:99: public static bool ApproximatelyEquals(this Vector3 one, Vector3 two, float diff = 0.01f)
-ECommons/GenericHelpers/GenericHelpers.cs:104: public static bool ApproximatelyEquals(this float one, float two, float diff = 0.01f)
-ECommons/GenericHelpers/GenericHelpers.cs:114: public static uint Sum(this IEnumerable<uint> sequence)
-ECommons/GenericHelpers/GenericHelpers.cs:131: public static void RemoveAll<K, V>(this IDictionary<K, V> dictionary, Predicate<KeyValuePair<K, V>> predicate)
-ECommons/GenericHelpers/GenericHelpers.cs:150: public static T MaxSafe<T>(this IEnumerable<T> collection) where T : IComparable<T>
-ECommons/GenericHelpers/GenericHelpers.cs:167: public static T MinSafe<T>(this IEnumerable<T> collection) where T : IComparable<T>
-ECommons/GenericHelpers/GenericHelpers.cs:186: public static K MaxSafe<T, K>(this IEnumerable<T> collection, Func<T, K> selector) where K : IComparable<K>
-ECommons/GenericHelpers/GenericHelpers.cs:206: public static K MinSafe<T, K>(this IEnumerable<T> collection, Func<T, K> selector) where K : IComparable<K>
-ECommons/GenericHelpers/GenericHelpers.cs:218: public static string GetDisplayTag(this Guid guid)
-ECommons/GenericHelpers/GenericHelpers.cs:227: public static void Regenerate(this ref Guid guid)
-ECommons/GenericHelpers/GenericHelpers.cs:237: public static string RemoveWhitespaces(this string s)
-ECommons/GenericHelpers/GenericHelpers.cs:249: public static bool TryGetValue<T>(this T? nullable, out T value) where T : struct
-ECommons/GenericHelpers/GenericHelpers.cs:266: public static uint[] Range(uint inclusiveStart, uint inclusiveEnd)
-ECommons/GenericHelpers/GenericHelpers.cs:282: public static int[] Range(int inclusiveStart, int inclusiveEnd)
-ECommons/GenericHelpers/GenericHelpers.cs:298: public static bool AddressEquals(this IGameObject obj, IGameObject other)
-ECommons/GenericHelpers/GenericHelpers.cs:308: public static string GetCallStackID(int maxFrames = 3)
-ECommons/GenericHelpers/GenericHelpers.cs:338: public static bool UseAsyncKeyCheck = false;
-ECommons/GenericHelpers/GenericHelpers.cs:345: public static bool IsKeyPressed(int key)
-ECommons/GenericHelpers/GenericHelpers.cs:363: public static bool IsKeyPressed(LimitedKeys key) => IsKeyPressed((int)key);
-ECommons/GenericHelpers/GenericHelpers.cs:366: public static bool IsAnyKeyPressed(IEnumerable<LimitedKeys> keys) => keys.Any(IsKeyPressed);
-ECommons/GenericHelpers/GenericHelpers.cs:373: public static bool IsKeyPressed(IEnumerable<LimitedKeys> keys)
-ECommons/GenericHelpers/GenericHelpers.cs:387: public static bool IsKeyPressed(IEnumerable<int> keys)
-ECommons/GenericHelpers/GenericHelpers.cs:401: public static bool IsTarget(this IGameObject obj)
-ECommons/GenericHelpers/GenericHelpers.cs:414: public static bool IsNullOr<T>(this T source, Predicate<T> testFunction)
-ECommons/GenericHelpers/GenericHelpers.cs:427: public static T[] CreateArray<T>(this T element, uint num)
-ECommons/GenericHelpers/GenericHelpers.cs:444: public static T JSONClone<T>(this T obj, JsonSerializerSettings jsonSettings = null)
-ECommons/GenericHelpers/GenericHelpers.cs:455: public static T DSFClone<T>(this T obj)
-ECommons/GenericHelpers/GenericHelpers.cs:464: public static void DeleteFileToRecycleBin(string path)
-ECommons/GenericHelpers/GenericHelpers.cs:478: public static bool If<T>(this T obj, Func<T, bool> func)
-ECommons/GenericHelpers/GenericHelpers.cs:491: public static bool NotNull<T>(this T obj, [NotNullWhen(true)] out T outobj)
-ECommons/GenericHelpers/GenericHelpers.cs:502: public static bool IsOccupied()
-ECommons/GenericHelpers/GenericHelpers.cs:551: public static bool TryDecodeSender(SeString sender, out Sender senderStruct)
-ECommons/GenericHelpers/GenericHelpers.cs:576: public static SeStringBuilder Add(this SeStringBuilder seStringBuilder, IEnumerable<Payload> payloads)
-ECommons/GenericHelpers/GenericHelpers.cs:586: public static string GetTerritoryName(this Number terr)
-ECommons/GenericHelpers/GenericHelpers.cs:593: public static bool TryGetWorldByName(string world, out Lumina.Excel.Sheets.World worldId) => ExcelWorldHelper.TryGetWorldByName(world, out worldId);
-ECommons/GenericHelpers/GenericHelpers.cs:600: public static Vector4 Invert(this Vector4 v)
-ECommons/GenericHelpers/GenericHelpers.cs:612: public static ref int ValidateRange(this ref int i, int min, int max)
-ECommons/GenericHelpers/GenericHelpers.cs:620: public static ref float ValidateRange(this ref float i, float min, float max)
-ECommons/GenericHelpers/GenericHelpers.cs:627: public static bool IsNoConditions()
-ECommons/GenericHelpers/GenericHelpers.cs:639: public static bool Invert(this bool b, bool invert)
-ECommons/GenericHelpers/GenericHelpers.cs:648: public static void ShellStart(string s)
-ECommons/GenericHelpers/GenericHelpers.cs:665: public static ushort GetParsedSeSetingColor(int percent)
-ECommons/GenericHelpers/GenericHelpers.cs:707: public static void Safe(System.Action action, bool suppressErrors = false)
-ECommons/GenericHelpers/GenericHelpers.cs:721: public static void Safe(System.Action a, Action<string, object[]> logAction)
-ECommons/GenericHelpers/GenericHelpers.cs:735: public static void Safe(System.Action a, Action<string> fail, bool suppressErrors = false)
-ECommons/GenericHelpers/GenericHelpers.cs:762: public static bool TryExecute(System.Action action)
-ECommons/GenericHelpers/GenericHelpers.cs:782: public static bool TryExecute<T>(Func<T> function, out T result)
-ECommons/GenericHelpers/GenericHelpers.cs:805: public static bool EqualsAny<T>(this T obj, params T[] values)
-ECommons/GenericHelpers/GenericHelpers.cs:818: public static bool EqualsAny<T>(this T obj, IEnumerable<T> values)
-ECommons/GenericHelpers/GenericHelpers.cs:823: public static void SetMinSize(this Window window, float width = 100, float height = 100) => SetMinSize(window, new Vector2(width, height));
-ECommons/GenericHelpers/GenericHelpers.cs:825: public static void SetMinSize(this Window window, Vector2 minSize)
-ECommons/GenericHelpers/GenericHelpers.cs:834: public static void SetSizeConstraints(this Window window, Vector2 minSize, Vector2 maxSize)
-ECommons/GenericHelpers/GenericHelpers.cs:845: public static SeString ReadSeString(IntPtr memoryAddress, int maxLength) => GenericHelpers.ReadSeString(memoryAddress, maxLength);
-ECommons/GenericHelpers/GenericHelpers.cs:849: public static void ReadRaw(IntPtr memoryAddress, int length, out byte[] value) => value = MemoryHelper.ReadRaw(memoryAddress, length);
-ECommons/GenericHelpers/GenericHelpers.cs:853: public static byte[] ReadRaw(IntPtr memoryAddress, int length) => MemoryHelper.ReadRaw(memoryAddress, length);
+ECommons/GenericHelpers/GenericHelpers.cs:36: public static unsafe partial class GenericHelpers
+ECommons/GenericHelpers/GenericHelpers.cs:40: public static string GetTemporaryId() => $"{UidPrefix}{UidCnt++:X}";
+ECommons/GenericHelpers/GenericHelpers.cs:42: public static bool IsNextToMarketboard(out IGameObject marketBoard)
+ECommons/GenericHelpers/GenericHelpers.cs:54: public static bool ContainsByText(this string haystack, string needle, bool ignoreCase = true)
+ECommons/GenericHelpers/GenericHelpers.cs:69: public static bool EqualsByText(this string haystack, string needle, bool ignoreCase = true)
+ECommons/GenericHelpers/GenericHelpers.cs:85: public static string KeepLettersAndDigits(this string text)
+ECommons/GenericHelpers/GenericHelpers.cs:109: public static T Run<T>(Func<T> func)
+ECommons/GenericHelpers/GenericHelpers.cs:114: public static void Run(System.Action action)
+ECommons/GenericHelpers/GenericHelpers.cs:119: public static bool NextBool(this Random random)
+ECommons/GenericHelpers/GenericHelpers.cs:124: public static string[] Split(this string s, IEnumerable<string> separators, StringSplitOptions options = StringSplitOptions.None)
+ECommons/GenericHelpers/GenericHelpers.cs:168: public static bool ApproximatelyEquals(this Vector3 one, Vector3 two, float diff = 0.01f)
+ECommons/GenericHelpers/GenericHelpers.cs:173: public static bool ApproximatelyEquals(this float one, float two, float diff = 0.01f)
+ECommons/GenericHelpers/GenericHelpers.cs:183: public static uint Sum(this IEnumerable<uint> sequence)
+ECommons/GenericHelpers/GenericHelpers.cs:200: public static void RemoveAll<K, V>(this IDictionary<K, V> dictionary, Predicate<KeyValuePair<K, V>> predicate)
+ECommons/GenericHelpers/GenericHelpers.cs:219: public static T MaxSafe<T>(this IEnumerable<T> collection) where T : IComparable<T>
+ECommons/GenericHelpers/GenericHelpers.cs:236: public static T MinSafe<T>(this IEnumerable<T> collection) where T : IComparable<T>
+ECommons/GenericHelpers/GenericHelpers.cs:255: public static K MaxSafe<T, K>(this IEnumerable<T> collection, Func<T, K> selector) where K : IComparable<K>
+ECommons/GenericHelpers/GenericHelpers.cs:275: public static K MinSafe<T, K>(this IEnumerable<T> collection, Func<T, K> selector) where K : IComparable<K>
+ECommons/GenericHelpers/GenericHelpers.cs:287: public static string GetDisplayTag(this Guid guid)
+ECommons/GenericHelpers/GenericHelpers.cs:296: public static void Regenerate(this ref Guid guid)
+ECommons/GenericHelpers/GenericHelpers.cs:306: public static string RemoveWhitespaces(this string s)
+ECommons/GenericHelpers/GenericHelpers.cs:318: public static bool TryGetValue<T>(this T? nullable, out T value) where T : struct
+ECommons/GenericHelpers/GenericHelpers.cs:335: public static uint[] Range(uint inclusiveStart, uint inclusiveEnd)
+ECommons/GenericHelpers/GenericHelpers.cs:351: public static int[] Range(int inclusiveStart, int inclusiveEnd)
+ECommons/GenericHelpers/GenericHelpers.cs:367: public static bool AddressEquals(this IGameObject obj, IGameObject other)
+ECommons/GenericHelpers/GenericHelpers.cs:377: public static string GetCallStackID(int maxFrames = 3)
+ECommons/GenericHelpers/GenericHelpers.cs:407: public static bool UseAsyncKeyCheck = false;
+ECommons/GenericHelpers/GenericHelpers.cs:414: public static bool IsKeyPressed(int key)
+ECommons/GenericHelpers/GenericHelpers.cs:432: public static bool IsKeyPressed(LimitedKeys key) => IsKeyPressed((int)key);
+ECommons/GenericHelpers/GenericHelpers.cs:435: public static bool IsAnyKeyPressed(IEnumerable<LimitedKeys> keys) => keys.Any(IsKeyPressed);
+ECommons/GenericHelpers/GenericHelpers.cs:442: public static bool IsKeyPressed(IEnumerable<LimitedKeys> keys)
+ECommons/GenericHelpers/GenericHelpers.cs:456: public static bool IsKeyPressed(IEnumerable<int> keys)
+ECommons/GenericHelpers/GenericHelpers.cs:470: public static bool IsTarget(this IGameObject obj)
+ECommons/GenericHelpers/GenericHelpers.cs:483: public static bool IsNullOr<T>(this T source, Predicate<T> testFunction)
+ECommons/GenericHelpers/GenericHelpers.cs:496: public static T[] CreateArray<T>(this T element, uint num)
+ECommons/GenericHelpers/GenericHelpers.cs:513: public static T JSONClone<T>(this T obj, JsonSerializerSettings jsonSettings = null)
+ECommons/GenericHelpers/GenericHelpers.cs:524: public static T DSFClone<T>(this T obj)
+ECommons/GenericHelpers/GenericHelpers.cs:533: public static void DeleteFileToRecycleBin(string path)
+ECommons/GenericHelpers/GenericHelpers.cs:547: public static bool If<T>(this T obj, Func<T, bool> func)
+ECommons/GenericHelpers/GenericHelpers.cs:560: public static bool NotNull<T>(this T obj, [NotNullWhen(true)] out T outobj)
+ECommons/GenericHelpers/GenericHelpers.cs:571: public static bool IsOccupied()
+ECommons/GenericHelpers/GenericHelpers.cs:620: public static bool TryDecodeSender(SeString sender, out Sender senderStruct)
+ECommons/GenericHelpers/GenericHelpers.cs:645: public static SeStringBuilder Add(this SeStringBuilder seStringBuilder, IEnumerable<Payload> payloads)
+ECommons/GenericHelpers/GenericHelpers.cs:655: public static string GetTerritoryName(this Number terr)
+ECommons/GenericHelpers/GenericHelpers.cs:662: public static bool TryGetWorldByName(string world, out Lumina.Excel.Sheets.World worldId) => ExcelWorldHelper.TryGetWorldByName(world, out worldId);
+ECommons/GenericHelpers/GenericHelpers.cs:669: public static Vector4 Invert(this Vector4 v)
+ECommons/GenericHelpers/GenericHelpers.cs:681: public static ref int ValidateRange(this ref int i, int min, int max)
+ECommons/GenericHelpers/GenericHelpers.cs:689: public static ref float ValidateRange(this ref float i, float min, float max)
+ECommons/GenericHelpers/GenericHelpers.cs:696: public static bool IsNoConditions()
+ECommons/GenericHelpers/GenericHelpers.cs:708: public static bool Invert(this bool b, bool invert)
+ECommons/GenericHelpers/GenericHelpers.cs:717: public static void ShellStart(string s)
+ECommons/GenericHelpers/GenericHelpers.cs:734: public static ushort GetParsedSeSetingColor(int percent)
+ECommons/GenericHelpers/GenericHelpers.cs:776: public static void Safe(System.Action action, bool suppressErrors = false)
+ECommons/GenericHelpers/GenericHelpers.cs:790: public static void Safe(System.Action a, Action<string, object[]> logAction)
+ECommons/GenericHelpers/GenericHelpers.cs:804: public static void Safe(System.Action a, Action<string> fail, bool suppressErrors = false)
+ECommons/GenericHelpers/GenericHelpers.cs:831: public static bool TryExecute(System.Action action)
+ECommons/GenericHelpers/GenericHelpers.cs:851: public static bool TryExecute<T>(Func<T> function, out T result)
+ECommons/GenericHelpers/GenericHelpers.cs:874: public static bool EqualsAny<T>(this T obj, params T[] values)
+ECommons/GenericHelpers/GenericHelpers.cs:887: public static bool EqualsAny<T>(this T obj, IEnumerable<T> values)
+ECommons/GenericHelpers/GenericHelpers.cs:892: public static void SetMinSize(this Window window, float width = 100, float height = 100) => SetMinSize(window, new Vector2(width, height));
+ECommons/GenericHelpers/GenericHelpers.cs:894: public static void SetMinSize(this Window window, Vector2 minSize)
+ECommons/GenericHelpers/GenericHelpers.cs:903: public static void SetSizeConstraints(this Window window, Vector2 minSize, Vector2 maxSize)
+ECommons/GenericHelpers/GenericHelpers.cs:914: public static SeString ReadSeString(IntPtr memoryAddress, int maxLength) => GenericHelpers.ReadSeString(memoryAddress, maxLength);
+ECommons/GenericHelpers/GenericHelpers.cs:918: public static void ReadRaw(IntPtr memoryAddress, int length, out byte[] value) => value = MemoryHelper.ReadRaw(memoryAddress, length);
+ECommons/GenericHelpers/GenericHelpers.cs:922: public static byte[] ReadRaw(IntPtr memoryAddress, int length) => MemoryHelper.ReadRaw(memoryAddress, length);
 ECommons/GenericHelpers/LogHelpers.cs:6: public static unsafe partial class GenericHelpers
 ECommons/GenericHelpers/LogHelpers.cs:8: public static string ToStringFull(this Exception e)
 ECommons/GenericHelpers/LogHelpers.cs:20: public static void Log(this Exception e, Action<string> exceptionFunc)
@@ -1765,41 +1786,44 @@ ECommons/GenericHelpers/LogHelpers.cs:61: public static void LogDebug(this Excep
 ECommons/GenericHelpers/LogHelpers.cs:67: public static void LogInfo(this Exception e) => e.Log(PluginLog.Information);
 ECommons/GenericHelpers/LogHelpers.cs:68: public static void LogInfo(this Exception e, string ErrorMessage)
 ECommons/GenericHelpers/LogHelpers.cs:73: public static void LogDuo(this Exception e) => e.Log(DuoLog.Error);
-ECommons/GenericHelpers/StringHelpers.cs:15: public static unsafe partial class GenericHelpers
-ECommons/GenericHelpers/StringHelpers.cs:17: public static string[] SplitOnce(this string value, string delimiter)
-ECommons/GenericHelpers/StringHelpers.cs:25: public static bool ContainsPartOf(this string haystack, SeString needle)
-ECommons/GenericHelpers/StringHelpers.cs:35: public static bool ContainsPartOf(this SeString haystack, SeString needle) => ContainsPartOf(haystack.GetText(), needle);
-ECommons/GenericHelpers/StringHelpers.cs:37: public static bool ContainsPartOf(this string haystack, ReadOnlySeString needle) => ContainsPartOf(haystack, needle.ToDalamudString());
-ECommons/GenericHelpers/StringHelpers.cs:39: public static bool ContainsPartOf(this SeString haystack, ReadOnlySeString needle) => ContainsPartOf(haystack, needle.ToDalamudString());
-ECommons/GenericHelpers/StringHelpers.cs:42: public static string RemoveOtherChars(this string s, string charsToKeep)
-ECommons/GenericHelpers/StringHelpers.cs:46: public static string ReplaceByChar(this string s, string replaceWhat, string replaceWith, bool replaceWithWhole = false)
-ECommons/GenericHelpers/StringHelpers.cs:67: public static string ReplaceFirst(this string text, string search, string replace)
-ECommons/GenericHelpers/StringHelpers.cs:82: public static string Cleanup(this string s)
-ECommons/GenericHelpers/StringHelpers.cs:94: public static IEnumerable<string> Split(this string str, int chunkSize)
-ECommons/GenericHelpers/StringHelpers.cs:99: public static string Default(this string s, string defaultValue)
-ECommons/GenericHelpers/StringHelpers.cs:106: public static string Cut(this string s, int num)
-ECommons/GenericHelpers/StringHelpers.cs:113: public static string Repeat(this string s, int num)
-ECommons/GenericHelpers/StringHelpers.cs:125: public static bool StartsWithAny(this string source, params string[] values)
-ECommons/GenericHelpers/StringHelpers.cs:129: public static bool StartsWithAny(this string source, StringComparison stringComparison = StringComparison.Ordinal, params string[] values)
-ECommons/GenericHelpers/StringHelpers.cs:132: public static bool StartsWithAny(this string source, IEnumerable<string> compareTo, StringComparison stringComparison = StringComparison.Ordinal)
-ECommons/GenericHelpers/StringHelpers.cs:142: public static bool ContainsAny(this string obj, IEnumerable<string> values)
-ECommons/GenericHelpers/StringHelpers.cs:155: public static bool ContainsAny(this string obj, params string[] values)
-ECommons/GenericHelpers/StringHelpers.cs:168: public static bool ContainsAny(this string obj, StringComparison comp, params string[] values)
-ECommons/GenericHelpers/StringHelpers.cs:181: public static bool EqualsIgnoreCase(this string s, string other) => s.Equals(other, StringComparison.OrdinalIgnoreCase);
-ECommons/GenericHelpers/StringHelpers.cs:184: public static bool EqualsIgnoreCaseAny(this string obj, params string[] values) => values.Any(x => x.Equals(obj, StringComparison.OrdinalIgnoreCase));
-ECommons/GenericHelpers/StringHelpers.cs:187: public static bool EqualsIgnoreCaseAny(this string obj, IEnumerable<string> values) => values.Any(x => x.Equals(obj, StringComparison.OrdinalIgnoreCase));
-ECommons/GenericHelpers/StringHelpers.cs:190: public static string? NullWhenEmpty(this string s) => s == string.Empty ? null : s;
-ECommons/GenericHelpers/StringHelpers.cs:194: public static bool IsNullOrEmpty(this string? s) => string.IsNullOrEmpty(s);
-ECommons/GenericHelpers/StringHelpers.cs:202: public static string? NullWhenFalse(this string s, bool b) => b ? s : null;
-ECommons/GenericHelpers/StringHelpers.cs:207: public static string ExtractText(this ReadOnlySeString s, bool onlyFirst = false) => s.GetText(onlyFirst);
-ECommons/GenericHelpers/StringHelpers.cs:214: public static string GetText(this ReadOnlySeString s, bool onlyFirst = false) => s.ToDalamudString().GetText(onlyFirst);
-ECommons/GenericHelpers/StringHelpers.cs:217: public static string ExtractText(this Utf8String s, bool onlyFirst = false) => s.GetText(onlyFirst);
-ECommons/GenericHelpers/StringHelpers.cs:224: public static string GetText(this Utf8String s, bool onlyFirst = false)
-ECommons/GenericHelpers/StringHelpers.cs:231: public static string ExtractText(this SeString seStr, bool onlyFirst = false) => seStr.GetText(onlyFirst);
-ECommons/GenericHelpers/StringHelpers.cs:238: public static string GetText(this SeString seStr, bool onlyFirst = false)
-ECommons/GenericHelpers/StringHelpers.cs:266: public static SeString Read(this Utf8String str) => ReadSeString(&str);
-ECommons/GenericHelpers/StringHelpers.cs:273: public static string Read(this Span<byte> bytes)
-ECommons/GenericHelpers/StringHelpers.cs:290: public static SeString ReadSeString(Utf8String* utf8String)
+ECommons/GenericHelpers/StringHelpers.cs:16: public static unsafe partial class GenericHelpers
+ECommons/GenericHelpers/StringHelpers.cs:18: public static string[] SplitOnce(this string value, string delimiter)
+ECommons/GenericHelpers/StringHelpers.cs:26: public static bool ContainsPartOf(this string haystack, SeString needle)
+ECommons/GenericHelpers/StringHelpers.cs:36: public static bool ContainsPartOf(this SeString haystack, SeString needle) => ContainsPartOf(haystack.GetText(), needle);
+ECommons/GenericHelpers/StringHelpers.cs:38: public static bool ContainsPartOf(this string haystack, ReadOnlySeString needle) => ContainsPartOf(haystack, needle.ToDalamudString());
+ECommons/GenericHelpers/StringHelpers.cs:40: public static bool ContainsPartOf(this SeString haystack, ReadOnlySeString needle) => ContainsPartOf(haystack, needle.ToDalamudString());
+ECommons/GenericHelpers/StringHelpers.cs:43: public static string RemoveOtherChars(this string s, string charsToKeep)
+ECommons/GenericHelpers/StringHelpers.cs:47: public static string ReplaceByChar(this string s, string replaceWhat, string replaceWith, bool replaceWithWhole = false)
+ECommons/GenericHelpers/StringHelpers.cs:68: public static string ReplaceFirst(this string text, string search, string replace)
+ECommons/GenericHelpers/StringHelpers.cs:83: public static string Cleanup(this string s)
+ECommons/GenericHelpers/StringHelpers.cs:95: public static IEnumerable<string> Split(this string str, int chunkSize)
+ECommons/GenericHelpers/StringHelpers.cs:100: public static string Default(this string s, string defaultValue)
+ECommons/GenericHelpers/StringHelpers.cs:107: public static string Cut(this string s, int num)
+ECommons/GenericHelpers/StringHelpers.cs:114: public static string Repeat(this string s, int num)
+ECommons/GenericHelpers/StringHelpers.cs:126: public static bool StartsWithAny(this string source, params string[] values)
+ECommons/GenericHelpers/StringHelpers.cs:130: public static bool StartsWithAny(this string source, StringComparison stringComparison = StringComparison.Ordinal, params string[] values)
+ECommons/GenericHelpers/StringHelpers.cs:133: public static bool StartsWithAny(this string source, IEnumerable<string> compareTo, StringComparison stringComparison = StringComparison.Ordinal)
+ECommons/GenericHelpers/StringHelpers.cs:143: public static bool ContainsAny(this string obj, IEnumerable<string> values)
+ECommons/GenericHelpers/StringHelpers.cs:156: public static bool ContainsAny(this string obj, params string[] values)
+ECommons/GenericHelpers/StringHelpers.cs:169: public static bool ContainsAny(this string obj, StringComparison comp, params string[] values)
+ECommons/GenericHelpers/StringHelpers.cs:182: public static bool EqualsIgnoreCase(this string s, string other) => s.Equals(other, StringComparison.OrdinalIgnoreCase);
+ECommons/GenericHelpers/StringHelpers.cs:185: public static bool EqualsIgnoreCaseAny(this string obj, params string[] values) => values.Any(x => x.Equals(obj, StringComparison.OrdinalIgnoreCase));
+ECommons/GenericHelpers/StringHelpers.cs:188: public static bool EqualsIgnoreCaseAny(this string obj, IEnumerable<string> values) => values.Any(x => x.Equals(obj, StringComparison.OrdinalIgnoreCase));
+ECommons/GenericHelpers/StringHelpers.cs:191: public static string? NullWhenEmpty(this string s) => s == string.Empty ? null : s;
+ECommons/GenericHelpers/StringHelpers.cs:195: public static bool IsNullOrEmpty([NotNullWhen(false)] this string? s) => string.IsNullOrEmpty(s);
+ECommons/GenericHelpers/StringHelpers.cs:203: public static string? NullWhenFalse(this string s, bool b) => b ? s : null;
+ECommons/GenericHelpers/StringHelpers.cs:208: public static string ExtractText(this ReadOnlySeString s, bool onlyFirst = false) => s.GetText(onlyFirst);
+ECommons/GenericHelpers/StringHelpers.cs:215: public static string GetText(this ReadOnlySeString s, bool onlyFirst = false) => s.ToDalamudString().GetText(onlyFirst);
+ECommons/GenericHelpers/StringHelpers.cs:218: public static string ExtractText(this Utf8String s, bool onlyFirst = false) => s.GetText(onlyFirst);
+ECommons/GenericHelpers/StringHelpers.cs:225: public static string GetText(this Utf8String s, bool onlyFirst = false)
+ECommons/GenericHelpers/StringHelpers.cs:232: public static string ExtractText(this SeString seStr, bool onlyFirst = false) => seStr.GetText(onlyFirst);
+ECommons/GenericHelpers/StringHelpers.cs:239: public static string GetText(this SeString seStr, bool onlyFirst = false)
+ECommons/GenericHelpers/StringHelpers.cs:267: public static SeString Read(this Utf8String str) => ReadSeString(&str);
+ECommons/GenericHelpers/StringHelpers.cs:274: public static string Read(this Span<byte> bytes)
+ECommons/GenericHelpers/StringHelpers.cs:291: public static SeString ReadSeString(Utf8String* utf8String)
+ECommons/GenericHelpers/StructDumper.cs:11: public static unsafe partial class GenericHelpers
+ECommons/GenericHelpers/StructDumper.cs:15: public static string DumpStructure<T>(this T value, bool includeRaw = true) where T : unmanaged
+ECommons/GenericHelpers/StructDumper.cs:28: public static string DumpStructureAt<T>(nint address, bool includeRaw = true) where T : unmanaged
 ECommons/Hooks/ActionEffect.cs:12: public static unsafe class ActionEffect
 ECommons/Hooks/ActionEffect.cs:14: public const string Sig = "40 55 53 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 ?? ?? ?? ?? 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 70 4C 8B BD";
 ECommons/Hooks/ActionEffect.cs:16: public delegate void ProcessActionEffect(uint sourceId, Character* sourceCharacter, Vector3* pos, EffectHeader* effectHeader, EffectEntry* effectArray, ulong* effectTail);
@@ -2158,17 +2182,21 @@ ECommons/ImGuiMethods/ImGuiEx/ExcelCombos.cs:181: public static bool SearchableC
 ECommons/ImGuiMethods/ImGuiEx/Extensions.cs:8: public static partial class ImGuiEx
 ECommons/ImGuiMethods/ImGuiEx/Extensions.cs:12: public static void PushID<T>(T g)
 ECommons/ImGuiMethods/ImGuiEx/EzTable.cs:7: public static unsafe partial class ImGuiEx
-ECommons/ImGuiMethods/ImGuiEx/EzTable.cs:10: public static void EzTable(IEnumerable<EzTableEntry> entries) => EzTable(null, null, entries, true);
-ECommons/ImGuiMethods/ImGuiEx/EzTable.cs:11: public static void EzTable(string? id, IEnumerable<EzTableEntry> entries) => EzTable(id, null, entries, true);
-ECommons/ImGuiMethods/ImGuiEx/EzTable.cs:12: public static void EzTable(ImGuiTableFlags? tableFlags, IEnumerable<EzTableEntry> entries) => EzTable(null, tableFlags, entries, true);
-ECommons/ImGuiMethods/ImGuiEx/EzTable.cs:13: public static void EzTable(string? ID, ImGuiTableFlags? tableFlags, IEnumerable<EzTableEntry> entries, bool header)
-ECommons/ImGuiMethods/ImGuiEx/EzTable.cs:48: public struct EzTableEntry
-ECommons/ImGuiMethods/ImGuiEx/EzTable.cs:50: public string ColumnName;
-ECommons/ImGuiMethods/ImGuiEx/EzTable.cs:51: public Action Delegate;
-ECommons/ImGuiMethods/ImGuiEx/EzTable.cs:52: public ImGuiTableColumnFlags ColumnFlags;
-ECommons/ImGuiMethods/ImGuiEx/EzTable.cs:54: public EzTableEntry(string columnName, ImGuiTableColumnFlags? columnFlags, Action @delegate)
-ECommons/ImGuiMethods/ImGuiEx/EzTable.cs:61: public EzTableEntry(string columnName, Action @delegate)
-ECommons/ImGuiMethods/ImGuiEx/EzTable.cs:67: public EzTableEntry(string columnName, bool stretch, Action @delegate)
+ECommons/ImGuiMethods/ImGuiEx/EzTable.cs:9: public static void TableNextRow(uint rowBg)
+ECommons/ImGuiMethods/ImGuiEx/EzTable.cs:17: public static void TableNextRow(ImGuiTableRowFlags flags, uint rowBg)
+ECommons/ImGuiMethods/ImGuiEx/EzTable.cs:25: public static void TableNextRow()
+ECommons/ImGuiMethods/ImGuiEx/EzTable.cs:29: public static void TableNextRow(ImGuiTableRowFlags flags)
+ECommons/ImGuiMethods/ImGuiEx/EzTable.cs:35: public static void EzTable(IEnumerable<EzTableEntry> entries) => EzTable(null, null, entries, true);
+ECommons/ImGuiMethods/ImGuiEx/EzTable.cs:36: public static void EzTable(string? id, IEnumerable<EzTableEntry> entries) => EzTable(id, null, entries, true);
+ECommons/ImGuiMethods/ImGuiEx/EzTable.cs:37: public static void EzTable(ImGuiTableFlags? tableFlags, IEnumerable<EzTableEntry> entries) => EzTable(null, tableFlags, entries, true);
+ECommons/ImGuiMethods/ImGuiEx/EzTable.cs:38: public static void EzTable(string? ID, ImGuiTableFlags? tableFlags, IEnumerable<EzTableEntry> entries, bool header)
+ECommons/ImGuiMethods/ImGuiEx/EzTable.cs:73: public struct EzTableEntry
+ECommons/ImGuiMethods/ImGuiEx/EzTable.cs:75: public string ColumnName;
+ECommons/ImGuiMethods/ImGuiEx/EzTable.cs:76: public Action Delegate;
+ECommons/ImGuiMethods/ImGuiEx/EzTable.cs:77: public ImGuiTableColumnFlags ColumnFlags;
+ECommons/ImGuiMethods/ImGuiEx/EzTable.cs:79: public EzTableEntry(string columnName, ImGuiTableColumnFlags? columnFlags, Action @delegate)
+ECommons/ImGuiMethods/ImGuiEx/EzTable.cs:86: public EzTableEntry(string columnName, Action @delegate)
+ECommons/ImGuiMethods/ImGuiEx/EzTable.cs:92: public EzTableEntry(string columnName, bool stretch, Action @delegate)
 ECommons/ImGuiMethods/ImGuiEx/ImGuiEx.cs:31: public static unsafe partial class ImGuiEx
 ECommons/ImGuiMethods/ImGuiEx/ImGuiEx.cs:33: public static readonly ImGuiWindowFlags OverlayFlags = ImGuiWindowFlags.NoNav | ImGuiWindowFlags.NoMouseInputs | ImGuiWindowFlags.NoDecoration | ImGuiWindowFlags.NoBackground | ImGuiWindowFlags.NoSavedSettings | ImGuiWindowFlags.NoFocusOnAppearing;
 ECommons/ImGuiMethods/ImGuiEx/ImGuiEx.cs:37: public static ImGuiTableFlags DefaultTableFlags = ImGuiTableFlags.NoSavedSettings | ImGuiTableFlags.RowBg | ImGuiTableFlags.Borders | ImGuiTableFlags.SizingFixedFit;
@@ -4759,6 +4787,12 @@ ECommons/UIHelpers/AtkReaderImplementations/ReaderRetainerList.cs:15: public uin
 ECommons/UIHelpers/AtkReaderImplementations/ReaderRetainerList.cs:16: public uint Inventory => ReadUInt(3) ?? 0;
 ECommons/UIHelpers/AtkReaderImplementations/ReaderRetainerList.cs:17: public uint Gil => ReadUInt(4) ?? 0;
 ECommons/UIHelpers/AtkReaderImplementations/ReaderRetainerList.cs:18: public bool IsActive => ReadBool(8) ?? false;
+ECommons/UIHelpers/AtkReaderImplementations/ReaderSalvageAutoDialog.cs:5: public unsafe class ReaderSalvageAutoDialog(AtkUnitBase* Addon) : AtkReader(Addon)
+ECommons/UIHelpers/AtkReaderImplementations/ReaderSalvageAutoDialog.cs:7: public string DesynthItemName => ReadSeString(7)?.TextValue ?? string.Empty;
+ECommons/UIHelpers/AtkReaderImplementations/ReaderSalvageAutoDialog.cs:8: public string Progress => ReadString(8) ?? string.Empty;
+ECommons/UIHelpers/AtkReaderImplementations/ReaderSalvageAutoDialog.cs:9: public string DesynthJob => ReadString(10) ?? string.Empty;
+ECommons/UIHelpers/AtkReaderImplementations/ReaderSalvageAutoDialog.cs:10: public string DesynthSkill => ReadString(11) ?? string.Empty;
+ECommons/UIHelpers/AtkReaderImplementations/ReaderSalvageAutoDialog.cs:11: public bool Salvaging => ReadBool(27) ?? false;
 ECommons/UIHelpers/AtkReaderImplementations/ReaderSelectString.cs:7: public unsafe class ReaderSelectString(AtkUnitBase* a) : AtkReader(a)
 ECommons/UIHelpers/AtkReaderImplementations/ReaderSelectString.cs:9: public string Description => ReadString(2);
 ECommons/UIHelpers/AtkReaderImplementations/ReaderSelectString.cs:10: public int NumEntries => ReadInt(3) ?? 0;
@@ -4893,24 +4927,28 @@ ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMMonsterNotebook.cs:28: publ
 ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMMonsterNotebook.cs:29: public uint SelectedNumber => ReadUInt(6) ?? 0;
 ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMMonsterNotebook.cs:30: public bool Filtered => ReadBool(8) ?? false;
 ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMMonsterNotebook.cs:32: public bool Selected => ReadBool(255) ?? false;
-ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMMonsterNotebook.cs:34: public bool     CurrentRankCapped     => ReadBool(237) ?? false;
-ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMMonsterNotebook.cs:35: public SeString CurrentName           => ReadSeString(230);
-ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMMonsterNotebook.cs:36: public SeString CurrentClassification => ReadSeString(239);
-ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMMonsterNotebook.cs:38: public SeString CurrentRankString => ReadSeString(258);
-ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMMonsterNotebook.cs:39: public int      CurrentRank       => int.TryParse(CurrentRankString.GetText().Trim(), out var rank) ? rank : 0;
-ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMMonsterNotebook.cs:40: public uint     CurrentXP         => ReadUInt(261) ?? 0;
-ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMMonsterNotebook.cs:41: public SeString CurrentHP => ReadSeString(259);
-ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMMonsterNotebook.cs:42: public int CurrentMaxHP
-ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMMonsterNotebook.cs:52: public SeString CurrentStrengthString => ReadSeString(265);
-ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMMonsterNotebook.cs:53: public int      CurrentStrength       => int.TryParse(CurrentStrengthString.GetText().Trim(), out var i) ? i : 0;
-ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMMonsterNotebook.cs:55: public SeString CurrentPhysResistanceString => ReadSeString(267);
-ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMMonsterNotebook.cs:56: public int CurrentPhysResistance => int.TryParse(CurrentPhysResistanceString.GetText().Trim(), out var i) ? i : 0;
-ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMMonsterNotebook.cs:58: public SeString CurrentConstitutionString => ReadSeString(269);
-ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMMonsterNotebook.cs:59: public int CurrentConstitution => int.TryParse(CurrentConstitutionString.GetText().Trim(), out var i) ? i : 0;
-ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMMonsterNotebook.cs:61: public SeString CurrentIntelligenceString => ReadSeString(271);
-ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMMonsterNotebook.cs:62: public int CurrentIntelligence => int.TryParse(CurrentIntelligenceString.GetText().Trim(), out var i) ? i : 0;
-ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMMonsterNotebook.cs:64: public SeString CurrentMagicResistanceString => ReadSeString(273);
-ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMMonsterNotebook.cs:65: public int CurrentMagicResistance => int.TryParse(CurrentMagicResistanceString.GetText().Trim(), out var i) ? i : 0;
+ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMMonsterNotebook.cs:34: public SeString CurrentName           => ReadSeString(230);
+ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMMonsterNotebook.cs:35: public SeString CurrentClassification => ReadSeString(239);
+ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMMonsterNotebook.cs:37: public SeString CurrentRankString         => ReadSeString(258) ?? CurrentRankUncappedString;
+ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMMonsterNotebook.cs:38: public int      CurrentRank               => DigitParsers.FirstNumber(CurrentRankString.GetText().Trim());
+ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMMonsterNotebook.cs:39: public SeString CurrentRankUncappedString => ReadSeString(259);
+ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMMonsterNotebook.cs:40: public int      CurrentRankUncapped       => DigitParsers.FirstNumber(CurrentRankUncappedString.GetText().Trim());
+ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMMonsterNotebook.cs:41: public bool     CurrentRankCapped         => CurrentRank != CurrentRankUncapped;
+ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMMonsterNotebook.cs:42: public uint     CurrentXP                 => ReadUInt(263) ?? 0;
+ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMMonsterNotebook.cs:43: public uint     CurrentMaxXP              => ReadUInt(264) ?? 0;
+ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMMonsterNotebook.cs:44: public SeString HPString                  => ReadSeString(261);
+ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMMonsterNotebook.cs:45: public int      CurrentHP                 => DigitParsers.FirstNumber(HPString.GetText().Trim());
+ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMMonsterNotebook.cs:46: public int CurrentMaxHP
+ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMMonsterNotebook.cs:56: public SeString CurrentStrengthString => ReadSeString(267);
+ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMMonsterNotebook.cs:57: public int      CurrentStrength       => int.TryParse(CurrentStrengthString.GetText().Trim(), out var i) ? i : 0;
+ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMMonsterNotebook.cs:59: public SeString CurrentPhysResistanceString => ReadSeString(269);
+ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMMonsterNotebook.cs:60: public int CurrentPhysResistance => int.TryParse(CurrentPhysResistanceString.GetText().Trim(), out var i) ? i : 0;
+ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMMonsterNotebook.cs:62: public SeString CurrentConstitutionString => ReadSeString(271);
+ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMMonsterNotebook.cs:63: public int CurrentConstitution => int.TryParse(CurrentConstitutionString.GetText().Trim(), out var i) ? i : 0;
+ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMMonsterNotebook.cs:65: public SeString CurrentIntelligenceString => ReadSeString(273);
+ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMMonsterNotebook.cs:66: public int CurrentIntelligence => int.TryParse(CurrentIntelligenceString.GetText().Trim(), out var i) ? i : 0;
+ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMMonsterNotebook.cs:68: public SeString CurrentMagicResistanceString => ReadSeString(275);
+ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMMonsterNotebook.cs:69: public int CurrentMagicResistance => int.TryParse(CurrentMagicResistanceString.GetText().Trim(), out var i) ? i : 0;
 ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMPetParty.cs:8: public unsafe class ReaderXBMPetParty(AtkUnitBase* UnitBase, int BeginOffset = 0) : AtkReader(UnitBase, BeginOffset)
 ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMPetParty.cs:10: public uint               EntryCount  => ReadUInt(5) ?? 0;
 ECommons/UIHelpers/AtkReaderImplementations/ReaderXBMPetParty.cs:11: public List<MonsterEntry> TeamEntries => Loop<MonsterEntry>(6, 77, (int)EntryCount);

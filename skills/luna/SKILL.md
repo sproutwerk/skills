@@ -44,7 +44,7 @@ Use [service registration](references/topic-services.md) instead when the plugin
 
 `Use_Dalamud_ImGui=false` removes the SDK's stock binding references for plugin code; it is optional while porting. `Use_DalamudPackager=false` is a consumer packaging choice unrelated to Luna. Each project that uses Luna generator attributes needs its own analyzer reference because generated attributes are internal to that assembly.
 
-From Luna `52eb0fe` on, every `IService` type declares one lifetime: `ISingletonService`, `IScopedService` (which `IUiService` and `IApiService` extend) or `IConstructedService`. `EnsureRequiredServices` takes a `CancellationToken`, and `ErrorWindow` takes the registered `ImSharpDalamudContext`. Older pins, including the Glamourer revision read for this skill, use the earlier signatures.
+From Luna `9fc2bfe` on, every `IService` type declares one lifetime: `ISingletonService`, `IScopedService` (which `IUiService` and `IApiService` extend) or `IConstructedService`. `EnsureRequiredServices` takes a `CancellationToken`, and `ErrorWindow` takes the registered `ImSharpDalamudContext`. Older pins, including the Glamourer revision read for this skill, use the earlier signatures.
 
 Luna's `Filesystem/Selector/` sources are excluded from the pinned project; use `Filesystem/Ui/`. Keep `StringU8`, `StringPair`, cached filters, and disposable scopes within the lifetimes documented for each type.
 
@@ -64,4 +64,4 @@ Luna's `Filesystem/Selector/` sources are excluded from the pinned project; use 
 | Condition-tree JSON | [Schemas](references/topic-schemas.md) |
 | Port from OtterGui | [Mapping](references/topic-ottergui-mapping.md) |
 
-[The technical guide](references/guide.md) retains project-reference examples, bootstrap details, the minimal window, pin evidence, and pitfalls. [NOTICE.md](references/NOTICE.md) identifies the copied material and its licenses. Examples were checked against the pinned source (Luna `52eb0fe`, ImSharp `4d09327`, reviewed 2026-11-13); they were not compiled or run in game.
+[The technical guide](references/guide.md) retains project-reference examples, bootstrap details, the minimal window, pin evidence, and pitfalls. [NOTICE.md](references/NOTICE.md) identifies the copied material and its licenses. Examples were checked against the pinned source (Luna `9fc2bfe`, ImSharp `4d09327`, reviewed 2026-12-10); they were not compiled or run in game.

@@ -4,14 +4,14 @@ description: "Integrate and develop awgil's FFXIV BossMod (Boss Mod, VBM): Dalam
 license: "MIT for authored guidance; bundled BossMod source is BSD-3-Clause. See NOTICE.md."
 metadata:
   aliases: "BossMod, Boss Mod, VBM"
-  reviewed-at: "2026-11-13"
-  compatibility: "Offline reference for awgil/ffxiv_bossmod c50e67f3, version 7.5.8.2, Dalamud.NET.Sdk 15.0.0. Examples are source-derived and uncompiled."
+  reviewed-at: "2026-12-26"
+  compatibility: "Offline reference for awgil/ffxiv_bossmod 9b2682e7, version 7.5.8.29, Dalamud.NET.Sdk 15.0.0. Examples are source-derived and uncompiled."
 ---
 
 # BossMod / VBM
 
 Use this skill for awgil's BossMod, also called VBM. The full source pin is
-`c50e67f37aa22f86d064489913ec9887f116accf`. Confirm the target repository and
+`9b2682e75e32faa1e7db22b41967c0a8aed8e6d2`. Confirm the target repository and
 version before reusing an IPC signature or module constructor. The `BossMod`
 namespace and `BossMod.*` IPC prefix alone do not identify the provider.
 

@@ -1,11 +1,21 @@
 ## Services
 
-All in namespace `Dalamud.Plugin.Services` (45 interfaces) except `IDragDropManager`
+All in namespace `Dalamud.Plugin.Services` (47 interfaces) except `IDragDropManager`
 (`Dalamud.Interface.DragDrop`) and `IDalamudAssetManager` (`Dalamud.Storage.Assets`), which move
 there in API 16. Full signatures: `references/dalamud/Dalamud/Plugin/Services/<Name>.cs`.
 
 Compact catalog: name and purpose only. Exact members, signatures, events and per-service gotchas →
 `references/topic-services.md`. Read it before writing a call you have not verified.
+
+### Services added on master
+
+These services are present in `c55be22` and absent from tag `15.0.4.3`.
+Check the target assemblies before injecting them.
+
+- `ITooltip` exposes `bool UserHidden`. Pair `RegisterListener(TooltipType, TooltipChanged)`
+  with `UnregisterListener` using the same type and delegate.
+- `INativeOverlayProvider` takes an `IOverlayNode` and an integer depth layer.
+  Use the same node and layer for `AddNode` and `RemoveNode`.
 
 ### Game state
 

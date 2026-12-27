@@ -1,18 +1,24 @@
 # Luna service registration, DI and plugin loader
 
+For an automatically registered factory, implement `ICreatableService`.
+Analyzer `Luna05` requires exactly one public static, non-generic `Create`
+returning the implementing type by value. Use injectable parameters without
+`ref`, `in`, `out`, pointers or ref-like types. See
+[the analyzer](Luna/Luna.Generators/Analyzers/CreatableServiceRule.cs).
+
 Covers the `ServiceManager` worked example and member table, the `IService` marker interfaces,
 singleton and scoped lifetimes, `Luna/PluginLoader/` and `ErrorWindow`. Verified against Luna
-`52eb0fe` and ImSharp `4d09327` (branch `gc1.88`, ImGui 1.88). Paths are relative to the skill root.
+`9fc2bfe` and ImSharp `4d09327` (branch `gc1.88`, ImGui 1.88). Paths are relative to the skill root.
 Grep `references/api-index.txt` before using a member that is not shown here.
 
-Luna `52eb0fe` merges the service rework: services are now singleton or scoped, and several
+Luna `52eb0fe` merged the service rework: services are now singleton or scoped, and several
 `ServiceManager` members changed. A consumer pinned before that merge (Glamourer `e165910` pins
 Luna `dcc4ee7`) still has the older API; see [recent API changes](guide.md#recent-api-changes).
 
 ## Service registration (worked example)
 
 Synchronous entry point, shaped after `Glamourer/Services/ServiceManager.cs` and
-`Glamourer/Glamourer.cs` and adjusted to the `52eb0fe` signatures:
+`Glamourer/Glamourer.cs` and adjusted to the `9fc2bfe` signatures:
 
 ```csharp
 using Dalamud.Plugin;

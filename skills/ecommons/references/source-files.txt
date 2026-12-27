@@ -97,6 +97,7 @@ ECommons/EzHookManager/EzHookFromCS.cs
 ECommons/EzHookManager/EzPatch.cs
 ECommons/EzHookManager/EzPatchWithPointer.cs
 ECommons/EzHookManager/EzSignatureHelper.cs
+ECommons/EzHookManager/MemoryProtectionInfo.cs
 ECommons/EzIpcManager/EzIPC.cs
 ECommons/EzIpcManager/EzIPC.md
 ECommons/EzIpcManager/EzIPCAttribute.cs
@@ -135,6 +136,7 @@ ECommons/GenericHelpers/GenericHelpers.Forms.cs
 ECommons/GenericHelpers/GenericHelpers.cs
 ECommons/GenericHelpers/LogHelpers.cs
 ECommons/GenericHelpers/StringHelpers.cs
+ECommons/GenericHelpers/StructDumper.cs
 ECommons/Hooks/ActionEffect.cs
 ECommons/Hooks/ActionEffectTypes/ActionEffectSet.cs
 ECommons/Hooks/ActionEffectTypes/ActionEffectType.cs
@@ -392,6 +394,7 @@ ECommons/UIHelpers/AtkReaderImplementations/ReaderLetterHistory.cs
 ECommons/UIHelpers/AtkReaderImplementations/ReaderLetterViewer.cs
 ECommons/UIHelpers/AtkReaderImplementations/ReaderMiragePrismPrismSetConvert.cs
 ECommons/UIHelpers/AtkReaderImplementations/ReaderRetainerList.cs
+ECommons/UIHelpers/AtkReaderImplementations/ReaderSalvageAutoDialog.cs
 ECommons/UIHelpers/AtkReaderImplementations/ReaderSelectString.cs
 ECommons/UIHelpers/AtkReaderImplementations/ReaderSynthesis.cs
 ECommons/UIHelpers/AtkReaderImplementations/ReaderTripleTriadCoinExchange.cs

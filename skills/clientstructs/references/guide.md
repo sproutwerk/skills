@@ -7,10 +7,10 @@ branch `main`, no tags/releases — Dalamud pins a commit. No GitHub wiki, no
 `docs/`, no CONTRIBUTING; the contributor docs are `README.md`, `ida/README.md`
 and `Ghidra/*.md` (copies in `references/upstream-docs/`).
 
-The bundled source tracks `80cb4a7b7e11a6702e2eb8839afd301a918c638e`
-(2026-11-10), with `ida/data.yml` executable version
-`2026.11.03.0000.0000` and `AssemblyVersion 7.57.0.$(GitCommits)`.
-Dalamud `43b34118bcf7213e575ec39517d033191b1acf17` (version 15.0.3.9) pins this revision.
+The bundled source tracks `996502744f041bcdef47e3b57498bca4a8fe7518`
+(2026-12-24), with `ida/data.yml` executable version
+`2026.11.25.0000.0000` and `AssemblyVersion 7.58.1.$(GitCommits)`.
+Dalamud `c55be22c6a93166b6b234d20a465e26eb595ddf6` (version 15.0.5.0) pins `1f97c64`. The only difference from this snapshot is `ida/ffxiv_structs.yml`.
 The `dalamud` skill carries its own pin; check each skill's pin separately.
 
 At runtime, `IDalamudPluginInterface.GetDalamudVersion().GitHashClientStructs`
