@@ -1,13 +1,17 @@
 ---
 name: vnavmesh
-description: "Integrate and debug awgil's FFXIV Dalamud vnavmesh (ffxiv_navmesh, vnav, sometimes called vnavmash): navigation IPC, mesh readiness, asynchronous path queries, path following, flying, cancellation, and arrival checks in consumer plugins or Splatoon scripts. Use for vnavmesh development and stuck navigation. BossMod combat AI and unrelated navmesh libraries have different contracts."
+description: "Maintain existing integrations with awgil's FFXIV vnavmesh (ffxiv_navmesh, vnav) and debug its legacy IPC. For new navigation, migration or Puni.sh MTR's compatibility bridge, use mappingtherealm."
 license: "MIT for authored guidance; upstream vnavmesh source has no recorded license grant. DotRecast notices are separate. See NOTICE.md."
 ---
 
 # vnavmesh
 
-Use vnavmesh's in-process Dalamud IPC for navigation. This offline reference
-covers vnavmesh `1.2.3.15`, using `Dalamud.NET.Sdk/15.0.0`. The pinned provider is
+Use `mappingtherealm` for new navigation and ports. The MTR bridge exposes
+only part of the vnavmesh API. Check which plugin owns the gates before
+applying the behavior described here.
+
+This reference covers vnavmesh `1.2.3.15` with `Dalamud.NET.Sdk/15.0.0`.
+The pinned provider is
 `38d2a24c3306f24640e64efe13915a78d301e878`; dependencies and source evidence are
 in [provenance](references/provenance.md). Match the installed version before
 using a channel. There is no HTTP endpoint or IPC version handshake in this

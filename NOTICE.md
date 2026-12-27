@@ -36,6 +36,7 @@ unchanged, and those keep their own terms:
 | questionable | PunishXIV/Questionable | AGPL-3.0 |
 | lifestream | NightmareXIV/Lifestream files | No recorded license grant |
 | | One NightmareXIV/ECommons file | MIT |
+| mappingtherealm | PunishXIV/MappingTheRealm | AGPL-3.0 |
 | vnavmesh | awgil/ffxiv_navmesh files | No recorded license grant |
 | | xanunderscore/DotRecast license and project file | zlib |
 | bossmod | awgil/ffxiv_bossmod | BSD-3-Clause |

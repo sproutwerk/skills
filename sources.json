@@ -236,6 +236,19 @@
       ]
     },
     {
+      "skill": "mappingtherealm",
+      "path": "skills/mappingtherealm",
+      "origin": "Authored in this repository; selected upstream files bundled unchanged.",
+      "upstream": [
+        {
+          "repository": "https://github.com/PunishXIV/MappingTheRealm",
+          "revision": "de0eb5150345ee93ffcaa7306f05341e80ebdc8bf4e86bcbce2403ea96e9d143",
+          "reviewedAt": "2026-12-26",
+          "provenance": "skills/mappingtherealm/references/provenance.md"
+        }
+      ]
+    },
+    {
       "skill": "nightmareui",
       "path": "skills/nightmareui",
       "origin": "Authored in this repository; NightmareUI and wrapper source bundled unchanged.",

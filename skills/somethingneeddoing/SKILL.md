@@ -1,6 +1,6 @@
 ---
 name: somethingneeddoing
-description: "Write, port and debug scripts for the FFXIV Dalamud plugin SomethingNeedDoing (SND): Lua scripts and native macros, the /snd commands, macro commands and modifiers, the Lua modules and yield model, metadata, configs, trigger events, script dependencies, the IPC wrappers for other plugins, and moving legacy scripts to the rewritten API. Use for SND script authoring, scripts that freeze, stall or fail with nil-value errors, and questions about what a command or module does. Does not cover developing the SND plugin itself, the contracts of the plugins a script drives (vnavmesh, Lifestream, AutoRetainer and others have their own skills), or Splatoon scripting."
+description: "Write, port and debug scripts for the FFXIV Dalamud plugin SomethingNeedDoing (SND): Lua scripts and native macros, the /snd commands, macro commands and modifiers, the Lua modules and yield model, metadata, configs, trigger events, script dependencies, the IPC wrappers for other plugins, and moving legacy scripts to the rewritten API. Use for SND script authoring, scripts that freeze, stall or fail with nil-value errors, and questions about what a command or module does. Does not cover developing the SND plugin itself, the contracts of the plugins a script drives (MappingTheRealm, Lifestream, AutoRetainer and others have their own skills), or Splatoon scripting."
 license: "MIT for authored guidance; upstream SomethingNeedDoing source and wiki have no recorded license grant. See NOTICE.md."
 ---
 
@@ -84,7 +84,9 @@ Clicks tab) and wins over this file when they differ.
 5. When the script drives another plugin, take the callable name from
    SND's `External/` wrapper and the meaning from that plugin's skill:
    `vnavmesh`, `lifestream`, `autoretainer`, `questionable`, `bossmod`,
-   `wrathcombo`, `allagantools`. SND's wrapper can lag the plugin.
+   `wrathcombo`, `allagantools`. For new navigation use
+   `mappingtherealm`. Verify the installed SND wrapper or use supported
+   `/mtr` commands. A legacy wrapper may require vnavmesh by name.
 6. Hand the script over with a plain statement of what was checked against
    source and what the user must confirm in the game: addon names, node id
    chains, callback values, action and item names in their client

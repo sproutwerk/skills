@@ -42,7 +42,8 @@ guessing.
 - **[autoretainer](skills/autoretainer/SKILL.md)**: AutoRetainer IPC, venture plans, and MultiMode
 - **[questionable](skills/questionable/SKILL.md)**: Questionable IPC and quest-path JSON
 - **[lifestream](skills/lifestream/SKILL.md)**: Lifestream travel IPC and the `/li` command grammar
-- **[vnavmesh](skills/vnavmesh/SKILL.md)**: navigation IPC, path queries, and arrival checks
+- **[mappingtherealm](skills/mappingtherealm/SKILL.md)** for new navigation, world travel and vnavmesh migration
+- **[vnavmesh](skills/vnavmesh/SKILL.md)** for existing awgil vnavmesh integrations
 - **[bossmod](skills/bossmod/SKILL.md)**: BossMod (VBM) IPC, encounter modules, and replays
 - **[wrathcombo](skills/wrathcombo/SKILL.md)**: WrathCombo leases, combo overrides, and auto-rotation
 
@@ -89,6 +90,7 @@ command.
 | "Find the shop and currency for this item." | `xivapi` |
 | "Fix the table layout in this plugin window." | `dalamudimgui` |
 | "Check this layout's actor matching and triggers." | `splatoonpresets` |
+| "Move this plugin from vnavmesh to MappingTheRealm." | `mappingtherealm` |
 | "Port this old SND script to the current Lua API." | `somethingneeddoing` |
 
 > [!IMPORTANT]
@@ -145,6 +147,7 @@ Pinned revisions are in [sources.json](sources.json), and licenses are in
 | **[autoretainer](skills/autoretainer/SKILL.md)** | AutoRetainerAPI and `PluginState` IPC, venture overrides, postprocessing, venture plans, MultiMode, and stalled automation | AutoRetainer 4.6.1.26. Upstream publishes non-commercial usage guidelines beside its license. |
 | **[questionable](skills/questionable/SKILL.md)** | Quest start and stop, state and completion queries, the priority list, and quest-path JSON | Questionable 15.756.3.60. Forks and downloaded path bundles can differ. |
 | **[lifestream](skills/lifestream/SKILL.md)** | Teleports, world and data-center visits, housing, inns, instances, login, and the `/li` grammar | Covers the public source; releases after 2.6.0.8 include unpublished changes, so probe IPC at runtime. |
+| **[mappingtherealm](skills/mappingtherealm/SKILL.md)** | Local paths, flight, travel across territories, route ownership and migration from vnavmesh | Puni.sh 2.0.0.4 reports IPC version 1. Its legacy bridge implements only some vnavmesh gates. |
 | **[vnavmesh](skills/vnavmesh/SKILL.md)** | Mesh readiness, path queries, path following, flight, cancellation, and stuck navigation | vnavmesh 1.2.3.15. There is no IPC version handshake. |
 | **[bossmod](skills/bossmod/SKILL.md)** | VBM IPC, encounter modules and components, state machines, AI hints, rotation presets, and replay debugging | BossMod 7.5.8.2, awgil's repository. Forks share the `BossMod.*` IPC prefix with different channels. |
 | **[wrathcombo](skills/wrathcombo/SKILL.md)** | Revocable leases, PvE combo and option overrides, auto-rotation control, action requests, and positional hints | WrathCombo 1.0.4.27 with API 0.5.8. The lease API covers PvE only. |
